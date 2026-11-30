@@ -1,0 +1,107 @@
+/* The studio is a three-by-three grid. The black lines are the gaps between cells. */
+.studio {
+  --cols: var(--layout-cols);
+  --rows: var(--layout-rows);
+
+  display: grid;
+  grid-template-columns: var(--cols);
+  grid-template-rows: var(--rows);
+  gap: var(--line);
+  height: 100dvh;
+  padding: var(--line);
+  background: var(--ink);
+
+  /* The composition rearranges itself when the topic changes (requirement F9). */
+  transition:
+    grid-template-columns var(--motion-plane) ease-in-out,
+    grid-template-rows var(--motion-plane) ease-in-out;
+}
+
+/* On a phone the planes become narrow bands, and the conversation takes nearly the whole screen (requirements N2 and N7). */
+@media (max-width: 640px) {
+  .studio {
+    --cols: 14px 1fr 14px;
+    --rows: 20px 1fr 20px;
+  }
+}
+
+.plane {
+  grid-row: var(--row);
+  grid-column: var(--column);
+
+  background: var(--plane-white);
+
+  transition: background-color var(--motion-plane) ease-in-out;
+}
+
+.plane--w {
+  background: var(--plane-white);
+}
+
+.plane--r {
+  background: var(--plane-red);
+}
+
+.plane--b {
+  background: var(--plane-blue);
+}
+
+.plane--y {
+  background: var(--plane-yellow);
+}
+
+.plane--g {
+  background: var(--plane-grey);
+}
+
+.plane--k {
+  background: var(--plane-black);
+}
+
+/* The conversation always occupies the centre cell, which every layout makes the largest. It is never given less
+   than its header, its suggested questions, its composer and a little of the conversation: on a screen shorter than
+   that, the composition grows and the page scrolls, instead of the conversation spilling out over the planes. */
+.chat-panel {
+  grid-row: 2;
+  grid-column: 2;
+
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: min-content;
+
+  background: var(--paper);
+}
+
+.chat-panel__header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 16px;
+  padding: 12px 20px;
+  border-bottom: 2px solid var(--ink);
+}
+
+.chat-panel__title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.chat-panel__years {
+  margin-left: 8px;
+  font-size: 0.85rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+}
+
+/* The controls wrap as whole controls, so that on a very narrow screen "Start again" keeps to one line. */
+.chat-panel__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+}

@@ -1,0 +1,51 @@
+.motion-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 6px;
+  border: 2px solid transparent;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.motion-toggle:hover {
+  border-color: var(--ink);
+}
+
+/* A square that slides to the right and turns red when motion is on. It has a black outline, like every other control, so that it stays visible against the white track when it is off (requirement N6). */
+.motion-toggle__track {
+  position: relative;
+  width: 40px;
+  height: 20px;
+  border: 2px solid var(--ink);
+  background: var(--paper-bright);
+}
+
+.motion-toggle__thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--ink);
+  background: var(--plane-white);
+
+  transition:
+    transform var(--motion-fast),
+    background-color var(--motion-fast);
+}
+
+.motion-toggle[aria-checked="true"] .motion-toggle__thumb {
+  transform: translateX(20px);
+  background: var(--plane-red);
+}
+
+.motion-toggle__state {
+  min-width: 2.2em;
+}

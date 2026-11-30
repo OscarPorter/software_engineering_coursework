@@ -1,0 +1,53 @@
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 0 20px 12px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.95rem;
+  cursor: pointer;
+
+  transition:
+    background-color var(--motion-fast),
+    color var(--motion-fast);
+}
+
+.chip:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.chip__mark {
+  flex: none;
+  width: 10px;
+  height: 10px;
+}
+
+.chip__mark--red {
+  background: var(--plane-red);
+}
+
+.chip__mark--blue {
+  background: var(--plane-blue);
+}
+
+.chip__mark--yellow {
+  background: var(--plane-yellow);
+}
+
+@media (max-width: 640px) {
+  .chip-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
