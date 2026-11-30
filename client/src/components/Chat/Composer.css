@@ -1,0 +1,66 @@
+.composer {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 20px 14px;
+  border-top: 2px solid var(--ink);
+}
+
+.composer__label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.composer__row {
+  display: flex;
+  gap: 10px;
+}
+
+.composer__input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 2px solid var(--ink);
+  background: var(--paper-bright);
+  color: var(--ink);
+  font: inherit;
+}
+
+.composer__input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+.composer__send {
+  padding: 10px 18px;
+  border: 2px solid var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+
+  transition:
+    background-color var(--motion-fast),
+    color var(--motion-fast);
+}
+
+/* White on Mondrian's red measures 4.76:1, above the 4.5:1 that normal text needs. The margin is small: measure it again if either colour changes. */
+.composer__send:hover:not(:disabled) {
+  background: var(--plane-red);
+  color: #ffffff;
+}
+
+.composer__send:disabled,
+.composer__input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.composer__hint {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+}

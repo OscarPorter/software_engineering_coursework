@@ -1,0 +1,25 @@
+/* Colours and sizes. Text only ever sits on paper or on ink, which keeps its contrast high (requirement N6). */
+:root {
+  /* Ink and paper */
+  --ink: #111111;
+  --paper: #f8f6f0;
+  --paper-bright: #ffffff;
+  --muted: #595959;
+
+  /* The planes of the composition */
+  --plane-white: #e9e6dd;
+  --plane-red: #d5372b;
+  --plane-blue: #1d4db9;
+  --plane-yellow: #f7cd1b;
+  --plane-grey: #a3a7ab;
+  --plane-black: #111111;
+
+  /* The thickness of the black lines between planes */
+  --line: clamp(6px, 0.9vw, 10px);
+
+  /* How long movements take. Set to zero when the visitor prefers less motion. */
+  --motion-fast: 160ms;
+  --motion-plane: 650ms;
+
+  --font: "Futura", "Avenir Next", "Century Gothic", "Helvetica Neue", Arial, sans-serif;
+}
