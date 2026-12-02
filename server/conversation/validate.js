@@ -145,6 +145,25 @@ function checkChip(chip, where, topicsById, issues) {
 }
 
 /**
+ * Checks a list of suggestions that must each lead to a topic, because they
+ * are offered when no topic is being spoken about that could be continued.
+ *
+ * @param {unknown[]} chips - The suggestions.
+ * @param {string} list - The name of the list in `persona.json`, for the problem message.
+ * @param {Map<string, { entries: { id: unknown }[] }>} topicsById - The topics, by ID.
+ * @param {string[]} issues - Problems are added here.
+ */
+function checkTopicSuggestions(chips, list, topicsById, issues) {
+  chips.forEach((chip, index) => {
+    const at = `persona.json, "${list}", suggestion ${index + 1}`;
+    checkChip(chip, at, topicsById, issues);
+    if (!isRecord(chip) || chip.topic === undefined || chip.continue !== undefined) {
+      issues.push(`${at}: a suggestion here must lead to a topic.`);
+    }
+  });
+}
+
+/**
  * Checks the file that describes Mondrian himself and what he says when he
  * cannot answer.
  *
@@ -185,17 +204,18 @@ function checkPersona(persona, topicsById) {
       'persona.json: "suggestions" is needed, with at least three questions that lead to topics.',
     );
   } else {
-    persona.suggestions.forEach((chip, index) => {
-      const at = `persona.json, suggestion ${index + 1}`;
-      checkChip(chip, at, topicsById, issues);
-      // A suggestion made when Mondrian cannot answer has no topic to continue, so it must name one.
-      if (!isRecord(chip) || chip.topic === undefined || chip.continue !== undefined) {
-        issues.push(`${at}: a suggestion here must lead to a topic.`);
-      }
-    });
+    checkTopicSuggestions(persona.suggestions, "suggestions", topicsById, issues);
     if (persona.suggestions.length < MINIMUM_FALLBACK_SUGGESTIONS) {
       issues.push(`persona.json: at least ${MINIMUM_FALLBACK_SUGGESTIONS} suggestions are needed.`);
     }
+  }
+
+  if (!isList(persona.opening)) {
+    issues.push(
+      'persona.json: "opening" is needed, with at least one question that leads to a topic.',
+    );
+  } else {
+    checkTopicSuggestions(persona.opening, "opening", topicsById, issues);
   }
 
   const continuation = persona.continuation;

@@ -22,6 +22,8 @@ export const PERSONA = {
     { label: "Say hello", topic: "greeting" },
     { label: "About ties", topic: "ties" },
   ],
+  // Offered with the greeting, after the greeting's own suggested questions.
+  opening: [{ label: "Say hello", topic: "greeting" }],
   continuation: {
     phrases: ["tell me more", "go on"],
     words: ["more", "why", "next", "explain"],

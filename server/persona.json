@@ -25,6 +25,7 @@
     { "label": "Tell me about Victory Boogie Woogie", "topic": "victory", "entry": "unfinished" },
     { "label": "Why straight lines?", "topic": "lines", "entry": "straight" }
   ],
+  "opening": [{ "label": "Take me through your life, from the beginning", "topic": "life" }],
   "continuation": {
     "phrases": [
       "tell me more",

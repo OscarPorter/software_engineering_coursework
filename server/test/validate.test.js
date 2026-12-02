@@ -133,6 +133,11 @@ describe("the content checker", () => {
       "must lead to a topic",
     ],
     [
+      "an opening suggestion that leads nowhere",
+      (c) => (c.persona.opening[0] = { label: "A question" }),
+      "must lead to a topic",
+    ],
+    [
       "continuation words with a capital letter",
       (c) => (c.persona.continuation.words = ["More"]),
       '"words" must be a non-empty list of lower-case',

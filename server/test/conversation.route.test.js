@@ -30,6 +30,43 @@ describe("POST /api/conversation", () => {
     assert.equal(response.body.match.via, "intent");
   });
 
+  test("the opening offers the tour after the greeting's own suggestions", async () => {
+    const response = await open();
+    const chips = response.body.chips;
+    const tour = chips.at(-1);
+
+    assert.deepEqual(
+      chips.slice(0, -1).map((chip) => chip.label),
+      [
+        "Why only primary colours?",
+        "What is De Stijl?",
+        "Tell me about New York",
+        "Where did you begin?",
+      ],
+    );
+    assert.deepEqual(tour, {
+      label: "Take me through your life, from the beginning",
+      topic: "life",
+    });
+  });
+
+  test("choosing it starts the tour", async () => {
+    const opening = await open();
+    const tour = opening.body.chips.at(-1);
+
+    const reply = await request(app)
+      .post("/api/chat")
+      .send({
+        sessionId: opening.body.sessionId,
+        message: tour.label,
+        intent: { topic: tour.topic },
+      });
+
+    assert.equal(reply.status, 200);
+    assert.equal(reply.body.topic, "life");
+    assert.equal(reply.body.entry, "beginnings");
+  });
+
   test("gives each new conversation its own session ID", async () => {
     const first = await open();
     const second = await open();

@@ -3,6 +3,7 @@ import express from "express";
 
 import { createFrontendRouter } from "./frontend.js";
 import { applyTurn, respond } from "./matcher.js";
+import persona from "./persona.json" with { type: "json" };
 import { messageLimiter, securityHeaders } from "./security.js";
 import { createSessionStore } from "./sessions.js";
 
@@ -98,9 +99,10 @@ function allowOnly(allowedOrigin) {
  * @param {import("./sessions.js").Session} session - The conversation.
  * @param {{ text: string, intent?: unknown }} input - What the visitor said, and
  * the suggestion they chose, if any.
+ * @param {object[]} [extraSuggestions] - Suggested questions to offer after the turn's own.
  * @returns {object} The turn, as sent to the client.
  */
-function playTurn(session, input) {
+function playTurn(session, input, extraSuggestions = []) {
   const turn = respond(input, session);
   applyTurn(session, turn);
 
@@ -109,7 +111,8 @@ function playTurn(session, input) {
     topic: turn.topic,
     entry: turn.entry,
     messages: turn.messages,
-    chips: turn.chips,
+    // The turn's own suggested questions come first, and whatever is offered with them after.
+    chips: [...turn.chips, ...extraSuggestions.map((chip) => ({ ...chip }))],
     layout: turn.layout,
     sources: turn.sources,
     match: turn.match,
@@ -156,9 +159,20 @@ export function createApp({
     response.json({ status: "ok" });
   });
 
-  /** Opens a conversation and returns Mondrian's opening line. */
+  /**
+   * Opens a conversation and returns Mondrian's opening line.
+   *
+   * The greeting's own suggested questions come first. What `persona.json`
+   * offers with them, such as the guided tour, comes after, so that the
+   * visitor sees the ordinary questions first.
+   */
   app.post("/api/conversation", limiter, (_request, response) => {
-    response.status(201).json(playTurn(sessions.create(), { intent: { topic: OPENING_TOPIC } }));
+    const opening = playTurn(
+      sessions.create(),
+      { intent: { topic: OPENING_TOPIC } },
+      persona.opening,
+    );
+    response.status(201).json(opening);
   });
 
   /** Ends a conversation, so that the visitor can start again. */
