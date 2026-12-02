@@ -112,9 +112,14 @@ export function rankTopics(message, content) {
     for (const [topicId, weight] of nearest) add(topicId, weight / 2);
   }
 
-  return [...scores.entries()]
-    .filter(([, score]) => score >= MATCH_THRESHOLD)
-    .map(([id, score]) => ({ topic: content.topics.get(id), score: round(score) }));
+  return (
+    [...scores.entries()]
+      .filter(([, score]) => score >= MATCH_THRESHOLD)
+      // Heaviest first. Topics that weigh the same keep the order in which they
+      // were weighed, which follows the content.
+      .sort(([, left], [, right]) => round(right) - round(left))
+      .map(([id, score]) => ({ topic: content.topics.get(id), score: round(score) }))
+  );
 }
 
 /**

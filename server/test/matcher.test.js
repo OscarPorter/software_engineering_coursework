@@ -36,6 +36,22 @@ describe("choosing a topic from the visitor's words", () => {
     assert.equal(turn.layout, "deStijl");
   });
 
+  test("answers with the heaviest topic, even when a lighter one comes first", () => {
+    // Colour comes before De Stijl in the content, but here weighs 3 against 6.
+    const turn = respond("Doesburg, De Stijl, and colour", newSession(), content);
+
+    assert.equal(turn.topic, "deStijl");
+    assert.equal(turn.match.score, 6);
+  });
+
+  test("asks about the two heaviest topics, even when a lighter one comes first", () => {
+    // Greeting weighs 2. Colour and De Stijl weigh 3 each.
+    const turn = respond("hello colour stijl", newSession(), content);
+
+    assert.equal(turn.topic, "clarify");
+    assert.deepEqual(labels(turn), ["About Colour", "About De Stijl"]);
+  });
+
   test("matches a keyword only as a whole word", () => {
     // "this" contains "hi", but it is not the greeting "hi".
     assert.equal(respond("What is this?", newSession(), content).topic, "fallback");

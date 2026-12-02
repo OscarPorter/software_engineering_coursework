@@ -51,7 +51,6 @@ export const TOPICS = [
   },
   {
     id: "colour",
-    title: "His colours",
     layout: "colour",
     keywords: { colour: 3, color: 3, primary: 3, why: 0.5 },
     sources: [{ title: "Piet Mondrian", url: "https://en.wikipedia.org/wiki/Piet_Mondrian" }],
