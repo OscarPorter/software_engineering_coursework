@@ -128,6 +128,40 @@ test("a deflection does not capture ordinary questions", () => {
   assert.equal(respond("what is the secret doctrine", newSession()).topic, "neoPlasticism");
 });
 
+test("the tour runs in order through his life", () => {
+  const session = newSession();
+  const first = respond({ intent: { topic: "life" } }, session);
+  applyTurn(session, first);
+  const chapters = [first.entry];
+
+  for (let n = 0; n < 5; n += 1) {
+    const turn = respond("Tell me more", session);
+    applyTurn(session, turn);
+    assert.equal(turn.topic, "life");
+    chapters.push(turn.entry);
+  }
+
+  assert.deepEqual(chapters, ["beginnings", "paris", "deStijl", "parisYears", "london", "newYork"]);
+});
+
+test("asking about his life reaches the tour, and a question that is also about his early life asks which was meant", () => {
+  const questions = [
+    "Where did you begin?",
+    "take me through your life",
+    "tell me your life story",
+    "what is your biography",
+    "timeline of your life",
+  ];
+  for (const question of questions) {
+    const turn = respond(question, newSession());
+    assert.equal(turn.topic, "life", `"${question}" does not reach the tour`);
+    assert.equal(turn.entry, "beginnings");
+  }
+
+  // "Paris" weighs as much for his early life as "life" does for the tour.
+  assert.equal(respond("what was your life like in paris", newSession()).topic, "clarify");
+});
+
 test("the opening suggestion leads to the greeting", () => {
   const turn = respond({ intent: { topic: "greeting" } }, newSession());
 

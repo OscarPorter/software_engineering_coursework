@@ -1592,5 +1592,206 @@
         ]
       }
     ]
+  },
+  {
+    "id": "life",
+    "title": "His life, from the beginning",
+    "layout": "home",
+    "keywords": {
+      "life": 3,
+      "biography": 3,
+      "timeline": 3,
+      "begin": 3,
+      "beginning": 3,
+      "tour": 2,
+      "autobiography": 2,
+      "chronology": 2,
+      "story": 2
+    },
+    "sources": [
+      {
+        "title": "Piet Mondrian - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Piet_Mondrian"
+      },
+      {
+        "title": "Piet Mondrian 1872-1944 - Tate",
+        "url": "https://www.tate.org.uk/art/artists/piet-mondrian-1651"
+      },
+      {
+        "title": "De Stijl - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/De_Stijl"
+      },
+      {
+        "title": "Mondrian Boogie Woogie: his final years in New York - Kunstmuseum Den Haag",
+        "url": "https://www.kunstmuseum.nl/en/exhibitions/mondrian-boogie-woogie"
+      },
+      {
+        "title": "Victory Boogie Woogie - Kunstmuseum Den Haag",
+        "url": "https://www.kunstmuseum.nl/en/collection/victory-boogie-woogie"
+      },
+      {
+        "title": "Piet Mondrian - Encyclopaedia Britannica",
+        "url": "https://www.britannica.com/biography/Piet-Mondrian"
+      }
+    ],
+    "entries": [
+      {
+        "id": "beginnings",
+        "label": "Amersfoort and Winterswijk",
+        "variants": [
+          [
+            "I was born in Amersfoort, in 1872. The family moved to Winterswijk, where my father was head teacher of a school.",
+            "My father drew, and my uncle Frits was a painter. At fourteen I began to study drawing, and in 1892, after qualifying to teach it, I entered the Academy in Amsterdam."
+          ],
+          [
+            "Amersfoort first, in 1872, and then Winterswijk: there my life begins.",
+            "I was taught to draw by my father and by my uncle Frits. I qualified to teach drawing, as my family wished, and in 1892 I entered the Academy in Amsterdam."
+          ]
+        ],
+        "chips": [
+          {
+            "label": "Where were you born?",
+            "topic": "early",
+            "entry": "born"
+          },
+          {
+            "label": "Tell me more",
+            "continue": true
+          }
+        ]
+      },
+      {
+        "id": "paris",
+        "label": "Paris, and the war",
+        "variants": [
+          [
+            "In 1912 I moved to Paris, and dropped the a from my name. There I came under the influence of Cubism, of Picasso and Braque, and painted studies of trees.",
+            "When the war began in 1914 I was visiting the Netherlands, and had to stay. At Laren I met Van der Leck, whose use of only the primary colours greatly influenced me."
+          ],
+          [
+            "Paris, in 1912. I had left the Netherlands, and I removed one letter from my name to mark it.",
+            "The war kept me in the Netherlands. In those years at Laren I met Van der Leck, and saw what could be done with the primary colours alone."
+          ]
+        ],
+        "chips": [
+          {
+            "label": "Why did you drop the a from your name?",
+            "topic": "early",
+            "entry": "name"
+          },
+          {
+            "label": "Tell me more",
+            "continue": true
+          }
+        ]
+      },
+      {
+        "id": "deStijl",
+        "label": "De Stijl",
+        "variants": [
+          [
+            "In 1917 Van Doesburg and I founded De Stijl. In its journal I set out my theory in twelve parts, and in 1920 it was published in French as Le Néoplasticisme.",
+            "Then Van Doesburg proposed the diagonal, and I left the group. A diagonal leans, and I had renounced what leans."
+          ],
+          [
+            "De Stijl began in 1917, with Van Doesburg. I called my own theory Neo-Plasticism, and set it out in twelve parts.",
+            "Le Néoplasticisme came out in 1920. When the diagonal was introduced, I could not follow, and I left."
+          ]
+        ],
+        "chips": [
+          {
+            "label": "What is De Stijl?",
+            "topic": "deStijl"
+          },
+          {
+            "label": "What is Neo-Plasticism?",
+            "topic": "neoPlasticism"
+          },
+          {
+            "label": "Tell me more",
+            "continue": true
+          }
+        ]
+      },
+      {
+        "id": "parisYears",
+        "label": "Paris again",
+        "variants": [
+          [
+            "I returned to Paris in 1919, and lived there until 1938, at the Rue du Départ. There, about 1920, I began to paint grids.",
+            "In the middle of the twenties I painted the lozenges: square canvases tilted by forty-five degrees, and hung as diamonds. Later my lines doubled, which I took from the work of my friend Marlow Moss."
+          ],
+          [
+            "Paris again, from 1919 to 1938, at the Rue du Départ. In 1920 the style I am known for began to appear.",
+            "The lozenge paintings came in the twenties, and in the thirties the double line. That I took from the work of my friend Marlow Moss."
+          ]
+        ],
+        "chips": [
+          {
+            "label": "What are the lozenge paintings?",
+            "topic": "lines",
+            "entry": "lozenge"
+          },
+          {
+            "label": "Tell me more",
+            "continue": true
+          }
+        ]
+      },
+      {
+        "id": "london",
+        "label": "London",
+        "variants": [
+          [
+            "In September 1938 I left Paris, in the face of the advancing fascism, and went to London. I lived in Hampstead, near Gabo and Ben Nicholson.",
+            "On the twenty-third of September, 1940, I sailed from Liverpool, in a convoy that German U-boats were hunting. Only when I saw the skyline of New York was I able to relax."
+          ],
+          [
+            "Paris was no longer safe, so in September 1938 I went to London, and lived in Hampstead.",
+            "Two years later, on 23 September 1940, I left Liverpool by ship. The convoy was hunted, and I stayed on deck until the skyline of New York appeared."
+          ]
+        ],
+        "chips": [
+          {
+            "label": "Why did you leave Europe?",
+            "topic": "newYork",
+            "entry": "leaving"
+          },
+          {
+            "label": "Tell me more",
+            "continue": true
+          }
+        ]
+      },
+      {
+        "id": "newYork",
+        "label": "New York",
+        "variants": [
+          [
+            "I am in New York now. The city is a grid, as a painting is, and here my colour returned: I paint coloured lines, in syncopated rhythms, and the jazz plays on the phonograph.",
+            "My studio is at 15 East 59th Street. Before me is a canvas I have not finished."
+          ],
+          [
+            "New York, where the streets cross at right angles, as my lines do. Here I dance to the boogie-woogie, and its rhythm has come into my work.",
+            "At 15 East 59th Street, in the best space I have ever inhabited, I am at work on a diamond of small blocks of colour. It is not finished."
+          ]
+        ],
+        "chips": [
+          {
+            "label": "Tell me about Victory Boogie Woogie",
+            "topic": "victory"
+          },
+          {
+            "label": "What music do you like?",
+            "topic": "jazz",
+            "entry": "music"
+          },
+          {
+            "label": "Tell me more",
+            "continue": true
+          }
+        ]
+      }
+    ]
   }
 ]
