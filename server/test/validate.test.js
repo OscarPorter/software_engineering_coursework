@@ -27,6 +27,7 @@ function problemsWith(content) {
 
 describe("the content checker", () => {
   const broken = [
+    ["a topic without an id", (c) => delete c.topics[0].id, "A topic has no id"],
     [
       "a topic id used twice",
       (c) => c.topics.push(structuredClone(c.topics[0])),

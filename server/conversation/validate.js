@@ -223,6 +223,8 @@ function checkTopic(topic, topicsById, issues) {
     issues.push("A topic is not an object.");
     return;
   }
+  // Without an id, a topic could not be named by a suggestion, nor found once loaded.
+  if (!isText(topic.id)) issues.push('A topic has no id. Every topic needs one, such as "colour".');
   const where = `topic "${String(topic.id)}"`;
 
   if (RESERVED_TOPIC_IDS.includes(topic.id)) {
