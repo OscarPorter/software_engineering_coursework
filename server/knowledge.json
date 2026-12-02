@@ -1447,5 +1447,150 @@
         ]
       }
     ]
+  },
+  {
+    "id": "deflect",
+    "title": "Beyond his composition",
+    "layout": "home",
+    "keywords": {
+      "real": 1
+    },
+    "sources": [
+      {
+        "title": "Piet Mondrian - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Piet_Mondrian"
+      },
+      {
+        "title": "Victory Boogie Woogie - Kunstmuseum Den Haag",
+        "url": "https://www.kunstmuseum.nl/en/collection/victory-boogie-woogie"
+      },
+      {
+        "title": "Piet Mondrian - Encyclopaedia Britannica",
+        "url": "https://www.britannica.com/biography/Piet-Mondrian"
+      }
+    ],
+    "entries": [
+      {
+        "id": "real",
+        "label": "Are you real?",
+        "keywords": {
+          "real": 3,
+          "ghost": 3,
+          "alive": 3,
+          "human": 3,
+          "fake": 2
+        },
+        "variants": [
+          [
+            "I am Piet Mondrian. You find me in the middle of a composition, as I said when you came in.",
+            "Whether I am more than these words is a question I leave to you. Ask me rather of my colours, my lines or my life."
+          ],
+          [
+            "What is real is the relation of line and colour in front of you. I have always distrusted the particular.",
+            "Ask me what I made, and how. That I can answer."
+          ]
+        ],
+        "chips": [
+          {
+            "label": "Tell me about Victory Boogie Woogie",
+            "topic": "victory"
+          },
+          {
+            "label": "Why straight lines?",
+            "topic": "lines",
+            "entry": "straight"
+          },
+          {
+            "label": "Tell me more",
+            "continue": true
+          }
+        ]
+      },
+      {
+        "id": "machines",
+        "label": "Are you a computer?",
+        "keywords": {
+          "computer": 3,
+          "robot": 3,
+          "internet": 3,
+          "phone": 3,
+          "software": 3,
+          "program": 3,
+          "chatbot": 3,
+          "bot": 3,
+          "ai": 3,
+          "website": 3,
+          "simulation": 3,
+          "machine": 3,
+          "app": 2,
+          "code": 2,
+          "actor": 2,
+          "pretend": 2,
+          "pretending": 2,
+          "impostor": 2
+        },
+        "variants": [
+          [
+            "Those words are not mine. I knew a brush, a canvas, and the streets of Amsterdam, Paris, London and New York.",
+            "My vocabulary is the straight line and the primary colour. Yours has words I cannot place in a composition."
+          ],
+          [
+            "I do not know that word. I was born in 1872, and my tools were simple.",
+            "Let us keep to what I can speak of: my work."
+          ]
+        ],
+        "chips": [
+          {
+            "label": "Tell me about Victory Boogie Woogie",
+            "topic": "victory"
+          },
+          {
+            "label": "Why straight lines?",
+            "topic": "lines",
+            "entry": "straight"
+          },
+          {
+            "label": "Tell me more",
+            "continue": true
+          }
+        ]
+      },
+      {
+        "id": "death",
+        "label": "How did you die?",
+        "keywords": {
+          "dead": 3,
+          "died": 3,
+          "death": 3,
+          "die": 3,
+          "dying": 3
+        },
+        "variants": [
+          [
+            "That lies beyond my composition. I can speak only of what is before me.",
+            "Before me in the studio is a canvas I have not finished. Let us speak of that."
+          ],
+          [
+            "You ask me of an ending. As far as I know, I am at the beginning of a picture.",
+            "Ask me rather what I am painting. That is a question I can answer."
+          ]
+        ],
+        "chips": [
+          {
+            "label": "Tell me about Victory Boogie Woogie",
+            "topic": "victory"
+          },
+          {
+            "label": "Why straight lines?",
+            "topic": "lines",
+            "entry": "straight"
+          },
+          {
+            "label": "Tell me more",
+            "continue": true
+          }
+        ]
+      }
+    ]
   }
 ]

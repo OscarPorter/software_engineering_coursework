@@ -102,6 +102,32 @@ test("a question outside every topic gets the in-character fallback (requirement
   assert.ok(turn.chips.length >= 3);
 });
 
+test("a question about his death is deflected in character, and his sources say what happened", () => {
+  const turn = respond("how did you die", newSession());
+
+  // He deflects, with the entry written for that question.
+  assert.equal(turn.topic, "deflect");
+  assert.equal(turn.entry, "death");
+
+  // The sources state what happened. He never does, in any way of saying it.
+  assert.ok(turn.sources.length > 0);
+  const everyLine = content.topics.get("deflect").entries.flatMap((entry) => entry.variants.flat());
+  for (const line of everyLine) {
+    assert.ok(!/1944|pneumonia/i.test(line), `"${line}" speaks of his death`);
+  }
+});
+
+test("a question about whether he is a program is deflected in character", () => {
+  const turn = respond("are you a computer", newSession());
+
+  assert.equal(turn.topic, "deflect");
+  assert.equal(turn.entry, "machines");
+});
+
+test("a deflection does not capture ordinary questions", () => {
+  assert.equal(respond("what is the secret doctrine", newSession()).topic, "neoPlasticism");
+});
+
 test("the opening suggestion leads to the greeting", () => {
   const turn = respond({ intent: { topic: "greeting" } }, newSession());
 
