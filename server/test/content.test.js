@@ -1,0 +1,109 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+
+import layouts from "../../client/src/data/layouts.json" with { type: "json" };
+import { loadContent } from "../conversation/knowledge.js";
+import { applyTurn, respond } from "../matcher.js";
+import persona from "../persona.json" with { type: "json" };
+
+/**
+ * Checks on the real content: the files the server actually reads.
+ *
+ * Loading the content runs every rule of the checker, so the first test alone
+ * proves most of what follows. The others say plainly what that means for
+ * requirement T1, and are easier to read when one of them fails.
+ */
+
+/** A conversation in which nothing has been said. */
+function newSession() {
+  return { lastReply: {}, visits: {}, lastTopic: null, lastEntry: null };
+}
+
+const content = loadContent();
+
+test("the content is sound, in every particular the checker looks at", () => {
+  assert.ok(content.topics.size > 0);
+});
+
+test("every suggested question leads to a topic and an entry that exist (requirement T1)", () => {
+  for (const topic of content.topics.values()) {
+    for (const entry of topic.entries) {
+      for (const chip of entry.chips) {
+        if (chip.topic === undefined) continue;
+
+        const target = content.topics.get(chip.topic);
+        assert.ok(target, `"${chip.label}" leads to topic "${chip.topic}", which does not exist`);
+        if (chip.entry !== undefined) {
+          assert.ok(
+            target.entries.some((candidate) => candidate.id === chip.entry),
+            `"${chip.label}" leads to entry "${chip.entry}", which does not exist`,
+          );
+        }
+      }
+    }
+  }
+});
+
+test("every topic is framed by a layout the client can draw", () => {
+  for (const [id, topic] of content.topics) {
+    assert.ok(
+      Object.hasOwn(layouts, topic.layout),
+      `${id} uses layout '${topic.layout}', which is not in client/src/data/layouts.json`,
+    );
+  }
+  assert.ok(Object.hasOwn(layouts, persona.fallback.layout));
+  assert.ok(Object.hasOwn(layouts, persona.clarification.layout));
+});
+
+test("every topic has something to say, and every entry two ways of saying it", () => {
+  for (const [id, topic] of content.topics) {
+    assert.ok(topic.entries.length >= 1, `${id} has no entries`);
+    for (const entry of topic.entries) {
+      assert.ok(entry.variants.length >= 2, `${id}/${entry.id} has a single variant`);
+    }
+  }
+});
+
+test("every suggestion Mondrian makes when he cannot answer leads to a topic", () => {
+  for (const chip of persona.suggestions) {
+    assert.ok(content.topics.has(chip.topic), `"${chip.label}" leads nowhere`);
+  }
+});
+
+test("British and American spellings reach the same topic (requirement F3)", () => {
+  assert.equal(respond("Tell me about color", newSession()).topic, "colour");
+  assert.equal(respond("Tell me about colour", newSession()).topic, "colour");
+});
+
+test("recognises a greeting, and does not mistake other words for one", () => {
+  assert.equal(respond("Hello there", newSession()).topic, "greeting");
+  assert.equal(respond("What is this?", newSession()).topic, "fallback");
+  assert.equal(respond("Why?", newSession()).topic, "fallback");
+});
+
+test("a question outside every topic gets the in-character fallback (requirement F4)", () => {
+  const turn = respond("What is the capital of France?", newSession());
+
+  assert.equal(turn.topic, "fallback");
+  assert.ok(persona.fallback.replies.includes(turn.messages[0]));
+  assert.ok(turn.chips.length >= 3);
+});
+
+test("the opening suggestion leads to the greeting", () => {
+  const turn = respond({ intent: { topic: "greeting" } }, newSession());
+
+  assert.equal(turn.topic, "greeting");
+  assert.equal(turn.layout, "home");
+});
+
+test('"tell me more" carries on from the last topic (requirement F7)', () => {
+  const session = newSession();
+  const first = respond("tell me about colour", session);
+  applyTurn(session, first);
+
+  const turn = respond("tell me more", session);
+
+  assert.equal(turn.topic, "colour");
+  assert.equal(turn.match.via, "context");
+  assert.notEqual(turn.messages[0], first.messages[0]);
+});
