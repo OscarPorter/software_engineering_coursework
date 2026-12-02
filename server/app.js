@@ -3,7 +3,7 @@ import express from "express";
 
 import { createFrontendRouter } from "./frontend.js";
 import { applyTurn, respond } from "./matcher.js";
-import { securityHeaders } from "./security.js";
+import { messageLimiter, securityHeaders } from "./security.js";
 import { createSessionStore } from "./sessions.js";
 
 /** The most characters a message may contain (requirement F13). */
@@ -129,12 +129,15 @@ function playTurn(session, input) {
  * @param {string | null} [options.clientDirectory] - Where the frontend has
  * been built, to serve the page from the same address as the API. `null`, the
  * default, serves the API alone.
+ * @param {{ windowMs?: number, limit?: number }} [options.messageLimit] - How
+ * many messages one address may send. The default is the server's own limit.
  * @returns {express.Express} The application.
  */
 export function createApp({
   corsOrigin = DEFAULT_CORS_ORIGIN,
   sessions = createSessionStore(),
   clientDirectory = null,
+  messageLimit = {},
 } = {}) {
   const app = express();
 
@@ -144,13 +147,17 @@ export function createApp({
   app.use(cors({ origin: allowOnly(corsOrigin), methods: ["GET", "POST", "DELETE"] }));
   app.use(express.json({ limit: BODY_LIMIT }));
 
+  // On every route that writes, and before anything else, so that even a
+  // rejected message is counted.
+  const limiter = messageLimiter(messageLimit);
+
   /** Confirms that the API is running. */
   app.get("/api/health", (_request, response) => {
     response.json({ status: "ok" });
   });
 
   /** Opens a conversation and returns Mondrian's opening line. */
-  app.post("/api/conversation", (_request, response) => {
+  app.post("/api/conversation", limiter, (_request, response) => {
     response.status(201).json(playTurn(sessions.create(), { intent: { topic: OPENING_TOPIC } }));
   });
 
@@ -168,7 +175,7 @@ export function createApp({
    * conversation starts. The `intent` is the target of the suggestion the
    * visitor chose, if they chose one.
    */
-  app.post("/api/chat", (request, response) => {
+  app.post("/api/chat", limiter, (request, response) => {
     const body = request.body ?? {};
 
     const messageError = validateMessage(body.message);

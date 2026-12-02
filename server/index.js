@@ -2,6 +2,7 @@ import "dotenv/config";
 
 import { createApp } from "./app.js";
 import { BUILD_DIRECTORY, isBuilt } from "./frontend.js";
+import { limitFromSetting } from "./security.js";
 import { createSessionStore } from "./sessions.js";
 
 const port = process.env.PORT || 4000;
@@ -12,6 +13,7 @@ const app = createApp({
   corsOrigin,
   sessions: createSessionStore(),
   clientDirectory: BUILD_DIRECTORY,
+  messageLimit: { limit: limitFromSetting(process.env.MESSAGES_PER_MINUTE) },
 });
 
 const server = app.listen(port, () => {

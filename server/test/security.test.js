@@ -6,6 +6,7 @@ import { join } from "node:path";
 import request from "supertest";
 
 import { createApp } from "../app.js";
+import { DEFAULT_MESSAGES_PER_MINUTE, limitFromSetting } from "../security.js";
 import { createSessionStore } from "../sessions.js";
 
 /**
@@ -117,5 +118,100 @@ describe("security headers", () => {
     const response = await request(app).get("/api/health");
 
     assert.equal(response.headers["x-powered-by"], undefined);
+  });
+});
+
+describe("the limit on messages", () => {
+  /** Sends a message to the application and returns the response. */
+  const send = (application) => request(application).post("/api/chat").send({ message: "hello" });
+
+  test("a visitor may send more messages in a minute than even instant clicking needs", async () => {
+    const plain = createApp({ sessions: createSessionStore() });
+
+    // Measured in a browser: a visitor who clicks a suggestion the instant it appears
+    // manages 70 turns a minute with movement on. The limit must be above that.
+    for (let attempt = 1; attempt <= 71; attempt += 1) {
+      const response = await send(plain);
+
+      assert.equal(response.status, 200, `message ${attempt}`);
+    }
+  });
+
+  test("beyond the limit, a message is refused in the project's error shape", async () => {
+    const strict = createApp({ sessions: createSessionStore(), messageLimit: { limit: 3 } });
+    for (let attempt = 0; attempt < 3; attempt += 1) await send(strict);
+
+    const response = await send(strict);
+
+    assert.equal(response.status, 429);
+    assert.equal(response.body.error.code, "RATE_LIMITED");
+    assert.equal(typeof response.body.error.message, "string");
+  });
+
+  test("the refusal says when to try again, and still carries the security headers", async () => {
+    const strict = createApp({ sessions: createSessionStore(), messageLimit: { limit: 1 } });
+    await send(strict);
+
+    const response = await send(strict);
+
+    assert.ok(Number(response.headers["retry-after"]) >= 1, "no Retry-After header");
+    assert.ok(response.headers["content-security-policy"], "no content security policy");
+  });
+
+  test("opening a conversation counts as a message", async () => {
+    const strict = createApp({ sessions: createSessionStore(), messageLimit: { limit: 2 } });
+    await request(strict).post("/api/conversation");
+    await request(strict).post("/api/conversation");
+
+    const response = await request(strict).post("/api/conversation");
+
+    assert.equal(response.status, 429);
+  });
+
+  test("a message that is rejected counts too, so that rubbish cannot be sent freely", async () => {
+    const strict = createApp({ sessions: createSessionStore(), messageLimit: { limit: 1 } });
+    await request(strict).post("/api/chat").send({});
+
+    const response = await send(strict);
+
+    assert.equal(response.status, 429);
+  });
+
+  test("the limit is on sending, not on reading or on ending a conversation", async () => {
+    const strict = createApp({ sessions: createSessionStore(), messageLimit: { limit: 1 } });
+    const opened = await request(strict).post("/api/conversation");
+    await send(strict);
+    assert.equal((await send(strict)).status, 429);
+
+    assert.equal((await request(strict).get("/api/health")).status, 200);
+    const ended = await request(strict).delete(`/api/conversation/${opened.body.sessionId}`);
+    assert.equal(ended.status, 204);
+  });
+
+  test("the visitor may send again once the window has passed", async () => {
+    const brief = createApp({
+      sessions: createSessionStore(),
+      messageLimit: { limit: 2, windowMs: 100 },
+    });
+    for (let attempt = 0; attempt < 3; attempt += 1) await send(brief);
+
+    // The count clears on a timer, so look again until it has.
+    let status = 429;
+    for (const deadline = Date.now() + 3000; status === 429 && Date.now() < deadline;) {
+      await new Promise((resolve) => setTimeout(resolve, 100));
+      status = (await send(brief)).status;
+    }
+
+    assert.equal(status, 200, "still refused three seconds after a window of a tenth of a second");
+  });
+
+  test("the setting accepts only a whole number of messages", () => {
+    assert.equal(limitFromSetting(undefined), DEFAULT_MESSAGES_PER_MINUTE);
+    assert.equal(limitFromSetting(""), DEFAULT_MESSAGES_PER_MINUTE);
+    assert.equal(limitFromSetting("many"), DEFAULT_MESSAGES_PER_MINUTE);
+    assert.equal(limitFromSetting("0"), DEFAULT_MESSAGES_PER_MINUTE);
+    assert.equal(limitFromSetting("-5"), DEFAULT_MESSAGES_PER_MINUTE);
+    assert.equal(limitFromSetting("2.5"), DEFAULT_MESSAGES_PER_MINUTE);
+    assert.equal(limitFromSetting("5"), 5);
   });
 });
