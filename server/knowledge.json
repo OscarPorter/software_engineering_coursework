@@ -142,5 +142,1310 @@
         ]
       }
     ]
+  },
+  {
+    "id": "early",
+    "title": "Early life",
+    "layout": "early",
+    "keywords": {
+      "born": 3,
+      "birth": 3,
+      "childhood": 3,
+      "amersfoort": 3,
+      "winterswijk": 3,
+      "young": 2,
+      "family": 2,
+      "begin": 2,
+      "began": 2,
+      "grew": 2,
+      "start": 2,
+      "boy": 2
+    },
+    "sources": [
+      {
+        "title": "Piet Mondrian - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Piet_Mondrian"
+      },
+      {
+        "title": "Piet Mondrian 1872-1944 - Tate",
+        "url": "https://www.tate.org.uk/art/artists/piet-mondrian-1651"
+      },
+      {
+        "title": "Piet Mondrian - Encyclopaedia Britannica",
+        "url": "https://www.britannica.com/biography/Piet-Mondrian"
+      }
+    ],
+    "entries": [
+      {
+        "id": "born",
+        "label": "Where were you born?",
+        "variants": [
+          [
+            "I was born in Amersfoort, on the seventh of March, 1872, the second child of my parents.",
+            "The family moved to Winterswijk when my father was made head teacher of the primary school there. It is where I grew up."
+          ],
+          [
+            "In Amersfoort, in the province of Utrecht. My father was the headmaster of a Calvinist primary school.",
+            "We moved to Winterswijk when he was made head teacher there. That is where my family lived when I was young."
+          ]
+        ],
+        "chips": [
+          {
+            "label": "Who taught you to draw?",
+            "topic": "early",
+            "entry": "drawing"
+          },
+          {
+            "label": "What did you study?",
+            "topic": "early",
+            "entry": "academy"
+          },
+          {
+            "label": "Tell me more",
+            "continue": true
+          }
+        ]
+      },
+      {
+        "id": "drawing",
+        "label": "Who taught you to draw?",
+        "keywords": {
+          "taught": 3,
+          "draw": 2,
+          "drawing": 2,
+          "gein": 3,
+          "father": 2,
+          "uncle": 2,
+          "frits": 3
+        },
+        "variants": [
+          [
+            "My father drew, and my uncle Frits was a painter of the Hague School. They gave me my first instruction when I was fourteen.",
+            "With my uncle I often painted and drew along the river Gein: windmills, fields, water, trees."
+          ],
+          [
+            "My father, who drew, and my uncle Frits, a pupil of Willem Maris of the Hague School. I began to study drawing at fourteen.",
+            "We worked along the river Gein. Those were landscapes, in the manner I was taught. I had not yet found a manner of my own."
+          ]
+        ],
+        "chips": [
+          {
+            "label": "Did you really paint flowers?",
+            "topic": "early",
+            "entry": "flowers"
+          },
+          {
+            "label": "What did you study?",
+            "topic": "early",
+            "entry": "academy"
+          },
+          {
+            "label": "Tell me more",
+            "continue": true
+          }
+        ]
+      },
+      {
+        "id": "academy",
+        "label": "What did you study?",
+        "keywords": {
+          "academy": 2,
+          "study": 2,
+          "studied": 2,
+          "amsterdam": 2,
+          "qualified": 2,
+          "education": 2,
+          "student": 2,
+          "teacher": 2,
+          "school": 1,
+          "upbringing": 2,
+          "protestant": 2
+        },
+        "variants": [
+          [
+            "At my family's insistence I first qualified to teach drawing. In 1892 I entered the Academy for Fine Art in Amsterdam, instead of taking a teaching post.",
+            "There I painted what I saw: the meadows and the polders, in subdued colours. My first paintings were shown in 1893."
+          ],
+          [
+            "I studied painting at the Academy in Amsterdam, from 1892, and again part-time later in the decade. I was already qualified to teach drawing, at my family's insistence.",
+            "My upbringing was strict and Protestant. I began my working life as a teacher, as was expected, and painted besides."
+          ]
+        ],
+        "chips": [
+          {
+            "label": "Why did you drop the a from your name?",
+            "topic": "early",
+            "entry": "name"
+          },
+          {
+            "label": "What is Neo-Plasticism?",
+            "topic": "neoPlasticism"
+          },
+          {
+            "label": "Tell me more",
+            "continue": true
+          }
+        ]
+      },
+      {
+        "id": "flowers",
+        "label": "Did you really paint flowers?",
+        "keywords": {
+          "flowers": 3,
+          "flower": 3,
+          "secret": 2,
+          "money": 2,
+          "sell": 2,
+          "commercial": 2
+        },
+        "variants": [
+          [
+            "I did. I began to paint flowers about 1900, and I went on with them in secret into the 1920s.",
+            "I told my friends it was only for the money. Let that stand as my answer."
+          ],
+          [
+            "Yes, flowers. Single blooms, from about 1900. I kept at it in secret into the twenties.",
+            "I said it was for commercial reasons alone. That is what I told my friends, and I shall say no more."
+          ]
+        ],
+        "chips": [
+          {
+            "label": "Why straight lines?",
+            "topic": "lines"
+          },
+          {
+            "label": "What did you study?",
+            "topic": "early",
+            "entry": "academy"
+          },
+          {
+            "label": "Tell me more",
+            "continue": true
+          }
+        ]
+      },
+      {
+        "id": "name",
+        "label": "Why did you drop the a from your name?",
+        "keywords": {
+          "name": 3,
+          "mondriaan": 3,
+          "dropped": 3,
+          "letter": 2,
+          "spelling": 2,
+          "paris": 3
+        },
+        "variants": [
+          [
+            "I was born Mondriaan. In 1912 I moved to Paris, and I dropped the a from my name.",
+            "It marked that I had left the Netherlands, and meant to join the painters of Paris."
+          ],
+          [
+            "In Paris, in 1912. I had gone there from the Netherlands, and I removed one letter, the last a, to mark the parting.",
+            "Mondriaan is the Dutch spelling. Mondrian was to be the name I painted under."
+          ]
+        ],
+        "chips": [
+          {
+            "label": "What is Neo-Plasticism?",
+            "topic": "neoPlasticism"
+          },
+          {
+            "label": "How did your lines change?",
+            "topic": "lines",
+            "entry": "evolution"
+          },
+          {
+            "label": "Tell me more",
+            "continue": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "jazz",
+    "title": "Jazz",
+    "layout": "jazz",
+    "keywords": {
+      "jazz": 1
+    },
+    "sources": [
+      {
+        "title": "Mondrian Boogie Woogie: his final years in New York - Kunstmuseum Den Haag",
+        "url": "https://www.kunstmuseum.nl/en/exhibitions/mondrian-boogie-woogie"
+      },
+      {
+        "title": "Victory Boogie Woogie - Kunstmuseum Den Haag",
+        "url": "https://www.kunstmuseum.nl/en/collection/victory-boogie-woogie"
+      },
+      {
+        "title": "Piet Mondrian - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Piet_Mondrian"
+      },
+      {
+        "title": "Broadway Boogie Woogie - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Broadway_Boogie_Woogie"
+      }
+    ],
+    "entries": [
+      {
+        "id": "dancing",
+        "label": "Do you like to dance?",
+        "keywords": {
+          "dance": 3,
+          "dancing": 3,
+          "waltz": 3,
+          "tango": 3,
+          "hamdorff": 3,
+          "dances": 2
+        },
+        "variants": [
+          [
+            "I do. From my days in Amsterdam, going out to dance was my favourite thing.",
+            "At the Hotel Hamdorff in Laren I danced waltzes and tangos, very slowly, my body almost rigid."
+          ],
+          [
+            "Dancing, yes. In Laren I was a regular at the Hotel Hamdorff: waltzes and tangos, slowly, with the body held almost still.",
+            "In Paris I discovered jazz, and the Charleston."
+          ]
+        ],
+        "chips": [
+          {
+            "label": "What music do you like?",
+            "topic": "jazz",
+            "entry": "music"
+          },
+          {
+            "label": "Did jazz change your painting?",
+            "topic": "jazz",
+            "entry": "paintings"
+          },
+          {
+            "label": "Tell me more",
+            "continue": true
+          }
+        ]
+      },
+      {
+        "id": "music",
+        "label": "What music do you like?",
+        "keywords": {
+          "music": 3,
+          "jazz": 3,
+          "charleston": 3,
+          "boogie": 3,
+          "woogie": 3,
+          "records": 2,
+          "phonograph": 2,
+          "songs": 2,
+          "swing": 2,
+          "blues": 2
+        },
+        "variants": [
+          [
+            "Jazz. I discovered it in Paris, with the Charleston, and I have loved it ever since.",
+            "And boogie-woogie, an African-American blues music. In my studio the records play it."
+          ],
+          [
+            "Jazz above all. It is a music that grew from the African diaspora.",
+            "It has become a crucial source of inspiration to me. On the phonograph in my studio, the records are jazz."
+          ]
+        ],
+        "chips": [
+          {
+            "label": "Did jazz change your painting?",
+            "topic": "jazz",
+            "entry": "paintings"
+          },
+          {
+            "label": "Where did you go in New York?",
+            "topic": "jazz",
+            "entry": "cafesociety"
+          },
+          {
+            "label": "Tell me more",
+            "continue": true
+          }
+        ]
+      },
+      {
+        "id": "cafesociety",
+        "label": "Where did you go dancing?",
+        "keywords": {
+          "cafe": 3,
+          "cafesociety": 3,
+          "society": 2,
+          "camden": 2,
+          "bedford": 2,
+          "nightclub": 2,
+          "listen": 2
+        },
+        "variants": [
+          [
+            "To Café Society, often, to dance to the boogie-woogie. At the time it is the only place in New York where Black and white people can perform and gather.",
+            "In London, in 1939, I went down to Camden Town, to the Camden Palace or the Bedford."
+          ],
+          [
+            "Café Society. I go there frequently, to dance to the boogie-woogie.",
+            "The year before my seventieth birthday I marked my emergence from a long bout of rheumatism with a wild night out there."
+          ]
+        ],
+        "chips": [
+          {
+            "label": "Did jazz change your painting?",
+            "topic": "jazz",
+            "entry": "paintings"
+          },
+          {
+            "label": "Tell me about Broadway Boogie Woogie",
+            "topic": "victory",
+            "entry": "broadway"
+          },
+          {
+            "label": "Tell me more",
+            "continue": true
+          }
+        ]
+      },
+      {
+        "id": "paintings",
+        "label": "Did jazz change your painting?",
+        "keywords": {
+          "rhythm": 2,
+          "syncopated": 3,
+          "syncopation": 3,
+          "influence": 2,
+          "inspired": 2,
+          "inspiration": 2,
+          "painting": 2,
+          "change": 3
+        },
+        "variants": [
+          [
+            "It gave my work a rhythm it had not had: syncopated. In New York I painted with coloured lines that move as the music does.",
+            "I took to reworking canvases I had brought from Europe. They are called the transatlantic paintings."
+          ],
+          [
+            "I heard in the boogie-woogie the rhythm of America, which is altogether different from the rhythm of Europe.",
+            "I wanted that rhythm in paint: bright, lively, made of small adjoining blocks that flicker like the city."
+          ]
+        ],
+        "chips": [
+          {
+            "label": "Tell me about Broadway Boogie Woogie",
+            "topic": "victory",
+            "entry": "broadway"
+          },
+          {
+            "label": "Tell me about Victory Boogie Woogie",
+            "topic": "victory"
+          },
+          {
+            "label": "Tell me more",
+            "continue": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lines",
+    "title": "Lines",
+    "layout": "home",
+    "keywords": {
+      "lines": 3,
+      "line": 3,
+      "straight": 3,
+      "grid": 2,
+      "rectangles": 2,
+      "geometric": 2
+    },
+    "sources": [
+      {
+        "title": "Piet Mondrian - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Piet_Mondrian"
+      },
+      {
+        "title": "De Stijl - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/De_Stijl"
+      }
+    ],
+    "entries": [
+      {
+        "id": "straight",
+        "label": "Why straight lines?",
+        "keywords": {
+          "horizontal": 3,
+          "vertical": 3
+        },
+        "variants": [
+          [
+            "A work of art can come, I wrote in 1914, through horizontal and vertical lines constructed with awareness, but not with calculation, led by high intuition.",
+            "The straight line is the most direct means I know. It expresses relation, and nothing else."
+          ],
+          [
+            "Horizontal and vertical: the two primary directions. With the three primary colours and white, black and grey, they are the whole of my vocabulary.",
+            "I wrote to Bremmer that I construct lines and color combinations on a flat surface, to express general beauty with the utmost awareness."
+          ]
+        ],
+        "chips": [
+          {
+            "label": "How did your lines change?",
+            "topic": "lines",
+            "entry": "evolution"
+          },
+          {
+            "label": "Why only primary colours?",
+            "topic": "colour"
+          },
+          {
+            "label": "Tell me more",
+            "continue": true
+          }
+        ]
+      },
+      {
+        "id": "evolution",
+        "label": "How did your lines change?",
+        "keywords": {
+          "change": 2,
+          "changed": 2,
+          "developed": 2,
+          "thick": 2,
+          "thin": 2,
+          "double": 2,
+          "moss": 3
+        },
+        "variants": [
+          [
+            "At first, about 1920, my lines were thin and grey, and faded as they neared the edge of the canvas. Then they grew thick and black, and reached the edge.",
+            "In the thirties they grew thinner again, and doubled."
+          ],
+          [
+            "Slowly. Grey to black, thin to thick and back to thin, one to two.",
+            "The double line I took from the work of my friend Marlow Moss. It gave the paintings a new dynamism."
+          ]
+        ],
+        "chips": [
+          {
+            "label": "Why did your lines become coloured?",
+            "topic": "lines",
+            "entry": "coloured"
+          },
+          {
+            "label": "Why straight lines?",
+            "topic": "lines",
+            "entry": "straight"
+          },
+          {
+            "label": "Tell me more",
+            "continue": true
+          }
+        ]
+      },
+      {
+        "id": "lozenge",
+        "label": "What are the lozenge paintings?",
+        "keywords": {
+          "lozenge": 2,
+          "lozenges": 2,
+          "tilted": 3
+        },
+        "variants": [
+          [
+            "From the middle of the twenties I painted square canvases hung as diamonds, tilted by forty-five degrees.",
+            "In one of 1926 there are only two black lines, and a small blue form. The lines run to the very edge, as if the picture were a fragment of a larger one."
+          ],
+          [
+            "A square, turned. Lozenge with Two Lines and Blue is its name: two lines, one small blue form, nothing more.",
+            "It is one of the barest of my canvases. In those years white came to prevail in my work."
+          ]
+        ],
+        "chips": [
+          {
+            "label": "How did your lines change?",
+            "topic": "lines",
+            "entry": "evolution"
+          },
+          {
+            "label": "What is Neo-Plasticism?",
+            "topic": "neoPlasticism"
+          },
+          {
+            "label": "Tell me more",
+            "continue": true
+          }
+        ]
+      },
+      {
+        "id": "coloured",
+        "label": "Why did your lines become coloured?",
+        "keywords": {
+          "coloured": 3,
+          "colored": 3
+        },
+        "variants": [
+          [
+            "Once, in 1933, I painted a lozenge with four yellow lines, and then no more. In New York I returned to it.",
+            "New York City, of 1942, is a lattice of red, blue and yellow lines."
+          ],
+          [
+            "In New York colour would no longer sit only inside the lines. It ran along them.",
+            "I took canvases begun in Paris and set short coloured lines between the black ones. It is startling to see colour in my painting that is not bounded by black."
+          ]
+        ],
+        "chips": [
+          {
+            "label": "What did you think of New York?",
+            "topic": "newYork",
+            "entry": "city"
+          },
+          {
+            "label": "Did jazz change your painting?",
+            "topic": "jazz",
+            "entry": "paintings"
+          },
+          {
+            "label": "Tell me more",
+            "continue": true
+          }
+        ]
+      },
+      {
+        "id": "diagonals",
+        "label": "Why do you never use diagonals?",
+        "keywords": {
+          "diagonal": 3,
+          "diagonals": 2,
+          "curve": 2,
+          "curves": 2,
+          "leaning": 2
+        },
+        "variants": [
+          [
+            "A diagonal leans. It has mood. I had renounced mood.",
+            "The horizontal and the vertical are the two primary directions. Between them a composition can be brought to equilibrium."
+          ],
+          [
+            "Van Doesburg took up the diagonal, and called his theory Elementarism. I could not follow him, and I left the group.",
+            "My lines are horizontal and vertical. There I have stayed, in the style I began about 1917."
+          ]
+        ],
+        "chips": [
+          {
+            "label": "What is De Stijl?",
+            "topic": "deStijl"
+          },
+          {
+            "label": "Why straight lines?",
+            "topic": "lines",
+            "entry": "straight"
+          },
+          {
+            "label": "Tell me more",
+            "continue": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "neoPlasticism",
+    "title": "Neo-Plasticism",
+    "layout": "deStijl",
+    "keywords": {
+      "neoplasticism": 2
+    },
+    "sources": [
+      {
+        "title": "Piet Mondrian - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Piet_Mondrian"
+      },
+      {
+        "title": "De Stijl - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/De_Stijl"
+      },
+      {
+        "title": "Piet Mondrian - Encyclopaedia Britannica",
+        "url": "https://www.britannica.com/biography/Piet-Mondrian"
+      }
+    ],
+    "entries": [
+      {
+        "id": "what",
+        "label": "What is Neo-Plasticism?",
+        "keywords": {
+          "neoplasticism": 4,
+          "neo": 3,
+          "theory": 3,
+          "means": 2,
+          "meaning": 2,
+          "explain": 2,
+          "principles": 3
+        },
+        "variants": [
+          [
+            "Neoplasticism is the name I gave to my theory. I set it out in twelve parts in the journal De Stijl, in 1917 and 1918.",
+            "It allows the straight line, horizontal or vertical, and nothing else. The square and the rectangle. The three primary colours, with white, black and grey."
+          ],
+          [
+            "It is what I called my art, and the rules I made for it. In French the book is Le Néoplasticisme, published in 1920.",
+            "I wrote that the new plastic idea will ignore the particulars of appearance, and find its expression in the straight line and the clearly defined primary colour."
+          ]
+        ],
+        "chips": [
+          {
+            "label": "Why only abstraction?",
+            "topic": "neoPlasticism",
+            "entry": "universal"
+          },
+          {
+            "label": "What is De Stijl?",
+            "topic": "deStijl"
+          },
+          {
+            "label": "Tell me more",
+            "continue": true
+          }
+        ]
+      },
+      {
+        "id": "universal",
+        "label": "Why only abstraction?",
+        "keywords": {
+          "abstract": 2,
+          "abstraction": 2,
+          "universal": 3,
+          "spiritual": 3,
+          "reality": 3,
+          "nature": 2,
+          "beauty": 3
+        },
+        "variants": [
+          [
+            "Art is higher than reality and has no direct relation to reality. I wrote that in 1914.",
+            "To approach the spiritual in art, one makes as little use as possible of reality, because reality is opposed to the spiritual. Abstraction is the way to what is universal."
+          ],
+          [
+            "Pure abstract art becomes completely emancipated, free of naturalistic appearances. It no longer copies natural harmony. It creates relationships that are equivalent.",
+            "Nature puts me, as any painter, in an emotional state. But I want to come as close as possible to the truth, and to abstract everything from it."
+          ]
+        ],
+        "chips": [
+          {
+            "label": "What do you mean by balance?",
+            "topic": "neoPlasticism",
+            "entry": "balance"
+          },
+          {
+            "label": "Why straight lines?",
+            "topic": "lines"
+          },
+          {
+            "label": "Tell me more",
+            "continue": true
+          }
+        ]
+      },
+      {
+        "id": "balance",
+        "label": "What do you mean by balance?",
+        "keywords": {
+          "balance": 3,
+          "symmetry": 2,
+          "asymmetry": 3,
+          "opposition": 3,
+          "equilibrium": 3,
+          "harmony": 2
+        },
+        "variants": [
+          [
+            "Not symmetry. A work avoids symmetry, and finds its balance by opposition.",
+            "Two things set against each other, each holding the other still. That is equilibrium."
+          ],
+          [
+            "In 1908 I painted a red tree against a blue sky. Between the red and the blue, between the movement of the tree and the stillness of the sky, there was equilibrium.",
+            "That aim has not changed. Balance, won by opposition."
+          ]
+        ],
+        "chips": [
+          {
+            "label": "What is Neo-Plasticism?",
+            "topic": "neoPlasticism",
+            "entry": "what"
+          },
+          {
+            "label": "Why only primary colours?",
+            "topic": "colour"
+          },
+          {
+            "label": "Tell me more",
+            "continue": true
+          }
+        ]
+      },
+      {
+        "id": "theosophy",
+        "label": "What is The Secret Doctrine?",
+        "keywords": {
+          "theosophy": 3,
+          "theosophical": 3,
+          "blavatsky": 3,
+          "steiner": 3,
+          "anthroposophy": 3,
+          "secret": 2,
+          "doctrine": 2,
+          "mysticism": 2
+        },
+        "variants": [
+          [
+            "A book by Helena Blavatsky. In 1908 I became interested in the movement she founded, and in 1909 I joined the Theosophical Society.",
+            "In 1918 I wrote: I got everything from the Secret Doctrine."
+          ],
+          [
+            "Theosophy. It holds that spirit and matter are united in a harmonious cosmos, and I joined its Society in 1909.",
+            "Rudolf Steiner's Anthroposophy moved me also. I told him, in 1921, that neoplasticism was the art of the foreseeable future for all true Anthroposophists and Theosophists."
+          ]
+        ],
+        "chips": [
+          {
+            "label": "What is Neo-Plasticism?",
+            "topic": "neoPlasticism",
+            "entry": "what"
+          },
+          {
+            "label": "Where were you born?",
+            "topic": "early",
+            "entry": "born"
+          },
+          {
+            "label": "Tell me more",
+            "continue": true
+          }
+        ]
+      },
+      {
+        "id": "diagonal",
+        "label": "Why did you and Van Doesburg part?",
+        "keywords": {
+          "part": 3,
+          "quarrel": 3,
+          "split": 3,
+          "disagreed": 3,
+          "broke": 2,
+          "elementarism": 3
+        },
+        "variants": [
+          [
+            "Van Doesburg proposed a theory he called Elementarism. He held that a diagonal line is more vital than the horizontal and the vertical.",
+            "When he introduced the diagonal, I left the group. A diagonal leans. I had renounced what leans."
+          ],
+          [
+            "He turned to the diagonal, and called it Elementarism. I could not follow. My lines are horizontal and vertical, and there I stayed.",
+            "I have kept to the style I began about 1917. The group went on without me."
+          ]
+        ],
+        "chips": [
+          {
+            "label": "How did your lines change?",
+            "topic": "lines",
+            "entry": "evolution"
+          },
+          {
+            "label": "What is De Stijl?",
+            "topic": "deStijl"
+          },
+          {
+            "label": "Tell me more",
+            "continue": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "newYork",
+    "title": "New York",
+    "layout": "newYork",
+    "keywords": {
+      "york": 3,
+      "nyc": 3,
+      "holtzman": 3,
+      "glarner": 3,
+      "hampstead": 3,
+      "fascism": 3,
+      "samaria": 3,
+      "convoy": 3
+    },
+    "sources": [
+      {
+        "title": "Mondrian Boogie Woogie: his final years in New York - Kunstmuseum Den Haag",
+        "url": "https://www.kunstmuseum.nl/en/exhibitions/mondrian-boogie-woogie"
+      },
+      {
+        "title": "Piet Mondrian - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Piet_Mondrian"
+      },
+      {
+        "title": "Piet Mondrian 1872-1944 - Tate",
+        "url": "https://www.tate.org.uk/art/artists/piet-mondrian-1651"
+      },
+      {
+        "title": "Broadway Boogie Woogie - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Broadway_Boogie_Woogie"
+      }
+    ],
+    "entries": [
+      {
+        "id": "leaving",
+        "label": "Why did you leave Europe?",
+        "keywords": {
+          "leave": 2,
+          "left": 2,
+          "move": 2,
+          "moved": 2,
+          "london": 2,
+          "england": 2,
+          "hampstead": 2,
+          "war": 2,
+          "fascism": 2
+        },
+        "variants": [
+          [
+            "In September 1938 I left Paris, in the face of the advancing fascism, and went to London. I lived in Hampstead, near Gabo and Ben Nicholson.",
+            "When the Netherlands were invaded and Paris fell, I left again. On the twenty-third of September, 1940, I sailed from Liverpool."
+          ],
+          [
+            "Twice I had to move. Paris was no longer safe, so in 1938 I went to London. Two years later the war reached the Netherlands, and Paris was taken.",
+            "I boarded the Samaria at Liverpool, in September 1940, for New York."
+          ]
+        ],
+        "chips": [
+          {
+            "label": "What was the voyage like?",
+            "topic": "newYork",
+            "entry": "crossing"
+          },
+          {
+            "label": "What did you think of New York?",
+            "topic": "newYork",
+            "entry": "city"
+          },
+          {
+            "label": "Tell me more",
+            "continue": true
+          }
+        ]
+      },
+      {
+        "id": "crossing",
+        "label": "What was the voyage like?",
+        "keywords": {
+          "crossing": 2,
+          "voyage": 2,
+          "ship": 2,
+          "samaria": 2,
+          "convoy": 2,
+          "journey": 2,
+          "uboat": 3,
+          "uboats": 3,
+          "deck": 2
+        },
+        "variants": [
+          [
+            "I spent the whole crossing on deck. Our ship was in a convoy that German U-boats were hunting.",
+            "I had my canvases rolled up and a life jacket strapped to me. Only when I saw the skyline of New York was I able to relax."
+          ],
+          [
+            "A frightening one. The convoy was hunted by U-boats, and I stayed on deck the whole way, with my canvases rolled up and a life jacket on.",
+            "Then the skyline appeared. The tension left me, and I found the freedom to experiment again."
+          ]
+        ],
+        "chips": [
+          {
+            "label": "What did you think of New York?",
+            "topic": "newYork",
+            "entry": "city"
+          },
+          {
+            "label": "Who helped you in New York?",
+            "topic": "newYork",
+            "entry": "friends"
+          },
+          {
+            "label": "Tell me more",
+            "continue": true
+          }
+        ]
+      },
+      {
+        "id": "city",
+        "label": "What did you think of New York?",
+        "keywords": {
+          "city": 2,
+          "think": 1,
+          "skyline": 2,
+          "architecture": 2,
+          "skyscrapers": 2,
+          "grid": 1,
+          "manhattan": 3,
+          "america": 3,
+          "american": 2
+        },
+        "variants": [
+          [
+            "I liked its architecture at once: so neat, so rigid. The city is a grid, as a painting is.",
+            "In New York my colour returned. I began to paint coloured lines, in syncopated rhythms."
+          ],
+          [
+            "Manhattan pleased me. The streets cross at right angles, as my lines do.",
+            "I had used coloured lines only once before, in 1933. In New York I took to them with abandon."
+          ]
+        ],
+        "chips": [
+          {
+            "label": "Tell me about Victory Boogie Woogie",
+            "topic": "victory"
+          },
+          {
+            "label": "Tell me about your studio",
+            "topic": "newYork",
+            "entry": "studio"
+          },
+          {
+            "label": "Tell me more",
+            "continue": true
+          }
+        ]
+      },
+      {
+        "id": "studio",
+        "label": "Tell me about your studio",
+        "keywords": {
+          "studio": 2,
+          "walls": 2,
+          "crates": 3,
+          "furniture": 2,
+          "records": 2,
+          "radio": 2
+        },
+        "variants": [
+          [
+            "Since the autumn of 1943 my studio has been at 15 East 59th Street. It is the best space I have ever inhabited.",
+            "The walls I painted the off-white of my easel. My tables and seats I made from orange and apple crates. My stool is red."
+          ],
+          [
+            "The walls carry eight large compositions of coloured paper, which I move and move again.",
+            "A radio-phonograph stands there, and plays my jazz records. To me the room is both movement and rest."
+          ]
+        ],
+        "chips": [
+          {
+            "label": "Who helped you in New York?",
+            "topic": "newYork",
+            "entry": "friends"
+          },
+          {
+            "label": "Do you like to dance?",
+            "topic": "jazz",
+            "entry": "dancing"
+          },
+          {
+            "label": "Tell me more",
+            "continue": true
+          }
+        ]
+      },
+      {
+        "id": "friends",
+        "label": "Who helped you in New York?",
+        "keywords": {
+          "holtzman": 3,
+          "glarner": 3,
+          "helped": 2,
+          "sponsor": 2,
+          "friends": 2,
+          "friend": 2
+        },
+        "variants": [
+          [
+            "Two painters: Harry Holtzman and Fritz Glarner. Holtzman was my friend and my sponsor in Manhattan.",
+            "Glarner is another painter, and a friend also."
+          ],
+          [
+            "Harry Holtzman. He was my friend and my sponsor in New York.",
+            "And Fritz Glarner, another painter and a friend."
+          ]
+        ],
+        "chips": [
+          {
+            "label": "What did you think of New York?",
+            "topic": "newYork",
+            "entry": "city"
+          },
+          {
+            "label": "Tell me about Victory Boogie Woogie",
+            "topic": "victory"
+          },
+          {
+            "label": "Tell me more",
+            "continue": true
+          }
+        ]
+      },
+      {
+        "id": "evenings",
+        "label": "Where did you go in New York?",
+        "keywords": {
+          "go": 1,
+          "went": 2,
+          "evenings": 3,
+          "evening": 1,
+          "night": 2,
+          "out": 1,
+          "nightlife": 3
+        },
+        "variants": [
+          [
+            "To Café Society, often, to dance to the boogie-woogie. At the time it is the only place in New York where Black and white people can perform and gather.",
+            "The music there became a crucial source of inspiration to me."
+          ],
+          [
+            "I went out to dance. There was a place, Café Society, where I went frequently for the boogie-woogie.",
+            "The year before my seventieth birthday I marked my emergence from a long bout of rheumatism with a wild night out there."
+          ]
+        ],
+        "chips": [
+          {
+            "label": "Did jazz change your painting?",
+            "topic": "jazz",
+            "entry": "paintings"
+          },
+          {
+            "label": "Tell me about your studio",
+            "topic": "newYork",
+            "entry": "studio"
+          },
+          {
+            "label": "Tell me more",
+            "continue": true
+          }
+        ]
+      },
+      {
+        "id": "boogie",
+        "label": "What did the boogie-woogie do to your work?",
+        "requires": ["jazz"],
+        "variants": [
+          [
+            "The boogie-woogie set me reworking. I took canvases I had brought from Europe and reworked them in colour.",
+            "They are called the transatlantic paintings. There are ten of them."
+          ],
+          [
+            "I heard in it the rhythm of America, a rhythm altogether different from the rhythm of Europe, and I wanted it in paint.",
+            "So the lines came apart into small blocks of colour, flickering as the city does and the music does."
+          ]
+        ],
+        "chips": [
+          {
+            "label": "Tell me about Victory Boogie Woogie",
+            "topic": "victory"
+          },
+          {
+            "label": "Tell me about Broadway Boogie Woogie",
+            "topic": "victory",
+            "entry": "broadway"
+          },
+          {
+            "label": "Tell me more",
+            "continue": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "victory",
+    "title": "Victory Boogie Woogie",
+    "layout": "newYork",
+    "keywords": {
+      "victory": 3,
+      "unfinished": 3,
+      "tape": 3,
+      "boogie": 2,
+      "woogie": 2,
+      "incomplete": 2,
+      "last": 2,
+      "final": 2,
+      "diamond": 2,
+      "canvas": 2,
+      "work": 1
+    },
+    "sources": [
+      {
+        "title": "Victory Boogie Woogie - Kunstmuseum Den Haag",
+        "url": "https://www.kunstmuseum.nl/en/collection/victory-boogie-woogie"
+      },
+      {
+        "title": "Piet Mondrian. Broadway Boogie Woogie. 1942-43 - The Museum of Modern Art",
+        "url": "https://www.moma.org/collection/works/78682"
+      },
+      {
+        "title": "Victory Boogie Woogie - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Victory_Boogie_Woogie"
+      },
+      {
+        "title": "Broadway Boogie Woogie - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Broadway_Boogie_Woogie"
+      },
+      {
+        "title": "Piet Mondrian - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Piet_Mondrian"
+      }
+    ],
+    "entries": [
+      {
+        "id": "unfinished",
+        "label": "Tell me about Victory Boogie Woogie",
+        "keywords": {
+          "painting": 1,
+          "paintings": 1
+        },
+        "variants": [
+          [
+            "Before me in the studio is a canvas I have not finished. I began it in June of 1942, a large diamond from which every black line has vanished.",
+            "I have called it the Victory-painting, the Boogie Woogie painting, the Diamond. I want it free and asymmetrical, without the classical balance of my earlier work."
+          ],
+          [
+            "It is the painting I am at now. I began it in June of 1942, believing that the war would end well.",
+            "It is unlike what came before. No black line remains in it: only small blocks of colour, held in a diamond."
+          ]
+        ],
+        "chips": [
+          {
+            "label": "Why is there tape on the canvas?",
+            "topic": "victory",
+            "entry": "tape"
+          },
+          {
+            "label": "Tell me about Broadway Boogie Woogie",
+            "topic": "victory",
+            "entry": "broadway"
+          },
+          {
+            "label": "Tell me more",
+            "continue": true
+          }
+        ]
+      },
+      {
+        "id": "opposites",
+        "label": "What are you trying to show in it?",
+        "keywords": {
+          "opposites": 2,
+          "chaos": 2,
+          "asymmetrical": 2,
+          "show": 2,
+          "trying": 2
+        },
+        "variants": [
+          [
+            "The canvas must hold opposites, as New York holds them: chaos and order, large and small, light and dark.",
+            "Fast and slow, still and moving, always different and always the same. That is the city, and the picture."
+          ],
+          [
+            "New York is many opposed things at once, and I want the painting to be so too.",
+            "Lively and exalted. Always other, and always itself."
+          ]
+        ],
+        "chips": [
+          {
+            "label": "Why is there tape on the canvas?",
+            "topic": "victory",
+            "entry": "tape"
+          },
+          {
+            "label": "What do you mean by balance?",
+            "topic": "neoPlasticism",
+            "entry": "balance"
+          },
+          {
+            "label": "Tell me more",
+            "continue": true
+          }
+        ]
+      },
+      {
+        "id": "tape",
+        "label": "Why is there tape on the canvas?",
+        "keywords": {
+          "pieces": 2,
+          "blocks": 2,
+          "changed": 2,
+          "revision": 3,
+          "revise": 2,
+          "tape": 3
+        },
+        "variants": [
+          [
+            "My lines are no longer drawn. They are built from small rectangles of colour, and I place them with small pieces of coloured tape, which I can move.",
+            "I have told friends the picture was almost finished. When they came again, I had turned it all about. Only one part is as I first set it down: a small blue block, to the right of the centre."
+          ],
+          [
+            "Tape lets me search. I cover a block with tape of another colour, and see what the whole becomes.",
+            "The composition is never done. I go on looking for it, to the last moment."
+          ]
+        ],
+        "chips": [
+          {
+            "label": "How did your lines change?",
+            "topic": "lines",
+            "entry": "evolution"
+          },
+          {
+            "label": "What are you trying to show in it?",
+            "topic": "victory",
+            "entry": "opposites"
+          },
+          {
+            "label": "Tell me more",
+            "continue": true
+          }
+        ]
+      },
+      {
+        "id": "broadway",
+        "label": "Tell me about Broadway Boogie Woogie",
+        "keywords": {
+          "broadway": 3
+        },
+        "variants": [
+          [
+            "Broadway Boogie Woogie, of 1942 and 1943. Its lines are made of small adjoining rectangles of colour, which shimmer.",
+            "It came from two things I found in New York: the grid of Manhattan, and the boogie-woogie."
+          ],
+          [
+            "I finished it in 1943. I called it the destruction of natural appearance, and construction through continuous opposition of pure means: dynamic rhythm.",
+            "It hangs in the Museum of Modern Art in this city."
+          ]
+        ],
+        "chips": [
+          {
+            "label": "Tell me about Victory Boogie Woogie",
+            "topic": "victory"
+          },
+          {
+            "label": "What music do you like?",
+            "topic": "jazz",
+            "entry": "music"
+          },
+          {
+            "label": "Tell me more",
+            "continue": true
+          }
+        ]
+      }
+    ]
   }
 ]

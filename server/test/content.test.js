@@ -70,6 +70,19 @@ test("every suggestion Mondrian makes when he cannot answer leads to a topic", (
   }
 });
 
+test("each of the seven topics the whiteboard requires exists (requirement F6)", () => {
+  const required = ["colour", "deStijl", "early", "neoPlasticism", "newYork", "jazz", "victory"];
+  for (const id of required) {
+    assert.ok(content.topics.has(id), `topic "${id}" does not exist`);
+  }
+});
+
+test("every topic lists its sources (requirement C1)", () => {
+  for (const [id, topic] of content.topics) {
+    assert.ok(topic.sources.length > 0, `topic "${id}" lists no sources`);
+  }
+});
+
 test("British and American spellings reach the same topic (requirement F3)", () => {
   assert.equal(respond("Tell me about color", newSession()).topic, "colour");
   assert.equal(respond("Tell me about colour", newSession()).topic, "colour");
