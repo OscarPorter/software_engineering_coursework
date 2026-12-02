@@ -1,6 +1,7 @@
 import cors from "cors";
 import express from "express";
 
+import { createFrontendRouter } from "./frontend.js";
 import { applyTurn, respond } from "./matcher.js";
 import { createSessionStore } from "./sessions.js";
 
@@ -124,11 +125,15 @@ function playTurn(session, input) {
  * @param {string} [options.corsOrigin] - The only origin allowed to call the API.
  * @param {ReturnType<typeof createSessionStore>} [options.sessions] - Where
  * conversations are kept.
+ * @param {string | null} [options.clientDirectory] - Where the frontend has
+ * been built, to serve the page from the same address as the API. `null`, the
+ * default, serves the API alone.
  * @returns {express.Express} The application.
  */
 export function createApp({
   corsOrigin = DEFAULT_CORS_ORIGIN,
   sessions = createSessionStore(),
+  clientDirectory = null,
 } = {}) {
   const app = express();
 
@@ -186,10 +191,21 @@ export function createApp({
     response.json(playTurn(session, { text: body.message, intent: body.intent }));
   });
 
-  // An unknown API route answers with JSON rather than the default HTML page.
-  app.use("/api", (_request, response) => {
+  /** Answers that an address is not a route of this application, in JSON. */
+  const notFound = (_request, response) => {
     response.status(404).json({ error: { code: "NOT_FOUND", message: "There is no such route." } });
-  });
+  };
+
+  // An unknown API route answers with JSON rather than the default HTML page.
+  app.use("/api", notFound);
+
+  // The page, when the frontend has been built. It comes after the API, so that
+  // an unknown address under /api is never answered with the page.
+  const frontend = createFrontendRouter(clientDirectory);
+  if (frontend !== null) app.use(frontend);
+
+  // Whatever is left is not a route of this application either.
+  app.use(notFound);
 
   // Errors raised while reading a request are reported as JSON, without details.
   app.use((error, _request, response, _next) => {
