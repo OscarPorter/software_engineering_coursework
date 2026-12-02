@@ -3,6 +3,7 @@ import express from "express";
 
 import { createFrontendRouter } from "./frontend.js";
 import { applyTurn, respond } from "./matcher.js";
+import { securityHeaders } from "./security.js";
 import { createSessionStore } from "./sessions.js";
 
 /** The most characters a message may contain (requirement F13). */
@@ -138,6 +139,8 @@ export function createApp({
   const app = express();
 
   app.disable("x-powered-by");
+  // First, so that every answer, every error and the page itself carry them.
+  app.use(securityHeaders());
   app.use(cors({ origin: allowOnly(corsOrigin), methods: ["GET", "POST", "DELETE"] }));
   app.use(express.json({ limit: BODY_LIMIT }));
 
