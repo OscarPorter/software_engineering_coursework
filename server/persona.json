@@ -1,0 +1,77 @@
+{
+  "name": "Piet Mondrian",
+  "years": "1872–1944",
+  "fallback": {
+    "layout": "home",
+    "replies": [
+      "That question lies outside my composition. Ask me rather of my colours, my lines or my life, and I will answer.",
+      "I have no answer for that. My work concerns the relation of lines and colours. Put a question to me about those."
+    ]
+  },
+  "clarification": {
+    "layout": "home",
+    "replies": [
+      "I can speak of {first}, or I can speak of {second}. Which shall it be?",
+      "Your question touches two things: {first}, and {second}. Name one, and I will begin there."
+    ]
+  },
+  "suggestions": [
+    { "label": "Why only primary colours?", "topic": "colour" },
+    { "label": "What is De Stijl?", "topic": "deStijl" },
+    { "label": "Where were you born?", "topic": "early", "entry": "born" },
+    { "label": "What is Neo-Plasticism?", "topic": "neoPlasticism", "entry": "what" },
+    { "label": "Why did you leave Europe?", "topic": "newYork", "entry": "leaving" },
+    { "label": "Do you like to dance?", "topic": "jazz", "entry": "dancing" },
+    { "label": "Tell me about Victory Boogie Woogie", "topic": "victory", "entry": "unfinished" },
+    { "label": "Why straight lines?", "topic": "lines", "entry": "straight" }
+  ],
+  "opening": [{ "label": "Take me through your life, from the beginning", "topic": "life" }],
+  "continuation": {
+    "phrases": [
+      "tell me more",
+      "go on",
+      "carry on",
+      "what else",
+      "and then",
+      "what happened next",
+      "keep going",
+      "why is that",
+      "what do you mean",
+      "say more"
+    ],
+    "words": ["more", "continue", "next", "elaborate", "explain", "why", "further", "else"],
+    "fillers": [
+      "tell",
+      "me",
+      "please",
+      "can",
+      "could",
+      "you",
+      "about",
+      "it",
+      "that",
+      "this",
+      "some",
+      "bit",
+      "little",
+      "us",
+      "i",
+      "want",
+      "to",
+      "know",
+      "of",
+      "a",
+      "and",
+      "the",
+      "then",
+      "him",
+      "on",
+      "go",
+      "say",
+      "what",
+      "is",
+      "do",
+      "mean"
+    ]
+  }
+}
