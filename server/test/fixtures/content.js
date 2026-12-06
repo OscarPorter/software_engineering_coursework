@@ -31,7 +31,7 @@ export const PERSONA = {
   },
 };
 
-/** Topics, as `knowledge.json` holds them. */
+/** Topics, as the files in `data/topics` hold them. */
 export const TOPICS = [
   {
     // It carries no title, so that the title made from an ID is the one used.
