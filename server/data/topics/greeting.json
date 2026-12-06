@@ -1,0 +1,44 @@
+{
+  "id": "greeting",
+  "title": "A greeting",
+  "layout": "home",
+  "keywords": {
+    "hello": 2,
+    "hi": 2,
+    "hey": 2,
+    "greetings": 2,
+    "goodday": 2,
+    "morning": 1,
+    "evening": 1
+  },
+  "sources": [
+    {
+      "title": "Piet Mondrian - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Piet_Mondrian"
+    },
+    {
+      "title": "Piet Mondrian - Encyclopaedia Britannica",
+      "url": "https://www.britannica.com/biography/Piet-Mondrian"
+    }
+  ],
+  "entries": [
+    {
+      "id": "replies",
+      "label": "A greeting",
+      "variants": [
+        [
+          "Welcome. You find me in the middle of a composition. What would you like to know?"
+        ],
+        [
+          "Good day. Please, come in. Look at the lines before you speak: everything begins there."
+        ]
+      ],
+      "chips": [
+        { "label": "Why only primary colours?" },
+        { "label": "What is De Stijl?" },
+        { "label": "Tell me about New York" },
+        { "label": "Where did you begin?" }
+      ]
+    }
+  ]
+}

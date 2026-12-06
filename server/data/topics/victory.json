@@ -1,0 +1,183 @@
+{
+  "id": "victory",
+  "title": "Victory Boogie Woogie",
+  "layout": "newYork",
+  "keywords": {
+    "victory": 3,
+    "unfinished": 3,
+    "tape": 3,
+    "boogie": 2,
+    "woogie": 2,
+    "incomplete": 2,
+    "last": 2,
+    "final": 2,
+    "diamond": 2,
+    "canvas": 2,
+    "work": 1
+  },
+  "sources": [
+    {
+      "title": "Victory Boogie Woogie - Kunstmuseum Den Haag",
+      "url": "https://www.kunstmuseum.nl/en/collection/victory-boogie-woogie"
+    },
+    {
+      "title": "Piet Mondrian. Broadway Boogie Woogie. 1942-43 - The Museum of Modern Art",
+      "url": "https://www.moma.org/collection/works/78682"
+    },
+    {
+      "title": "Victory Boogie Woogie - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Victory_Boogie_Woogie"
+    },
+    {
+      "title": "Broadway Boogie Woogie - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Broadway_Boogie_Woogie"
+    },
+    {
+      "title": "Piet Mondrian - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Piet_Mondrian"
+    }
+  ],
+  "entries": [
+    {
+      "id": "unfinished",
+      "label": "Tell me about Victory Boogie Woogie",
+      "keywords": {
+        "painting": 1,
+        "paintings": 1
+      },
+      "variants": [
+        [
+          "Before me in the studio is a canvas I have not finished. I began it in June of 1942, a large diamond from which every black line has vanished.",
+          "I have called it the Victory-painting, the Boogie Woogie painting, the Diamond. I want it free and asymmetrical, without the classical balance of my earlier work."
+        ],
+        [
+          "It is the painting I am at now. I began it in June of 1942, believing that the war would end well.",
+          "It is unlike what came before. No black line remains in it: only small blocks of colour, held in a diamond."
+        ]
+      ],
+      "chips": [
+        {
+          "label": "Why is there tape on the canvas?",
+          "topic": "victory",
+          "entry": "tape"
+        },
+        {
+          "label": "Tell me about Broadway Boogie Woogie",
+          "topic": "victory",
+          "entry": "broadway"
+        },
+        {
+          "label": "Tell me more",
+          "continue": true
+        }
+      ]
+    },
+    {
+      "id": "opposites",
+      "label": "What are you trying to show in it?",
+      "keywords": {
+        "opposites": 2,
+        "chaos": 2,
+        "asymmetrical": 2,
+        "show": 2,
+        "trying": 2
+      },
+      "variants": [
+        [
+          "The canvas must hold opposites, as New York holds them: chaos and order, large and small, light and dark.",
+          "Fast and slow, still and moving, always different and always the same. That is the city, and the picture."
+        ],
+        [
+          "New York is many opposed things at once, and I want the painting to be so too.",
+          "Lively and exalted. Always other, and always itself."
+        ]
+      ],
+      "chips": [
+        {
+          "label": "Why is there tape on the canvas?",
+          "topic": "victory",
+          "entry": "tape"
+        },
+        {
+          "label": "What do you mean by balance?",
+          "topic": "neoPlasticism",
+          "entry": "balance"
+        },
+        {
+          "label": "Tell me more",
+          "continue": true
+        }
+      ]
+    },
+    {
+      "id": "tape",
+      "label": "Why is there tape on the canvas?",
+      "keywords": {
+        "pieces": 2,
+        "blocks": 2,
+        "changed": 2,
+        "revision": 3,
+        "revise": 2,
+        "tape": 3
+      },
+      "variants": [
+        [
+          "My lines are no longer drawn. They are built from small rectangles of colour, and I place them with small pieces of coloured tape, which I can move.",
+          "I have told friends the picture was almost finished. When they came again, I had turned it all about. Only one part is as I first set it down: a small blue block, to the right of the centre."
+        ],
+        [
+          "Tape lets me search. I cover a block with tape of another colour, and see what the whole becomes.",
+          "The composition is never done. I go on looking for it, to the last moment."
+        ]
+      ],
+      "chips": [
+        {
+          "label": "How did your lines change?",
+          "topic": "lines",
+          "entry": "evolution"
+        },
+        {
+          "label": "What are you trying to show in it?",
+          "topic": "victory",
+          "entry": "opposites"
+        },
+        {
+          "label": "Tell me more",
+          "continue": true
+        }
+      ]
+    },
+    {
+      "id": "broadway",
+      "label": "Tell me about Broadway Boogie Woogie",
+      "keywords": {
+        "broadway": 3
+      },
+      "variants": [
+        [
+          "Broadway Boogie Woogie, of 1942 and 1943. Its lines are made of small adjoining rectangles of colour, which shimmer.",
+          "It came from two things I found in New York: the grid of Manhattan, and the boogie-woogie."
+        ],
+        [
+          "I finished it in 1943. I called it the destruction of natural appearance, and construction through continuous opposition of pure means: dynamic rhythm.",
+          "It hangs in the Museum of Modern Art in this city."
+        ]
+      ],
+      "chips": [
+        {
+          "label": "Tell me about Victory Boogie Woogie",
+          "topic": "victory"
+        },
+        {
+          "label": "What music do you like?",
+          "topic": "jazz",
+          "entry": "music"
+        },
+        {
+          "label": "Tell me more",
+          "continue": true
+        }
+      ]
+    }
+  ]
+}

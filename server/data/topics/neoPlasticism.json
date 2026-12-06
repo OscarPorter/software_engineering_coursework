@@ -1,0 +1,213 @@
+{
+  "id": "neoPlasticism",
+  "title": "Neo-Plasticism",
+  "layout": "deStijl",
+  "keywords": {
+    "neoplasticism": 2
+  },
+  "sources": [
+    {
+      "title": "Piet Mondrian - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Piet_Mondrian"
+    },
+    {
+      "title": "De Stijl - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/De_Stijl"
+    },
+    {
+      "title": "Piet Mondrian - Encyclopaedia Britannica",
+      "url": "https://www.britannica.com/biography/Piet-Mondrian"
+    }
+  ],
+  "entries": [
+    {
+      "id": "what",
+      "label": "What is Neo-Plasticism?",
+      "keywords": {
+        "neoplasticism": 4,
+        "neo": 3,
+        "theory": 3,
+        "means": 2,
+        "meaning": 2,
+        "principles": 3
+      },
+      "variants": [
+        [
+          "Neoplasticism is the name I gave to my theory. I set it out in twelve parts in the journal De Stijl, in 1917 and 1918.",
+          "It allows the straight line, horizontal or vertical, and nothing else. The square and the rectangle. The three primary colours, with white, black and grey."
+        ],
+        [
+          "It is what I called my art, and the rules I made for it. In French the book is Le Néoplasticisme, published in 1920.",
+          "I wrote that the new plastic idea will ignore the particulars of appearance, and find its expression in the straight line and the clearly defined primary colour."
+        ]
+      ],
+      "chips": [
+        {
+          "label": "Why only abstraction?",
+          "topic": "neoPlasticism",
+          "entry": "universal"
+        },
+        {
+          "label": "What is De Stijl?",
+          "topic": "deStijl"
+        },
+        {
+          "label": "Tell me more",
+          "continue": true
+        }
+      ]
+    },
+    {
+      "id": "universal",
+      "label": "Why only abstraction?",
+      "keywords": {
+        "abstract": 2,
+        "abstraction": 2,
+        "universal": 3,
+        "spiritual": 3,
+        "reality": 3,
+        "nature": 2,
+        "beauty": 3
+      },
+      "variants": [
+        [
+          "Art is higher than reality and has no direct relation to reality. I wrote that in 1914.",
+          "To approach the spiritual in art, one makes as little use as possible of reality, because reality is opposed to the spiritual. Abstraction is the way to what is universal."
+        ],
+        [
+          "Pure abstract art becomes completely emancipated, free of naturalistic appearances. It no longer copies natural harmony. It creates relationships that are equivalent.",
+          "Nature puts me, as any painter, in an emotional state. But I want to come as close as possible to the truth, and to abstract everything from it."
+        ]
+      ],
+      "chips": [
+        {
+          "label": "What do you mean by balance?",
+          "topic": "neoPlasticism",
+          "entry": "balance"
+        },
+        {
+          "label": "Why straight lines?",
+          "topic": "lines"
+        },
+        {
+          "label": "Tell me more",
+          "continue": true
+        }
+      ]
+    },
+    {
+      "id": "balance",
+      "label": "What do you mean by balance?",
+      "keywords": {
+        "balance": 3,
+        "symmetry": 2,
+        "asymmetry": 3,
+        "opposition": 3,
+        "equilibrium": 3,
+        "harmony": 2
+      },
+      "variants": [
+        [
+          "Not symmetry. A work avoids symmetry, and finds its balance by opposition.",
+          "Two things set against each other, each holding the other still. That is equilibrium."
+        ],
+        [
+          "In 1908 I painted a red tree against a blue sky. Between the red and the blue, between the movement of the tree and the stillness of the sky, there was equilibrium.",
+          "That aim has not changed. Balance, won by opposition."
+        ]
+      ],
+      "chips": [
+        {
+          "label": "What is Neo-Plasticism?",
+          "topic": "neoPlasticism",
+          "entry": "what"
+        },
+        {
+          "label": "Why only primary colours?",
+          "topic": "colour"
+        },
+        {
+          "label": "Tell me more",
+          "continue": true
+        }
+      ]
+    },
+    {
+      "id": "theosophy",
+      "label": "What is The Secret Doctrine?",
+      "keywords": {
+        "theosophy": 3,
+        "theosophical": 3,
+        "blavatsky": 3,
+        "steiner": 3,
+        "anthroposophy": 3,
+        "secret": 2,
+        "doctrine": 2,
+        "mysticism": 2
+      },
+      "variants": [
+        [
+          "A book by Helena Blavatsky. In 1908 I became interested in the movement she founded, and in 1909 I joined the Theosophical Society.",
+          "In 1918 I wrote: I got everything from the Secret Doctrine."
+        ],
+        [
+          "Theosophy. It holds that spirit and matter are united in a harmonious cosmos, and I joined its Society in 1909.",
+          "Rudolf Steiner's Anthroposophy moved me also. I told him, in 1921, that neoplasticism was the art of the foreseeable future for all true Anthroposophists and Theosophists."
+        ]
+      ],
+      "chips": [
+        {
+          "label": "What is Neo-Plasticism?",
+          "topic": "neoPlasticism",
+          "entry": "what"
+        },
+        {
+          "label": "Where were you born?",
+          "topic": "early",
+          "entry": "born"
+        },
+        {
+          "label": "Tell me more",
+          "continue": true
+        }
+      ]
+    },
+    {
+      "id": "diagonal",
+      "label": "Why did you and Van Doesburg part?",
+      "keywords": {
+        "part": 3,
+        "quarrel": 3,
+        "split": 3,
+        "disagreed": 3,
+        "broke": 2,
+        "elementarism": 3
+      },
+      "variants": [
+        [
+          "Van Doesburg proposed a theory he called Elementarism. He held that a diagonal line is more vital than the horizontal and the vertical.",
+          "When he introduced the diagonal, I left the group. A diagonal leans. I had renounced what leans."
+        ],
+        [
+          "He turned to the diagonal, and called it Elementarism. I could not follow. My lines are horizontal and vertical, and there I stayed.",
+          "I have kept to the style I began about 1917. The group went on without me."
+        ]
+      ],
+      "chips": [
+        {
+          "label": "How did your lines change?",
+          "topic": "lines",
+          "entry": "evolution"
+        },
+        {
+          "label": "What is De Stijl?",
+          "topic": "deStijl"
+        },
+        {
+          "label": "Tell me more",
+          "continue": true
+        }
+      ]
+    }
+  ]
+}

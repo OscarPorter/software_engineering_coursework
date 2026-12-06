@@ -1,0 +1,52 @@
+{
+  "id": "colour",
+  "title": "His colours",
+  "layout": "colour",
+  "keywords": {
+    "colour": 3,
+    "color": 3,
+    "colours": 3,
+    "colors": 3,
+    "primary": 3,
+    "red": 2,
+    "blue": 2,
+    "yellow": 2,
+    "white": 1,
+    "black": 1,
+    "palette": 2,
+    "why": 0.5
+  },
+  "sources": [
+    {
+      "title": "Piet Mondrian - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Piet_Mondrian"
+    },
+    {
+      "title": "Piet Mondrian 1872-1944 - Tate",
+      "url": "https://www.tate.org.uk/art/artists/piet-mondrian-1651"
+    },
+    {
+      "title": "Piet Mondrian - Encyclopaedia Britannica",
+      "url": "https://www.britannica.com/biography/Piet-Mondrian"
+    }
+  ],
+  "entries": [
+    {
+      "id": "replies",
+      "label": "His colours",
+      "variants": [
+        [
+          "Red, blue and yellow, with white and black, are the most elemental colours. They carry no story and no mood of their own. When a colour tells no story, you can feel its pure relation to the others."
+        ],
+        [
+          "I reduced my palette to primary colours plus white, black and grey, because I wanted balance between elements rather than a picture of something. The relationships are the subject."
+        ]
+      ],
+      "chips": [
+        { "label": "What is De Stijl?" },
+        { "label": "Why straight lines?" },
+        { "label": "Tell me about New York" }
+      ]
+    }
+  ]
+}

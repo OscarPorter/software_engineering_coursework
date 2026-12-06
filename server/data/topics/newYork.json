@@ -1,0 +1,299 @@
+{
+  "id": "newYork",
+  "title": "New York",
+  "layout": "newYork",
+  "keywords": {
+    "york": 3,
+    "nyc": 3,
+    "holtzman": 3,
+    "glarner": 3,
+    "hampstead": 3,
+    "fascism": 3,
+    "samaria": 3,
+    "convoy": 3
+  },
+  "sources": [
+    {
+      "title": "Mondrian Boogie Woogie: his final years in New York - Kunstmuseum Den Haag",
+      "url": "https://www.kunstmuseum.nl/en/exhibitions/mondrian-boogie-woogie"
+    },
+    {
+      "title": "Piet Mondrian - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Piet_Mondrian"
+    },
+    {
+      "title": "Piet Mondrian 1872-1944 - Tate",
+      "url": "https://www.tate.org.uk/art/artists/piet-mondrian-1651"
+    },
+    {
+      "title": "Broadway Boogie Woogie - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Broadway_Boogie_Woogie"
+    }
+  ],
+  "entries": [
+    {
+      "id": "leaving",
+      "label": "Why did you leave Europe?",
+      "keywords": {
+        "leave": 2,
+        "left": 2,
+        "move": 2,
+        "moved": 2,
+        "london": 2,
+        "england": 2,
+        "hampstead": 2,
+        "war": 2,
+        "fascism": 2
+      },
+      "variants": [
+        [
+          "In September 1938 I left Paris, in the face of the advancing fascism, and went to London. I lived in Hampstead, near Gabo and Ben Nicholson.",
+          "When the Netherlands were invaded and Paris fell, I left again. On the twenty-third of September, 1940, I sailed from Liverpool."
+        ],
+        [
+          "Twice I had to move. Paris was no longer safe, so in 1938 I went to London. Two years later the war reached the Netherlands, and Paris was taken.",
+          "I boarded the Samaria at Liverpool, in September 1940, for New York."
+        ]
+      ],
+      "chips": [
+        {
+          "label": "What was the voyage like?",
+          "topic": "newYork",
+          "entry": "crossing"
+        },
+        {
+          "label": "What did you think of New York?",
+          "topic": "newYork",
+          "entry": "city"
+        },
+        {
+          "label": "Tell me more",
+          "continue": true
+        }
+      ]
+    },
+    {
+      "id": "crossing",
+      "label": "What was the voyage like?",
+      "keywords": {
+        "crossing": 2,
+        "voyage": 2,
+        "ship": 2,
+        "samaria": 2,
+        "convoy": 2,
+        "journey": 2,
+        "uboat": 3,
+        "uboats": 3,
+        "deck": 2
+      },
+      "variants": [
+        [
+          "I spent the whole crossing on deck. Our ship was in a convoy that German U-boats were hunting.",
+          "I had my canvases rolled up and a life jacket strapped to me. Only when I saw the skyline of New York was I able to relax."
+        ],
+        [
+          "A frightening one. The convoy was hunted by U-boats, and I stayed on deck the whole way, with my canvases rolled up and a life jacket on.",
+          "Then the skyline appeared. The tension left me, and I found the freedom to experiment again."
+        ]
+      ],
+      "chips": [
+        {
+          "label": "What did you think of New York?",
+          "topic": "newYork",
+          "entry": "city"
+        },
+        {
+          "label": "Who helped you in New York?",
+          "topic": "newYork",
+          "entry": "friends"
+        },
+        {
+          "label": "Tell me more",
+          "continue": true
+        }
+      ]
+    },
+    {
+      "id": "city",
+      "label": "What did you think of New York?",
+      "keywords": {
+        "city": 2,
+        "think": 1,
+        "skyline": 2,
+        "architecture": 2,
+        "skyscrapers": 2,
+        "grid": 1,
+        "manhattan": 3,
+        "america": 3,
+        "american": 2
+      },
+      "variants": [
+        [
+          "I liked its architecture at once: so neat, so rigid. The city is a grid, as a painting is.",
+          "In New York my colour returned. I began to paint coloured lines, in syncopated rhythms."
+        ],
+        [
+          "Manhattan pleased me. The streets cross at right angles, as my lines do.",
+          "I had used coloured lines only once before, in 1933. In New York I took to them with abandon."
+        ]
+      ],
+      "chips": [
+        {
+          "label": "Tell me about Victory Boogie Woogie",
+          "topic": "victory"
+        },
+        {
+          "label": "Tell me about your studio",
+          "topic": "newYork",
+          "entry": "studio"
+        },
+        {
+          "label": "Tell me more",
+          "continue": true
+        }
+      ]
+    },
+    {
+      "id": "studio",
+      "label": "Tell me about your studio",
+      "keywords": {
+        "studio": 2,
+        "walls": 2,
+        "crates": 3,
+        "furniture": 2,
+        "records": 2,
+        "radio": 2
+      },
+      "variants": [
+        [
+          "Since the autumn of 1943 my studio has been at 15 East 59th Street. It is the best space I have ever inhabited.",
+          "The walls I painted the off-white of my easel. My tables and seats I made from orange and apple crates. My stool is red."
+        ],
+        [
+          "The walls carry eight large compositions of coloured paper, which I move and move again.",
+          "A radio-phonograph stands there, and plays my jazz records. To me the room is both movement and rest."
+        ]
+      ],
+      "chips": [
+        {
+          "label": "Who helped you in New York?",
+          "topic": "newYork",
+          "entry": "friends"
+        },
+        {
+          "label": "Do you like to dance?",
+          "topic": "jazz",
+          "entry": "dancing"
+        },
+        {
+          "label": "Tell me more",
+          "continue": true
+        }
+      ]
+    },
+    {
+      "id": "friends",
+      "label": "Who helped you in New York?",
+      "keywords": {
+        "holtzman": 3,
+        "glarner": 3,
+        "helped": 2,
+        "sponsor": 2,
+        "friends": 2,
+        "friend": 2
+      },
+      "variants": [
+        [
+          "Two painters: Harry Holtzman and Fritz Glarner. Holtzman was my friend and my sponsor in Manhattan.",
+          "Glarner is another painter, and a friend also."
+        ],
+        [
+          "Harry Holtzman. He was my friend and my sponsor in New York.",
+          "And Fritz Glarner, another painter and a friend."
+        ]
+      ],
+      "chips": [
+        {
+          "label": "What did you think of New York?",
+          "topic": "newYork",
+          "entry": "city"
+        },
+        {
+          "label": "Tell me about Victory Boogie Woogie",
+          "topic": "victory"
+        },
+        {
+          "label": "Tell me more",
+          "continue": true
+        }
+      ]
+    },
+    {
+      "id": "evenings",
+      "label": "Where did you go in New York?",
+      "keywords": {
+        "went": 2,
+        "evenings": 3,
+        "night": 2,
+        "out": 1,
+        "nightlife": 3
+      },
+      "variants": [
+        [
+          "To Café Society, often, to dance to the boogie-woogie. At the time it is the only place in New York where Black and white people can perform and gather.",
+          "The music there became a crucial source of inspiration to me."
+        ],
+        [
+          "I went out to dance. There was a place, Café Society, where I went frequently for the boogie-woogie.",
+          "The year before my seventieth birthday I marked my emergence from a long bout of rheumatism with a wild night out there."
+        ]
+      ],
+      "chips": [
+        {
+          "label": "Did jazz change your painting?",
+          "topic": "jazz",
+          "entry": "paintings"
+        },
+        {
+          "label": "Tell me about your studio",
+          "topic": "newYork",
+          "entry": "studio"
+        },
+        {
+          "label": "Tell me more",
+          "continue": true
+        }
+      ]
+    },
+    {
+      "id": "boogie",
+      "label": "What did the boogie-woogie do to your work?",
+      "requires": ["jazz"],
+      "variants": [
+        [
+          "The boogie-woogie set me reworking. I took canvases I had brought from Europe and reworked them in colour.",
+          "They are called the transatlantic paintings. There are ten of them."
+        ],
+        [
+          "I heard in it the rhythm of America, a rhythm altogether different from the rhythm of Europe, and I wanted it in paint.",
+          "So the lines came apart into small blocks of colour, flickering as the city does and the music does."
+        ]
+      ],
+      "chips": [
+        {
+          "label": "Tell me about Victory Boogie Woogie",
+          "topic": "victory"
+        },
+        {
+          "label": "Tell me about Broadway Boogie Woogie",
+          "topic": "victory",
+          "entry": "broadway"
+        },
+        {
+          "label": "Tell me more",
+          "continue": true
+        }
+      ]
+    }
+  ]
+}
