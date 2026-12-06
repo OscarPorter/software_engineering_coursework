@@ -94,6 +94,25 @@ test("recognises a greeting, and does not mistake other words for one", () => {
   assert.equal(respond("Why?", newSession()).topic, "fallback");
 });
 
+test('"good evening" reaches the greeting cleanly', () => {
+  // The New York evenings entry must not list "evening" among its own words:
+  // the greeting owns that word, and a tie would ask which was meant.
+  assert.equal(respond("good evening", newSession()).topic, "greeting");
+});
+
+test("the jazz music entry's New York question leads to the New York evenings entry", () => {
+  // The question is the label of the New York evenings entry, so it must lead
+  // there, and not to another entry that happens to be where it was offered.
+  const music = content.topics.get("jazz").entries.find((entry) => entry.id === "music");
+  const chip = music.chips.find(
+    (candidate) => candidate.label === "Where did you go in New York?",
+  );
+  const turn = respond({ intent: { topic: chip.topic, entry: chip.entry } }, newSession());
+
+  assert.equal(turn.topic, "newYork");
+  assert.equal(turn.entry, "evenings");
+});
+
 test("a question outside every topic gets the in-character fallback (requirement F4)", () => {
   const turn = respond("What is the capital of France?", newSession());
 
