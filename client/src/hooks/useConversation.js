@@ -108,13 +108,19 @@ function pause(milliseconds, signal) {
 }
 
 /**
- * Chooses what to tell the visitor when a message does not get through.
+ * Chooses what to tell the visitor when something did not get through.
+ *
+ * Only being asked too quickly is named, because the visitor can do something
+ * about it: wait. Whatever else went wrong keeps the wording the page chooses
+ * for it, whatever words the server used: a conversation with a painter cannot
+ * be interrupted by a message about servers and status codes.
  *
  * @param {import("../api/client.js").ApiError} error - What went wrong.
+ * @param {string} otherwise - What to say when the error is nothing the visitor can act on.
  * @returns {string} A message that is safe to show.
  */
-function describe(error) {
-  return error.code === "RATE_LIMITED" ? RATE_LIMITED : MESSAGE_FAILED;
+function describe(error, otherwise) {
+  return error.code === "RATE_LIMITED" ? RATE_LIMITED : otherwise;
 }
 
 /**
@@ -130,6 +136,9 @@ function targetOf(suggestion) {
   return entry === undefined ? { topic } : { topic, entry };
 }
 
+/** Said when a turn arrives with nothing in it: a reply that says this keeps the conversation going. */
+const SILENCE = "The moment passed without words. Ask me again.";
+
 /**
  * The lines of Mondrian's reply, one per turn of the server.
  *
@@ -139,8 +148,10 @@ function targetOf(suggestion) {
  * @returns {string[]} At least one line.
  */
 function linesOf(turn) {
-  const lines = (turn.messages ?? []).filter((line) => typeof line === "string" && line !== "");
-  return lines.length > 0 ? lines : ["..."];
+  const lines = (Array.isArray(turn?.messages) ? turn.messages : []).filter(
+    (line) => typeof line === "string" && line !== "",
+  );
+  return lines.length > 0 ? lines : [SILENCE];
 }
 
 /**
@@ -269,10 +280,15 @@ export function useConversation({
         const turn = await api.startConversation({ signal });
         if (signal.aborted) return;
 
+        // A conversation is needed: the id is how the server keeps Mondrian's
+        // memory of what was said. An opening that names none cannot be joined.
+        if (typeof turn?.sessionId !== "string") {
+          throw new TypeError("The server opened no conversation.");
+        }
         sessionId.current = turn.sessionId;
         // The opening is already waited for, so it needs no further pauses.
         await showLines(turn, signal, false);
-      } catch {
+      } catch (error) {
         // Only this conversation's own giving-up is ignored. Anything else,
         // whatever the error calls itself, is a failure the visitor must see.
         if (signal.aborted) return;
@@ -280,7 +296,7 @@ export function useConversation({
         setState({
           ...EMPTY,
           status: Status.FAILED,
-          error: { text: OPENING_FAILED, canRetry: true },
+          error: { text: describe(error, OPENING_FAILED), canRetry: true },
         });
       } finally {
         if (inFlight.current === controller) inFlight.current = null;
@@ -323,6 +339,12 @@ export function useConversation({
           signal: controller.signal,
         });
 
+        // A conversation left alone expires on the server after half an hour,
+        // and it then quietly opens a new one to answer. The reply says which
+        // conversation answered, and it is followed: everything else would send
+        // the rest of the talk to a conversation that is already gone.
+        if (typeof turn?.sessionId === "string") sessionId.current = turn.sessionId;
+
         await showLines(turn, controller.signal, true);
       } catch (error) {
         // Only this conversation's own giving-up is ignored. A response that
@@ -337,7 +359,7 @@ export function useConversation({
           status: Status.FAILED,
           isTyping: false,
           messages: previous.messages.filter((message) => message.id !== visitorMessage.id),
-          error: { text: describe(error), canRetry: true },
+          error: { text: describe(error, MESSAGE_FAILED), canRetry: true },
         }));
       } finally {
         if (inFlight.current === controller) inFlight.current = null;
@@ -378,7 +400,9 @@ export function useConversation({
     open(controller);
 
     // Whatever is in flight when the component goes away, and not only the opening: a reply that
-    // is on its way is cancelled too.
+    // is on its way is cancelled too. In development React mounts a component twice to shake out
+    // what is not cleaned up; the first opening is cancelled here and its answer is not used,
+    // though the server keeps what that request already made until it expires by itself.
     return () => inFlight.current?.abort();
   }, [open]);
 

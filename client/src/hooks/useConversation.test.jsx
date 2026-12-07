@@ -1,4 +1,5 @@
 import { act, renderHook, waitFor } from "@testing-library/react";
+import { StrictMode } from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { ApiError, api } from "../api/client.js";
@@ -137,6 +138,26 @@ describe("useConversation", () => {
     expect(result.current.chips).toEqual([{ label: "What is De Stijl?", topic: "deStijl" }]);
     expect(result.current.layout).toBe("colour");
     expect(result.current.status).toBe(Status.READY);
+  });
+
+  it("follows a conversation the server replaced, instead of writing to the old one", async () => {
+    const { result } = await openConversation({ typingDelay: () => 0 });
+
+    // A conversation left alone expires on the server, which answers from a new
+    // one of its own making. The reply says so, by naming another conversation.
+    const replacement = { ...REPLY, sessionId: "session-2" };
+    api.sendMessage.mockResolvedValueOnce(replacement);
+
+    await act(async () => {
+      await result.current.send("colours");
+    });
+    await act(async () => {
+      await result.current.send("tell me more");
+    });
+
+    expect(api.sendMessage).toHaveBeenLastCalledWith(
+      expect.objectContaining({ sessionId: "session-2", message: "tell me more" }),
+    );
   });
 
   it("shows a reply in several lines, one after another, without being asked (requirement F11)", async () => {
@@ -376,6 +397,19 @@ describe("useConversation", () => {
     expect(result.current.messages.at(-1).role).toBe("mondrian");
   });
 
+  it("does not end a turn silently if the server sends lines that are not a list", async () => {
+    const { result } = await openConversation({ typingDelay: () => 0 });
+    api.sendMessage.mockResolvedValueOnce({ ...REPLY, messages: "Red, blue and yellow." });
+
+    await act(async () => {
+      await result.current.send("colours");
+    });
+
+    expect(result.current.status).toBe(Status.READY);
+    expect(result.current.messages.at(-1).role).toBe("mondrian");
+    expect(result.current.isTyping).toBe(false);
+  });
+
   it("reports when the conversation cannot be opened, and can try again", async () => {
     api.startConversation.mockRejectedValueOnce(
       new ApiError("The server could not be reached.", { code: "NETWORK" }),
@@ -393,6 +427,79 @@ describe("useConversation", () => {
       await result.current.retry();
     });
 
+    expect(result.current.status).toBe(Status.READY);
+  });
+
+  it("refuses an opening that names no conversation", async () => {
+    // A conversation is what the server names with an id. An opening that
+    // does not name one cannot be joined, whatever else it says.
+    api.startConversation.mockResolvedValueOnce({
+      ...GREETING,
+      sessionId: undefined,
+    });
+    const { result } = renderHook(() => useConversation({ typingDelay: () => 0 }));
+
+    await waitFor(() => expect(result.current.status).toBe(Status.FAILED));
+
+    expect(result.current.messages).toEqual([]);
+    expect(result.current.error.text).toBe("Mondrian could not be reached.");
+
+    api.startConversation.mockResolvedValue(GREETING);
+    await act(async () => {
+      await result.current.retry();
+    });
+
+    expect(result.current.status).toBe(Status.READY);
+    expect(api.sendMessage).not.toHaveBeenCalled();
+  });
+
+  it("says to wait when the opening itself is asked for too quickly", async () => {
+    api.startConversation.mockRejectedValueOnce(
+      new ApiError("Too many requests", { code: "RATE_LIMITED", status: 429 }),
+    );
+    const { result } = renderHook(() => useConversation({ typingDelay: () => 0 }));
+
+    await waitFor(() => expect(result.current.status).toBe(Status.FAILED));
+
+    expect(result.current.error.text).toBe(
+      "You are asking faster than Mondrian can answer. Wait a moment, then try again.",
+    );
+  });
+
+  it("opens one conversation when React mounts it twice to check its clean-up", async () => {
+    // In development React mounts a component, takes it away at once, and
+    // mounts it again, to shake out what is not cleaned up. The first opening
+    // must be given up on, and the conversation must end up the second one's.
+    api.startConversation.mockResolvedValue(GREETING);
+    const { result } = renderHook(() => useConversation({ typingDelay: () => 0 }), {
+      wrapper: StrictMode,
+    });
+
+    await waitFor(() => expect(result.current.status).toBe(Status.READY));
+
+    expect(api.startConversation).toHaveBeenCalledTimes(2);
+    // The first opening was cancelled. The second was not.
+    expect(api.startConversation.mock.calls[0][0].signal.aborted).toBe(true);
+    expect(api.startConversation.mock.calls[1][0].signal.aborted).toBe(false);
+    expect(transcript(result)).toEqual([
+      "mondrian: Welcome.",
+      "mondrian: What would you like to know?",
+    ]);
+  });
+
+  it("starts again while the opening is still on its way", async () => {
+    api.startConversation.mockReturnValue(new Promise(() => {}));
+    const { result } = renderHook(() => useConversation({ typingDelay: () => 0 }));
+    await settle();
+
+    api.startConversation.mockResolvedValue(GREETING);
+    await act(async () => {
+      result.current.restart();
+    });
+
+    expect(api.startConversation).toHaveBeenCalledTimes(2);
+    // There was no conversation to end yet, so the server is asked to end none.
+    expect(api.endConversation).not.toHaveBeenCalled();
     expect(result.current.status).toBe(Status.READY);
   });
 
