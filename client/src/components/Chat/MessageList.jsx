@@ -3,7 +3,7 @@ import Message from "./Message.jsx";
 import TypingIndicator from "./TypingIndicator.jsx";
 import "./MessageList.css";
 
-// How close to the newest message a visitor must be to count as following the conversation.
+/** How close to the newest message a visitor must be to count as following the conversation. */
 const FOLLOWING_DISTANCE_PX = 40;
 
 /**
@@ -15,17 +15,23 @@ const FOLLOWING_DISTANCE_PX = 40;
  * composition around it moves when the topic changes.
  *
  * @param {string} latest - Changes whenever something is added to the log.
+ * @param {boolean} emptied - Whether the log now holds nothing, as when the visitor starts again.
  * @returns {import("react").RefObject<HTMLDivElement | null>} The log's element.
  */
-function useScrollToBottom(latest) {
+function useScrollToBottom(latest, emptied) {
   const list = useRef(null);
 
-  // Whether the visitor is at the newest message.
+  /** Whether the visitor is at the newest message. */
   const following = useRef(true);
 
   useEffect(() => {
     const element = list.current;
     if (!element) return undefined;
+
+    // A conversation that has started again is followed from its first line, wherever the visitor had
+    // scrolled in the one before. Nothing else sets this right: a visitor at the top of the old log is
+    // still at the top, so no scroll event comes to say that they are no longer reading back.
+    if (emptied) following.current = true;
 
     /** @returns {number} How far the newest message is below the visible area. */
     const distanceFromEnd = () => element.scrollHeight - element.scrollTop - element.clientHeight;
@@ -51,7 +57,7 @@ function useScrollToBottom(latest) {
       element.removeEventListener("scroll", notePosition);
       observer?.disconnect();
     };
-  }, [latest]);
+  }, [latest, emptied]);
 
   return list;
 }
@@ -60,15 +66,18 @@ function useScrollToBottom(latest) {
  * The conversation so far.
  *
  * The log is a live region: a new reply is read out by screen readers without
- * the rest of the page being repeated.
+ * the rest of the page being repeated (requirement N4).
  *
- * It can also take focus from the keyboard. Once a
+ * It can also take focus from the keyboard (requirement N3). Once a
  * conversation is long, the log scrolls, and a visitor who cannot use a pointer
  * must be able to scroll it: it is reached with Tab and scrolled with the arrow
- * keys.
+ * keys. The automated tests cannot show the need for this, because nothing has
+ * a size in the document they run in; it was found by scanning the real page.
+ *
+ * @param {{ messages: import("../../hooks/useConversation.js").Message[], isTyping: boolean }} props
  */
 export default function MessageList({ messages, isTyping }) {
-  const list = useScrollToBottom(`${messages.length}-${isTyping}`);
+  const list = useScrollToBottom(`${messages.length}-${isTyping}`, messages.length === 0);
 
   return (
     <div

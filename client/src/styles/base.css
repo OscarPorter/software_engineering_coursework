@@ -51,6 +51,17 @@ body {
   border: 0;
 }
 
+/* What the page says when the browser does not run scripts. The page is then only this, on paper: the body
+   behind it is ink, and ink on ink cannot be read. */
+.noscript {
+  margin: 0;
+  padding: 24px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font);
+  line-height: 1.5;
+}
+
 @media (prefers-reduced-motion: reduce) {
   :root:not([data-motion="full"]) {
     --motion-fast: 0ms;
