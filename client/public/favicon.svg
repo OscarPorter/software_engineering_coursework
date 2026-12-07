@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- The page's icon: four planes of a Mondrian composition in the colours the page uses, on its black lines. -->
+  <rect width="32" height="32" fill="#111111" />
+  <rect x="2" y="2" width="13" height="13" fill="#f8f6f0" />
+  <rect x="17" y="2" width="13" height="13" fill="#d5372b" />
+  <rect x="2" y="17" width="13" height="13" fill="#1d4db9" />
+  <rect x="17" y="17" width="13" height="13" fill="#f7cd1b" />
+</svg>

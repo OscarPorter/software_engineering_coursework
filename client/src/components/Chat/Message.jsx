@@ -35,6 +35,16 @@ function revealSources(event) {
   if (event.currentTarget.open) event.currentTarget.scrollIntoView({ block: "nearest" });
 }
 
+/**
+ * One thing said in the conversation: by the visitor, on the right, or by
+ * Mondrian, on the left. The speaker is named for assistive technology.
+ *
+ * The last line of a reply can carry its sources, which the visitor who wants to
+ * read further can open (user story 2). When the address asks for it, it also
+ * says how the server chose the reply.
+ *
+ * @param {{ message: import("../../hooks/useConversation.js").Message }} props
+ */
 export default function Message({ message }) {
   const isVisitor = message.role === "visitor";
   // The trailing space keeps the label and the message apart when they are read out.
@@ -54,8 +64,10 @@ export default function Message({ message }) {
           <ul>
             {sources.map((source) => (
               <li key={source.url}>
+                {/* The hidden words say for assistive technology what the link cannot show: that it opens a new tab. */}
                 <a href={source.url} target="_blank" rel="noopener noreferrer">
                   {source.title}
+                  <span className="visually-hidden"> (opens in a new tab)</span>
                 </a>
               </li>
             ))}
