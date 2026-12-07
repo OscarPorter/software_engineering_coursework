@@ -1,0 +1,402 @@
+import { useCallback, useEffect, useRef, useState } from "react";
+import { api } from "../api/client.js";
+
+/** The shortest time the "…" is shown before a line appears (requirement F10). */
+const TYPING_MINIMUM_MS = 350;
+
+/** Added per character, so that a longer line takes a little longer. */
+const TYPING_PER_CHARACTER_MS = 4;
+
+/** The longest the visitor waits for any one line, so that a reply shows within about a second (requirement N1). */
+const TYPING_MAXIMUM_MS = 900;
+
+/** Shown when the conversation cannot be opened. */
+const OPENING_FAILED = "Mondrian could not be reached.";
+
+/** Shown when a message does not get through. */
+const MESSAGE_FAILED = "The line has gone quiet. Mondrian did not hear you.";
+
+/** Shown when messages arrive faster than the server allows. */
+const RATE_LIMITED =
+  "You are asking faster than Mondrian can answer. Wait a moment, then try again.";
+
+/** How the conversation stands. */
+export const Status = Object.freeze({
+  /** The opening reply is on its way. */
+  OPENING: "opening",
+  /** Waiting for the visitor. */
+  READY: "ready",
+  /** A message has been sent and its reply is arriving. */
+  SENDING: "sending",
+  /** Something did not get through. */
+  FAILED: "failed",
+});
+
+/**
+ * One message in the conversation.
+ *
+ * The last line of a Mondrian reply can carry the reply's sources, and, when the
+ * address asks for it, how the server chose the reply.
+ *
+ * @typedef {{ id: number, role: "visitor" | "mondrian", text: string, sources?: { title: string, url: string }[], how?: { via: string, score: number } }} Message
+ */
+
+/**
+ * A suggested question, as the server sends it.
+ *
+ * @typedef {import("../api/client.js").Suggestion} Suggestion
+ */
+
+/**
+ * One turn of the conversation, as the server sends it.
+ *
+ * @typedef {import("../api/client.js").Turn} Turn
+ */
+
+let lastMessageId = 0;
+
+/** @returns {number} A fresh ID for a message, unique within this page. */
+function nextMessageId() {
+  lastMessageId += 1;
+  return lastMessageId;
+}
+
+/** The composition shown before any topic has been named. */
+export const DEFAULT_LAYOUT = "home";
+
+/** The conversation before anything has been said. */
+const EMPTY = Object.freeze({
+  messages: [],
+  chips: [],
+  layout: DEFAULT_LAYOUT,
+  isTyping: false,
+  error: null,
+});
+
+/**
+ * How long to show the "…" for a line.
+ *
+ * @param {string} line - The line about to be shown.
+ * @returns {number} A delay in milliseconds, between {@link TYPING_MINIMUM_MS} and {@link TYPING_MAXIMUM_MS}.
+ */
+export function typingDelayFor(line) {
+  return Math.min(TYPING_MAXIMUM_MS, TYPING_MINIMUM_MS + line.length * TYPING_PER_CHARACTER_MS);
+}
+
+/**
+ * Pauses for a moment, unless the pause should be skipped.
+ *
+ * @param {number} milliseconds - How long to pause. Zero or less skips the pause.
+ * @param {AbortSignal} signal - Ends the pause early.
+ * @returns {Promise<void>} Resolves when the pause ends or is cancelled.
+ */
+function pause(milliseconds, signal) {
+  if (milliseconds <= 0 || signal.aborted) return Promise.resolve();
+
+  return new Promise((resolve) => {
+    /** Ends the pause early, without going on to show anything. */
+    const cancel = () => {
+      clearTimeout(timer);
+      resolve();
+    };
+    const timer = setTimeout(() => {
+      signal.removeEventListener("abort", cancel);
+      resolve();
+    }, milliseconds);
+    signal.addEventListener("abort", cancel, { once: true });
+  });
+}
+
+/**
+ * Chooses what to tell the visitor when a message does not get through.
+ *
+ * @param {import("../api/client.js").ApiError} error - What went wrong.
+ * @returns {string} A message that is safe to show.
+ */
+function describe(error) {
+  return error.code === "RATE_LIMITED" ? RATE_LIMITED : MESSAGE_FAILED;
+}
+
+/**
+ * The target a chosen suggestion sends back to the server.
+ *
+ * @param {Suggestion} suggestion - The suggestion the visitor chose.
+ * @returns {object | undefined} Its target, or undefined for a suggestion that is only text.
+ */
+function targetOf(suggestion) {
+  const { topic, entry, continue: goOn } = suggestion ?? {};
+  if (goOn === true) return { continue: true };
+  if (topic === undefined) return undefined;
+  return entry === undefined ? { topic } : { topic, entry };
+}
+
+/**
+ * The lines of Mondrian's reply, one per turn of the server.
+ *
+ * A server that sent nothing is not allowed to end the conversation silently.
+ *
+ * @param {Turn} turn - The turn.
+ * @returns {string[]} At least one line.
+ */
+function linesOf(turn) {
+  const lines = (turn.messages ?? []).filter((line) => typeof line === "string" && line !== "");
+  return lines.length > 0 ? lines : ["..."];
+}
+
+/**
+ * What a turn holds in a field that must be a list, such as its suggestions.
+ * A turn that holds nothing there is shown with none, rather than stopping the page.
+ *
+ * @param {unknown} list - The field of the turn.
+ * @returns {unknown[]} The list, or an empty one.
+ */
+function listOf(list) {
+  return Array.isArray(list) ? list : [];
+}
+
+/**
+ * Runs one conversation with Mondrian.
+ *
+ * The hook opens the conversation when the component mounts, sends the visitor's
+ * messages, shows Mondrian's lines one at a time behind the "…", and deals with
+ * failures.
+ *
+ * @param {object} [options]
+ * @param {boolean} [options.reducedMotion] - Skip the pauses (requirement N5).
+ * @param {(line: string) => number} [options.typingDelay] - How long to pause
+ * before a line. Tests pass their own.
+ * @param {boolean} [options.showHow] - Record, on the last line of each reply,
+ * how the server chose it (`match`). For the demonstration: shown when the
+ * address asks for it.
+ * @returns {{
+ *   status: string,
+ *   ready: boolean,
+ *   messages: Message[],
+ *   chips: Suggestion[],
+ *   layout: string,
+ *   isTyping: boolean,
+ *   error: { text: string, canRetry: boolean } | null,
+ *   send: (text: string, suggestion?: Suggestion) => Promise<void>,
+ *   retry: () => Promise<void>,
+ *   restart: () => void,
+ * }} The conversation, and the things the visitor can do with it.
+ */
+export function useConversation({
+  reducedMotion = false,
+  typingDelay = typingDelayFor,
+  showHow = false,
+} = {}) {
+  const [state, setState] = useState({ ...EMPTY, status: Status.OPENING, isTyping: true });
+
+  /** The ID the server gave this conversation. */
+  const sessionId = useRef(null);
+  /** The request in flight, if any, so that it can be cancelled. */
+  const inFlight = useRef(null);
+  /** The last message that did not get through, so that "Try again" can resend it. */
+  const unsent = useRef(null);
+  /** The latest options, readable from callbacks that are created once. */
+  const latest = useRef({ reducedMotion, typingDelay, showHow });
+
+  useEffect(() => {
+    latest.current = { reducedMotion, typingDelay, showHow };
+  }, [reducedMotion, typingDelay, showHow]);
+
+  /**
+   * Shows Mondrian's lines one at a time.
+   *
+   * The composition changes with his first line, and the suggestions arrive
+   * with his last (requirements F9 and F11).
+   *
+   * @param {Turn} turn - The turn to show.
+   * @param {AbortSignal} signal - Stops showing the lines.
+   * @param {boolean} withPauses - Whether to wait before each line.
+   * @returns {Promise<boolean>} Whether every line was shown.
+   */
+  const showLines = useCallback(async (turn, signal, withPauses) => {
+    const lines = linesOf(turn);
+
+    for (const [index, text] of lines.entries()) {
+      if (withPauses) {
+        await pause(latest.current.reducedMotion ? 0 : latest.current.typingDelay(text), signal);
+      }
+      // The conversation was ended or started again while waiting.
+      if (signal.aborted) return false;
+
+      const isFirst = index === 0;
+      const isLast = index === lines.length - 1;
+      const sources = isLast ? listOf(turn.sources) : [];
+      // How the reply was chosen belongs to its last line, and is recorded only when asked for.
+      const how = isLast && latest.current.showHow ? turn.match : undefined;
+      // Taken here, outside the function below. React may call that function more than once, and it
+      // should change nothing.
+      const id = nextMessageId();
+
+      setState((previous) => ({
+        ...previous,
+        status: isLast ? Status.READY : Status.SENDING,
+        isTyping: !isLast,
+        ...(isFirst ? { layout: turn.layout } : {}),
+        ...(isLast ? { chips: listOf(turn.chips), error: null } : {}),
+        messages: [
+          ...previous.messages,
+          {
+            id,
+            role: "mondrian",
+            text,
+            ...(sources.length > 0 ? { sources } : {}),
+            ...(how ? { how } : {}),
+          },
+        ],
+      }));
+    }
+
+    return true;
+  }, []);
+
+  /**
+   * Starts the conversation from the beginning.
+   *
+   * @param {AbortController} controller - Cancels the opening request.
+   */
+  const open = useCallback(
+    async (controller) => {
+      const { signal } = controller;
+      sessionId.current = null;
+      unsent.current = null;
+      setState({ ...EMPTY, status: Status.OPENING, isTyping: true });
+
+      try {
+        const turn = await api.startConversation({ signal });
+        if (signal.aborted) return;
+
+        sessionId.current = turn.sessionId;
+        // The opening is already waited for, so it needs no further pauses.
+        await showLines(turn, signal, false);
+      } catch {
+        // Only this conversation's own giving-up is ignored. Anything else,
+        // whatever the error calls itself, is a failure the visitor must see.
+        if (signal.aborted) return;
+
+        setState({
+          ...EMPTY,
+          status: Status.FAILED,
+          error: { text: OPENING_FAILED, canRetry: true },
+        });
+      } finally {
+        if (inFlight.current === controller) inFlight.current = null;
+      }
+    },
+    [showLines],
+  );
+
+  /**
+   * Sends the visitor's message and shows the reply as it arrives.
+   *
+   * @param {string} rawText - What the visitor typed, or the suggestion they chose.
+   * @param {Suggestion} [suggestion] - The chosen suggestion, which carries its target.
+   */
+  const send = useCallback(
+    async (rawText, suggestion) => {
+      const text = rawText.trim();
+      // Nothing can be sent until a conversation is open, and only one message at a time.
+      if (sessionId.current === null || inFlight.current !== null || !text) return;
+
+      const controller = new AbortController();
+      inFlight.current = controller;
+      unsent.current = { text, suggestion };
+
+      const visitorMessage = { id: nextMessageId(), role: "visitor", text };
+      setState((previous) => ({
+        ...previous,
+        status: Status.SENDING,
+        isTyping: true,
+        chips: [],
+        error: null,
+        messages: [...previous.messages, visitorMessage],
+      }));
+
+      try {
+        const turn = await api.sendMessage({
+          sessionId: sessionId.current,
+          message: text,
+          intent: targetOf(suggestion),
+          signal: controller.signal,
+        });
+
+        await showLines(turn, controller.signal, true);
+      } catch (error) {
+        // Only this conversation's own giving-up is ignored. A response that
+        // calls itself cancelled, when nothing here cancelled it, is a failure
+        // the visitor must see (the message is taken back below), not a reply
+        // to wait for.
+        if (controller.signal.aborted) return;
+
+        // Take the message back, so that the visitor can send it again.
+        setState((previous) => ({
+          ...previous,
+          status: Status.FAILED,
+          isTyping: false,
+          messages: previous.messages.filter((message) => message.id !== visitorMessage.id),
+          error: { text: describe(error), canRetry: true },
+        }));
+      } finally {
+        if (inFlight.current === controller) inFlight.current = null;
+      }
+    },
+    [showLines],
+  );
+
+  /** Sends again the last message that did not get through. */
+  const retry = useCallback(() => {
+    const last = unsent.current;
+    if (sessionId.current === null) {
+      const controller = new AbortController();
+      inFlight.current = controller;
+      return open(controller);
+    }
+    return last === null ? Promise.resolve() : send(last.text, last.suggestion);
+  }, [send, open]);
+
+  /** Ends this conversation and starts a new one. */
+  const restart = useCallback(() => {
+    const previousId = sessionId.current;
+    inFlight.current?.abort();
+
+    if (previousId !== null) {
+      // Best effort: a conversation left open expires on the server by itself.
+      api.endConversation(previousId).catch(() => {});
+    }
+
+    const controller = new AbortController();
+    inFlight.current = controller;
+    open(controller);
+  }, [open]);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    inFlight.current = controller;
+    open(controller);
+
+    // Whatever is in flight when the component goes away, and not only the opening: a reply that
+    // is on its way is cancelled too.
+    return () => inFlight.current?.abort();
+  }, [open]);
+
+  // After a message fails the visitor may want to type something else, so the composer stays usable.
+  // After the opening itself fails there is no conversation yet, and nothing to send to: the page keeps
+  // the composer closed until "Try again" opens one.
+  const ready = state.status === Status.READY || state.status === Status.FAILED;
+
+  return {
+    status: state.status,
+    ready,
+    messages: state.messages,
+    chips: state.chips,
+    layout: state.layout,
+    isTyping: state.isTyping,
+    error: state.error,
+    send,
+    retry,
+    restart,
+  };
+}
