@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import { MAX_MESSAGE_LENGTH } from "../../api/client.js";
 import "./Composer.css";
 
 // From this many characters left, the countdown is shown.
