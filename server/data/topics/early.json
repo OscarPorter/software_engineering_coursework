@@ -1,0 +1,220 @@
+{
+  "id": "early",
+  "title": "Early life",
+  "layout": "early",
+  "keywords": {
+    "born": 3,
+    "birth": 3,
+    "childhood": 3,
+    "amersfoort": 3,
+    "winterswijk": 3,
+    "young": 2,
+    "family": 2,
+    "begin": 2,
+    "began": 2,
+    "grew": 2,
+    "start": 2,
+    "boy": 2
+  },
+  "sources": [
+    {
+      "title": "Piet Mondrian - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Piet_Mondrian"
+    },
+    {
+      "title": "Piet Mondrian 1872-1944 - Tate",
+      "url": "https://www.tate.org.uk/art/artists/piet-mondrian-1651"
+    },
+    {
+      "title": "Piet Mondrian - Encyclopaedia Britannica",
+      "url": "https://www.britannica.com/biography/Piet-Mondrian"
+    }
+  ],
+  "entries": [
+    {
+      "id": "born",
+      "label": "Where were you born?",
+      "variants": [
+        [
+          "I was born in Amersfoort, on the seventh of March, 1872, the second child of my parents.",
+          "The family moved to Winterswijk when my father was made head teacher of the primary school there. It is where I grew up."
+        ],
+        [
+          "In Amersfoort, in the province of Utrecht. My father was the headmaster of a Calvinist primary school.",
+          "We moved to Winterswijk when he was made head teacher there. That is where my family lived when I was young."
+        ]
+      ],
+      "chips": [
+        {
+          "label": "Who taught you to draw?",
+          "topic": "early",
+          "entry": "drawing"
+        },
+        {
+          "label": "What did you study?",
+          "topic": "early",
+          "entry": "academy"
+        },
+        {
+          "label": "Tell me more",
+          "continue": true
+        }
+      ]
+    },
+    {
+      "id": "drawing",
+      "label": "Who taught you to draw?",
+      "keywords": {
+        "taught": 3,
+        "draw": 2,
+        "drawing": 2,
+        "gein": 3,
+        "father": 2,
+        "uncle": 2,
+        "frits": 3
+      },
+      "variants": [
+        [
+          "My father drew, and my uncle Frits was a painter of the Hague School. They gave me my first instruction when I was fourteen.",
+          "With my uncle I often painted and drew along the river Gein: windmills, fields, water, trees."
+        ],
+        [
+          "My father, who drew, and my uncle Frits, a pupil of Willem Maris of the Hague School. I began to study drawing at fourteen.",
+          "We worked along the river Gein. Those were landscapes, in the manner I was taught. I had not yet found a manner of my own."
+        ]
+      ],
+      "chips": [
+        {
+          "label": "Did you really paint flowers?",
+          "topic": "early",
+          "entry": "flowers"
+        },
+        {
+          "label": "What did you study?",
+          "topic": "early",
+          "entry": "academy"
+        },
+        {
+          "label": "Tell me more",
+          "continue": true
+        }
+      ]
+    },
+    {
+      "id": "academy",
+      "label": "What did you study?",
+      "keywords": {
+        "academy": 2,
+        "study": 2,
+        "studied": 2,
+        "amsterdam": 2,
+        "qualified": 2,
+        "education": 2,
+        "student": 2,
+        "teacher": 2,
+        "school": 1,
+        "upbringing": 2,
+        "protestant": 2
+      },
+      "variants": [
+        [
+          "At my family's insistence I first qualified to teach drawing. In 1892 I entered the Academy for Fine Art in Amsterdam, instead of taking a teaching post.",
+          "There I painted what I saw: the meadows and the polders, in subdued colours. My first paintings were shown in 1893."
+        ],
+        [
+          "I studied painting at the Academy in Amsterdam, from 1892, and again part-time later in the decade. I was already qualified to teach drawing, at my family's insistence.",
+          "My upbringing was strict and Protestant. I began my working life as a teacher, as was expected, and painted besides."
+        ]
+      ],
+      "chips": [
+        {
+          "label": "Why did you drop the a from your name?",
+          "topic": "early",
+          "entry": "name"
+        },
+        {
+          "label": "What is Neo-Plasticism?",
+          "topic": "neoPlasticism"
+        },
+        {
+          "label": "Tell me more",
+          "continue": true
+        }
+      ]
+    },
+    {
+      "id": "flowers",
+      "label": "Did you really paint flowers?",
+      "keywords": {
+        "flowers": 3,
+        "flower": 3,
+        "secret": 2,
+        "money": 2,
+        "sell": 2,
+        "commercial": 2
+      },
+      "variants": [
+        [
+          "I did. I began to paint flowers about 1900, and I went on with them in secret into the 1920s.",
+          "I told my friends it was only for the money. Let that stand as my answer."
+        ],
+        [
+          "Yes, flowers. Single blooms, from about 1900. I kept at it in secret into the twenties.",
+          "I said it was for commercial reasons alone. That is what I told my friends, and I shall say no more."
+        ]
+      ],
+      "chips": [
+        {
+          "label": "Why straight lines?",
+          "topic": "lines"
+        },
+        {
+          "label": "What did you study?",
+          "topic": "early",
+          "entry": "academy"
+        },
+        {
+          "label": "Tell me more",
+          "continue": true
+        }
+      ]
+    },
+    {
+      "id": "name",
+      "label": "Why did you drop the a from your name?",
+      "keywords": {
+        "name": 3,
+        "mondriaan": 3,
+        "dropped": 3,
+        "letter": 2,
+        "spelling": 2,
+        "paris": 3
+      },
+      "variants": [
+        [
+          "I was born Mondriaan. In 1912 I moved to Paris, and I dropped the a from my name.",
+          "It marked that I had left the Netherlands, and meant to join the painters of Paris."
+        ],
+        [
+          "In Paris, in 1912. I had gone there from the Netherlands, and I removed one letter, the last a, to mark the parting.",
+          "Mondriaan is the Dutch spelling. Mondrian was to be the name I painted under."
+        ]
+      ],
+      "chips": [
+        {
+          "label": "What is Neo-Plasticism?",
+          "topic": "neoPlasticism"
+        },
+        {
+          "label": "How did your lines change?",
+          "topic": "lines",
+          "entry": "evolution"
+        },
+        {
+          "label": "Tell me more",
+          "continue": true
+        }
+      ]
+    }
+  ]
+}

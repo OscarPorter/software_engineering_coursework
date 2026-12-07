@@ -1,4 +1,7 @@
-import knowledge from "../knowledge.json" with { type: "json" };
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
+
 import persona from "../persona.json" with { type: "json" };
 import { validateContent } from "./validate.js";
 
@@ -7,14 +10,17 @@ import { validateContent } from "./validate.js";
  *
  * Content comes from two places, which are checked and indexed as one:
  *
- * - `knowledge.json`: every topic, where a topic holds several entries, each
- *   with its own replies and follow-up questions.
+ * - `data/topics/*.json`: one file per topic, where a topic holds several
+ *   entries, each with its own replies and follow-up questions.
  * - `persona.json`: Mondrian himself, and what he says when he cannot answer.
  *
  * The content is read once, when the server starts. A mistake in a file stops
  * the server at once and names the place, instead of surfacing later as a
  * reply that never arrives.
  */
+
+/** The folder that holds the topic files. */
+const TOPICS_DIRECTORY = new URL("../data/topics/", import.meta.url);
 
 /** The ID of the entry that holds the fallback replies. */
 export const FALLBACK_TOPIC_ID = "fallback";
@@ -46,6 +52,40 @@ export class ContentError extends Error {
 export function titleFromId(id) {
   const words = id.replace(/([a-z0-9])([A-Z])/g, "$1 $2");
   return words.charAt(0).toUpperCase() + words.slice(1);
+}
+
+/**
+ * Reads every topic file.
+ *
+ * @param {URL | string} [directory] - The folder to read. Leave out for the
+ * server's own folder; tests point this at a folder of their own.
+ * @returns {object[]} The topics, in alphabetical order of file name.
+ * @throws {ContentError} If a file cannot be read, or is not valid JSON.
+ */
+function readTopicFiles(directory = TOPICS_DIRECTORY) {
+  // Until the folder exists, there are no topics, and the checker says so.
+  if (!existsSync(directory)) return [];
+
+  const fileNames = readdirSync(directory)
+    .filter((name) => name.endsWith(".json"))
+    .sort();
+
+  return fileNames.map((name) => {
+    // Joined by path, not by URL: a file name containing "#", "%" or "?"
+    // would resolve to the wrong place under `new URL`.
+    const file = join(directory instanceof URL ? fileURLToPath(directory) : directory, name);
+    let text;
+    try {
+      text = readFileSync(file, "utf8");
+    } catch (error) {
+      throw new ContentError([`data/topics/${name} could not be read: ${error.message}`]);
+    }
+    try {
+      return JSON.parse(text);
+    } catch (error) {
+      throw new ContentError([`data/topics/${name} is not valid JSON: ${error.message}`]);
+    }
+  });
 }
 
 /**
@@ -109,13 +149,21 @@ function indexContent({ persona: personaContent, topics }) {
  *
  * @param {object} [options] - Leave out to read the files. Tests pass their own content.
  * @param {object} [options.persona] - The content of `persona.json`.
- * @param {object[]} [options.topics] - The topics of `knowledge.json`.
+ * @param {object[]} [options.topics] - The topics, when they are not read from the folder.
+ * @param {URL | string} [options.topicsDirectory] - The folder the topics are read
+ * from, when `topics` is not given. Tests point this at a folder of their own.
  * @returns {ReturnType<typeof indexContent>} The checked, indexed content.
  * @throws {ContentError} If there is any mistake in the content.
  */
-export function loadContent({ persona: personaContent = persona, topics = knowledge } = {}) {
-  const issues = validateContent({ persona: personaContent, topics });
+export function loadContent({
+  persona: personaContent = persona,
+  topics,
+  topicsDirectory = TOPICS_DIRECTORY,
+} = {}) {
+  const allTopics = topics ?? readTopicFiles(topicsDirectory);
+
+  const issues = validateContent({ persona: personaContent, topics: allTopics });
   if (issues.length > 0) throw new ContentError(issues);
 
-  return indexContent({ persona: personaContent, topics });
+  return indexContent({ persona: personaContent, topics: allTopics });
 }

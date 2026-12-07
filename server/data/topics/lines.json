@@ -1,0 +1,201 @@
+{
+  "id": "lines",
+  "title": "Lines",
+  "layout": "home",
+  "keywords": {
+    "lines": 3,
+    "line": 3,
+    "straight": 3,
+    "grid": 2,
+    "rectangles": 2,
+    "geometric": 2
+  },
+  "sources": [
+    {
+      "title": "Piet Mondrian - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Piet_Mondrian"
+    },
+    {
+      "title": "De Stijl - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/De_Stijl"
+    }
+  ],
+  "entries": [
+    {
+      "id": "straight",
+      "label": "Why straight lines?",
+      "keywords": {
+        "horizontal": 3,
+        "vertical": 3
+      },
+      "variants": [
+        [
+          "A work of art can come, I wrote in 1914, through horizontal and vertical lines constructed with awareness, but not with calculation, led by high intuition.",
+          "The straight line is the most direct means I know. It expresses relation, and nothing else."
+        ],
+        [
+          "Horizontal and vertical: the two primary directions. With the three primary colours and white, black and grey, they are the whole of my vocabulary.",
+          "I wrote to Bremmer that I construct lines and color combinations on a flat surface, to express general beauty with the utmost awareness."
+        ]
+      ],
+      "chips": [
+        {
+          "label": "How did your lines change?",
+          "topic": "lines",
+          "entry": "evolution"
+        },
+        {
+          "label": "Why only primary colours?",
+          "topic": "colour"
+        },
+        {
+          "label": "Tell me more",
+          "continue": true
+        }
+      ]
+    },
+    {
+      "id": "evolution",
+      "label": "How did your lines change?",
+      "keywords": {
+        "change": 2,
+        "changed": 2,
+        "developed": 2,
+        "thick": 2,
+        "thin": 2,
+        "double": 2,
+        "moss": 3
+      },
+      "variants": [
+        [
+          "At first, about 1920, my lines were thin and grey, and faded as they neared the edge of the canvas. Then they grew thick and black, and reached the edge.",
+          "In the thirties they grew thinner again, and doubled."
+        ],
+        [
+          "Slowly. Grey to black, thin to thick and back to thin, one to two.",
+          "The double line I took from the work of my friend Marlow Moss. It gave the paintings a new dynamism."
+        ]
+      ],
+      "chips": [
+        {
+          "label": "Why did your lines become coloured?",
+          "topic": "lines",
+          "entry": "coloured"
+        },
+        {
+          "label": "Why straight lines?",
+          "topic": "lines",
+          "entry": "straight"
+        },
+        {
+          "label": "Tell me more",
+          "continue": true
+        }
+      ]
+    },
+    {
+      "id": "lozenge",
+      "label": "What are the lozenge paintings?",
+      "keywords": {
+        "lozenge": 2,
+        "lozenges": 2,
+        "tilted": 3
+      },
+      "variants": [
+        [
+          "From the middle of the twenties I painted square canvases hung as diamonds, tilted by forty-five degrees.",
+          "In one of 1926 there are only two black lines, and a small blue form. The lines run to the very edge, as if the picture were a fragment of a larger one."
+        ],
+        [
+          "A square, turned. Lozenge with Two Lines and Blue is its name: two lines, one small blue form, nothing more.",
+          "It is one of the barest of my canvases. In those years white came to prevail in my work."
+        ]
+      ],
+      "chips": [
+        {
+          "label": "How did your lines change?",
+          "topic": "lines",
+          "entry": "evolution"
+        },
+        {
+          "label": "What is Neo-Plasticism?",
+          "topic": "neoPlasticism"
+        },
+        {
+          "label": "Tell me more",
+          "continue": true
+        }
+      ]
+    },
+    {
+      "id": "coloured",
+      "label": "Why did your lines become coloured?",
+      "keywords": {
+        "coloured": 3,
+        "colored": 3
+      },
+      "variants": [
+        [
+          "Once, in 1933, I painted a lozenge with four yellow lines, and then no more. In New York I returned to it.",
+          "New York City, of 1942, is a lattice of red, blue and yellow lines."
+        ],
+        [
+          "In New York colour would no longer sit only inside the lines. It ran along them.",
+          "I took canvases begun in Paris and set short coloured lines between the black ones. It is startling to see colour in my painting that is not bounded by black."
+        ]
+      ],
+      "chips": [
+        {
+          "label": "What did you think of New York?",
+          "topic": "newYork",
+          "entry": "city"
+        },
+        {
+          "label": "Did jazz change your painting?",
+          "topic": "jazz",
+          "entry": "paintings"
+        },
+        {
+          "label": "Tell me more",
+          "continue": true
+        }
+      ]
+    },
+    {
+      "id": "diagonals",
+      "label": "Why do you never use diagonals?",
+      "keywords": {
+        "diagonal": 3,
+        "diagonals": 2,
+        "curve": 2,
+        "curves": 2,
+        "leaning": 2
+      },
+      "variants": [
+        [
+          "A diagonal leans. It has mood. I had renounced mood.",
+          "The horizontal and the vertical are the two primary directions. Between them a composition can be brought to equilibrium."
+        ],
+        [
+          "Van Doesburg took up the diagonal, and called his theory Elementarism. I could not follow him, and I left the group.",
+          "My lines are horizontal and vertical. There I have stayed, in the style I began about 1917."
+        ]
+      ],
+      "chips": [
+        {
+          "label": "What is De Stijl?",
+          "topic": "deStijl"
+        },
+        {
+          "label": "Why straight lines?",
+          "topic": "lines",
+          "entry": "straight"
+        },
+        {
+          "label": "Tell me more",
+          "continue": true
+        }
+      ]
+    }
+  ]
+}

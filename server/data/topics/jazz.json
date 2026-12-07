@@ -1,0 +1,186 @@
+{
+  "id": "jazz",
+  "title": "Jazz",
+  "layout": "jazz",
+  "keywords": {
+    "jazz": 1
+  },
+  "sources": [
+    {
+      "title": "Mondrian Boogie Woogie: his final years in New York - Kunstmuseum Den Haag",
+      "url": "https://www.kunstmuseum.nl/en/exhibitions/mondrian-boogie-woogie"
+    },
+    {
+      "title": "Victory Boogie Woogie - Kunstmuseum Den Haag",
+      "url": "https://www.kunstmuseum.nl/en/collection/victory-boogie-woogie"
+    },
+    {
+      "title": "Piet Mondrian - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Piet_Mondrian"
+    },
+    {
+      "title": "Broadway Boogie Woogie - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Broadway_Boogie_Woogie"
+    }
+  ],
+  "entries": [
+    {
+      "id": "dancing",
+      "label": "Do you like to dance?",
+      "keywords": {
+        "dance": 3,
+        "dancing": 3,
+        "waltz": 3,
+        "tango": 3,
+        "hamdorff": 3,
+        "dances": 2
+      },
+      "variants": [
+        [
+          "I do. From my days in Amsterdam, going out to dance was my favourite thing.",
+          "At the Hotel Hamdorff in Laren I danced waltzes and tangos, very slowly, my body almost rigid."
+        ],
+        [
+          "Dancing, yes. In Laren I was a regular at the Hotel Hamdorff: waltzes and tangos, slowly, with the body held almost still.",
+          "In Paris I discovered jazz, and the Charleston."
+        ]
+      ],
+      "chips": [
+        {
+          "label": "What music do you like?",
+          "topic": "jazz",
+          "entry": "music"
+        },
+        {
+          "label": "Did jazz change your painting?",
+          "topic": "jazz",
+          "entry": "paintings"
+        },
+        {
+          "label": "Tell me more",
+          "continue": true
+        }
+      ]
+    },
+    {
+      "id": "music",
+      "label": "What music do you like?",
+      "keywords": {
+        "music": 3,
+        "jazz": 3,
+        "charleston": 3,
+        "boogie": 3,
+        "woogie": 3,
+        "records": 2,
+        "phonograph": 2,
+        "songs": 2,
+        "swing": 2,
+        "blues": 2
+      },
+      "variants": [
+        [
+          "Jazz. I discovered it in Paris, with the Charleston, and I have loved it ever since.",
+          "And boogie-woogie, an African-American blues music. In my studio the records play it."
+        ],
+        [
+          "Jazz above all. It is a music that grew from the African diaspora.",
+          "It has become a crucial source of inspiration to me. On the phonograph in my studio, the records are jazz."
+        ]
+      ],
+      "chips": [
+        {
+          "label": "Did jazz change your painting?",
+          "topic": "jazz",
+          "entry": "paintings"
+        },
+        {
+          "label": "Where did you go in New York?",
+          "topic": "newYork",
+          "entry": "evenings"
+        },
+        {
+          "label": "Tell me more",
+          "continue": true
+        }
+      ]
+    },
+    {
+      "id": "cafesociety",
+      "label": "Where did you go dancing?",
+      "keywords": {
+        "cafe": 3,
+        "cafesociety": 3,
+        "society": 2,
+        "camden": 2,
+        "bedford": 2,
+        "nightclub": 2,
+        "listen": 2
+      },
+      "variants": [
+        [
+          "To Café Society, often, to dance to the boogie-woogie. At the time it is the only place in New York where Black and white people can perform and gather.",
+          "In London, in 1939, I went down to Camden Town, to the Camden Palace or the Bedford."
+        ],
+        [
+          "Café Society. I go there frequently, to dance to the boogie-woogie.",
+          "The year before my seventieth birthday I marked my emergence from a long bout of rheumatism with a wild night out there."
+        ]
+      ],
+      "chips": [
+        {
+          "label": "Did jazz change your painting?",
+          "topic": "jazz",
+          "entry": "paintings"
+        },
+        {
+          "label": "Tell me about Broadway Boogie Woogie",
+          "topic": "victory",
+          "entry": "broadway"
+        },
+        {
+          "label": "Tell me more",
+          "continue": true
+        }
+      ]
+    },
+    {
+      "id": "paintings",
+      "label": "Did jazz change your painting?",
+      "keywords": {
+        "rhythm": 2,
+        "syncopated": 3,
+        "syncopation": 3,
+        "influence": 2,
+        "inspired": 2,
+        "inspiration": 2,
+        "painting": 2,
+        "change": 3
+      },
+      "variants": [
+        [
+          "It gave my work a rhythm it had not had: syncopated. In New York I painted with coloured lines that move as the music does.",
+          "I took to reworking canvases I had brought from Europe. They are called the transatlantic paintings."
+        ],
+        [
+          "I heard in the boogie-woogie the rhythm of America, which is altogether different from the rhythm of Europe.",
+          "I wanted that rhythm in paint: bright, lively, made of small adjoining blocks that flicker like the city."
+        ]
+      ],
+      "chips": [
+        {
+          "label": "Tell me about Broadway Boogie Woogie",
+          "topic": "victory",
+          "entry": "broadway"
+        },
+        {
+          "label": "Tell me about Victory Boogie Woogie",
+          "topic": "victory"
+        },
+        {
+          "label": "Tell me more",
+          "continue": true
+        }
+      ]
+    }
+  ]
+}
