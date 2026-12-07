@@ -74,6 +74,18 @@ describe("useMotionPreference", () => {
     expect(device.listeners()).toBe(0);
   });
 
+  it("ignores a remembered choice that says nothing, rather than believing it", () => {
+    // Whatever wrote this, it was not this page. The device is believed instead.
+    window.localStorage.setItem("mondrian.motion", "banana");
+    const device = stubDevice(true);
+    const { result } = renderHook(() => useMotionPreference());
+
+    expect(result.current[0]).toBe(true);
+
+    device.changesTo(false);
+    expect(result.current[0]).toBe(false);
+  });
+
   it("stops listening when it goes away", () => {
     const device = stubDevice(false);
     const { unmount } = renderHook(() => useMotionPreference());

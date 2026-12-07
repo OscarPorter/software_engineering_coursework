@@ -83,9 +83,22 @@ function matchMedia(reduced) {
 async function openStudio() {
   api.startConversation.mockResolvedValue(GREETING);
   api.endConversation.mockResolvedValue(null);
-  const view = render(<Studio />);
+  // No pauses between the lines: the tests wait for what they ask about, not for Mondrian to finish pausing.
+  const view = render(<Studio typingDelay={() => 0} />);
   await screen.findByText(GREETING.messages[0]);
   return view;
+}
+
+/** A reply that stays on its way until the test lets it arrive. */
+function slowReply() {
+  let answer;
+  const promise = new Promise((resolve) => {
+    answer = resolve;
+  });
+  api.sendMessage.mockReturnValueOnce(promise);
+  return (turn) => act(async () => {
+    answer(turn);
+  });
 }
 
 /** The conversation log. */
@@ -323,7 +336,7 @@ describe("Studio", () => {
     );
     api.startConversation.mockResolvedValue(GREETING);
     api.endConversation.mockResolvedValue(null);
-    render(<Studio />);
+    render(<Studio typingDelay={() => 0} />);
 
     // The opening failed. There is no conversation to send to, so nothing can be typed.
     const notice = await screen.findByRole("alert");
@@ -342,6 +355,7 @@ describe("Studio", () => {
     await openStudio();
     const input = screen.getByRole("textbox", { name: "Ask Piet Mondrian" });
 
+    const reply = slowReply();
     fireEvent.change(input, { target: { value: "tell me about colour" } });
     fireEvent.click(screen.getByRole("button", { name: "Send" }));
 
@@ -351,12 +365,9 @@ describe("Studio", () => {
     input.blur();
     expect(document.body).toHaveFocus();
 
+    await reply(COLOUR);
     await within(log()).findByText(COLOUR.messages[1]);
-
-    // The reply's own pause before its last line can eat the usual one-second
-    // window when the machine is busy, so the wait here is given a wider one.
-    // The state that matters - the input holding the focus again - is the same.
-    await waitFor(() => expect(input).toHaveFocus(), { timeout: 3000 });
+    expect(input).toHaveFocus();
   });
 
   it("brings the focus back to the input after a reply to a chosen suggestion (requirement N3)", async () => {
@@ -366,7 +377,6 @@ describe("Studio", () => {
     suggestion.focus();
 
     // The suggestion the visitor chose disappears while the reply is on its way, and the focus goes with it.
-    // Wait for that, as for any other change: reading it at one instant failed once in eight runs.
     fireEvent.click(suggestion);
     await waitFor(() =>
       expect(screen.queryByRole("button", { name: "Why only primary colours?" })).toBeNull(),
@@ -374,11 +384,7 @@ describe("Studio", () => {
     await waitFor(() => expect(document.body).toHaveFocus());
 
     await within(log()).findByText(COLOUR.messages[1]);
-
-    // Wider window as above: the reply pauses for its lines, and a busy machine
-    // can exceed the default one second. This test failed once in eight runs on
-    // 29 November and once in this branch's first full run.
-    await waitFor(() => expect(input).toHaveFocus(), { timeout: 3000 });
+    expect(input).toHaveFocus();
   });
 
   it("brings the focus back to the input after a message that did not get through is sent again", async () => {
@@ -396,15 +402,14 @@ describe("Studio", () => {
     fireEvent.click(again);
 
     await within(log()).findByText(COLOUR.messages[1]);
-
-    // Wider window, as in the tests above.
-    await waitFor(() => expect(input).toHaveFocus(), { timeout: 3000 });
+    expect(input).toHaveFocus();
   });
 
   it("leaves the focus where the visitor moved it while a reply was on its way (requirement N3)", async () => {
     await openStudio();
     const input = screen.getByRole("textbox", { name: "Ask Piet Mondrian" });
 
+    const reply = slowReply();
     fireEvent.change(input, { target: { value: "tell me about colour" } });
     fireEvent.click(screen.getByRole("button", { name: "Send" }));
 
@@ -413,6 +418,7 @@ describe("Studio", () => {
     const elsewhere = screen.getByRole("button", { name: "Start again" });
     elsewhere.focus();
 
+    await reply(COLOUR);
     await within(log()).findByText(COLOUR.messages[1]);
     await waitFor(() => expect(input).toBeEnabled());
 

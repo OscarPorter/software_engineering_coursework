@@ -39,12 +39,18 @@ function addressAsksHow() {
  * Each topic names a composition, and several may share one. When the topic
  * changes to one with another composition, the planes move and change colour
  * (requirement F9).
+ *
+ * @param {object} [props]
+ * @param {(line: string) => number} [props.typingDelay] - How long to pause
+ * before each line of a reply. The page leaves this to the conversation's own
+ * judgement; tests, which cannot sit through each pause, pass a faster one.
  */
-export default function Studio() {
+export default function Studio({ typingDelay }) {
   const [reducedMotion, setReducedMotion] = useMotionPreference();
   const conversation = useConversation({
     reducedMotion,
     showHow: addressAsksHow(),
+    typingDelay,
   });
   const layout = layouts[conversation.layout] ?? layouts[DEFAULT_LAYOUT];
 

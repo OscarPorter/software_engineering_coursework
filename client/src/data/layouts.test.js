@@ -70,4 +70,10 @@ describe("layout presets", () => {
       }
     },
   );
+
+  it("has the composition the page shows before any topic has named one", () => {
+    // Everything that names a composition the page does not have shows this one
+    // instead, so it must be there.
+    expect(layouts).toHaveProperty("home");
+  });
 });
