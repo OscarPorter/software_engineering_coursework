@@ -199,3 +199,51 @@ test('"tell me more" carries on from the last topic (requirement F7)', () => {
   assert.equal(turn.match.via, "context");
   assert.notEqual(turn.messages[0], first.messages[0]);
 });
+
+test("questions about his private life reach the companions topic", () => {
+  const questions = [
+    ["did you ever marry", "marry"],
+    ["did you have children", "marry"],
+    ["were you lonely", "alone"],
+    ["who were your friends", "friends"],
+    ["what were you like as a person", "character"],
+  ];
+
+  for (const [question, entry] of questions) {
+    const turn = respond(question, newSession());
+    assert.equal(turn.topic, "companions", `"${question}" does not reach the companions topic`);
+    assert.equal(turn.entry, entry, `"${question}" does not reach the ${entry} entry`);
+  }
+});
+
+test("questions about friendship are not taken from the topics that own them", () => {
+  // The companions topic answers "who were your friends", but the New York
+  // friends entry owns "helped", and the quarrel entry owns "part".
+  assert.equal(respond("Who helped you in New York?", newSession()).topic, "newYork");
+  assert.equal(respond("Why did you and Van Doesburg part?", newSession()).topic, "neoPlasticism");
+  assert.equal(respond("Were you friends with Van Doesburg?", newSession()).topic, "companions");
+});
+
+test('"married life" is about his marriage, not the tour of his life', () => {
+  // "life" weighs for the tour, and "married" for the companions topic, so the
+  // heavier word must decide. A tie would ask which was meant (requirement F4).
+  assert.equal(respond("tell me about your married life", newSession()).topic, "companions");
+});
+
+test("the private questions other topics offer lead to the companions entries", () => {
+  const offered = [
+    ["jazz", "dancing", "Did you ever marry?", "marry"],
+    ["newYork", "friends", "Who were your friends?", "friends"],
+    ["neoPlasticism", "diagonal", "Were you lonely?", "alone"],
+  ];
+
+  for (const [topicId, entryId, label, targetEntry] of offered) {
+    const entry = content.topics.get(topicId).entries.find((candidate) => candidate.id === entryId);
+    const chip = entry.chips.find((candidate) => candidate.label === label);
+    assert.ok(chip, `"${label}" is not offered by ${topicId}/${entryId}`);
+
+    const turn = respond({ intent: { topic: chip.topic, entry: chip.entry } }, newSession());
+    assert.equal(turn.topic, "companions");
+    assert.equal(turn.entry, targetEntry);
+  }
+});

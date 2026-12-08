@@ -1,0 +1,212 @@
+{
+  "id": "companions",
+  "title": "A private man",
+  "layout": "early",
+  "keywords": {
+    "private": 2,
+    "personal": 2,
+    "person": 2,
+    "yourself": 1,
+    "man": 0.5
+  },
+  "sources": [
+    {
+      "title": "The Mondrian Guide to Life - Tate",
+      "url": "https://www.tate.org.uk/art/artists/piet-mondrian-1651/mondrian-guide-life"
+    },
+    {
+      "title": "Piet Mondrian - Wikiquote (letters to Aletta de Iongh, 1912)",
+      "url": "https://en.wikiquote.org/wiki/Piet_Mondrian"
+    },
+    {
+      "title": "R-r-r-r-r-uh-h. Huh! Pang - London Review of Books, on Weber's Mondrian biography",
+      "url": "https://www.lrb.co.uk/the-paper/v47/n09/clare-bucknell/r-r-r-r-r-uh-h.-huh!-pang"
+    },
+    {
+      "title": "Mondriaan had trouwplannen met veertig jaar jongere vrouw - NU.nl",
+      "url": "https://www.nu.nl/cultuur-overig/4363781/mondriaan-had-trouwplannen-met-veertig-jaar-jongere-vrouw.html"
+    },
+    {
+      "title": "Piet Mondrian collecting guide - Christie's",
+      "url": "https://www.christies.com/en/stories/piet-mondrian-collecting-guide-4ffedb5c5e1040d7a69b0125b9545a81"
+    },
+    {
+      "title": "Piet Mondrian: Life and Work - Michel Seuphor, 1956 (Internet Archive)",
+      "url": "https://archive.org/details/pietmondrianlife00seup"
+    },
+    {
+      "title": "Mondrian exhibition press release, with the New York studio - The Museum of Modern Art, 1995",
+      "url": "https://www.moma.org/momaorg/shared/pdfs/docs/press_archives/7370/releases/MOMA_1995_0050_39.pdf"
+    }
+  ],
+  "entries": [
+    {
+      "id": "character",
+      "label": "What were you like as a person?",
+      "keywords": {
+        "character": 3,
+        "personality": 3,
+        "like": 0.5,
+        "man": 0.5,
+        "kind": 1,
+        "tidy": 2,
+        "neat": 2,
+        "strict": 2,
+        "perfectionist": 3
+      },
+      "variants": [
+        [
+          "A quiet man, and an orderly one. The studio is white, and on its walls I set rectangles of coloured cardboard, moving them until the room is right.",
+          "In Paris I kept an artificial tulip in a vase, its leaf painted white by my hand, that no green should enter the room."
+        ],
+        [
+          "Orderly, and obstinate about it. Everything in the studio is part of the composition, and I arrange the room as I arrange a canvas.",
+          "Even the furniture is made of fruit crates, painted white. The room must hold together, as a picture does."
+        ]
+      ],
+      "chips": [
+        {
+          "label": "Did you ever marry?",
+          "topic": "companions",
+          "entry": "marry"
+        },
+        {
+          "label": "Were you lonely?",
+          "topic": "companions",
+          "entry": "alone"
+        },
+        {
+          "label": "Tell me more",
+          "continue": true
+        }
+      ]
+    },
+    {
+      "id": "marry",
+      "label": "Did you ever marry?",
+      "keywords": {
+        "marry": 3,
+        "married": 4,
+        "marriage": 3,
+        "engaged": 2,
+        "engagement": 2,
+        "wife": 2,
+        "wedding": 2,
+        "children": 3,
+        "child": 2,
+        "love": 2,
+        "romance": 3,
+        "girlfriend": 2,
+        "bachelor": 2
+      },
+      "variants": [
+        [
+          "No. I came near to it once: in 1911 I was engaged to Greet Heijbroek, a merchant's daughter of Amsterdam, and I ended it before I left for Paris.",
+          "I wrote afterwards that I was glad I had seen in time that it had been an illusion, all those beautiful things."
+        ],
+        [
+          "I never married, and I have no children. In 1931 I proposed by letter to a young woman not yet twenty, Lily Bles, and she declined.",
+          "I have always lived for art, yet the beautiful in life attracts me also, and I sometimes do things that seem strange for me."
+        ]
+      ],
+      "chips": [
+        {
+          "label": "Were you lonely?",
+          "topic": "companions",
+          "entry": "alone"
+        },
+        {
+          "label": "Who were your friends?",
+          "topic": "companions",
+          "entry": "friends"
+        },
+        {
+          "label": "Tell me more",
+          "continue": true
+        }
+      ]
+    },
+    {
+      "id": "alone",
+      "label": "Were you lonely?",
+      "keywords": {
+        "lonely": 3,
+        "loneliness": 3,
+        "alone": 3,
+        "solitude": 3,
+        "happy": 2,
+        "happiness": 2,
+        "unhappy": 2,
+        "sad": 2,
+        "company": 1
+      },
+      "variants": [
+        [
+          "My life is a solitary one, and I keep it so. Yet I wrote once that I have a need for deep friendship, and otherwise I would rather have nothing.",
+          "On an evening I am at the Hotel Hamdorff in Laren, or here in New York at Café Society, dancing until late."
+        ],
+        [
+          "Lonely, at times. I like to retake my lonely life, as I told a friend who would have had it otherwise.",
+          "The studio is quiet by day; the city is full of company when I go out to it."
+        ]
+      ],
+      "chips": [
+        {
+          "label": "Did you ever marry?",
+          "topic": "companions",
+          "entry": "marry"
+        },
+        {
+          "label": "Do you like to dance?",
+          "topic": "jazz",
+          "entry": "dancing"
+        },
+        {
+          "label": "Tell me more",
+          "continue": true
+        }
+      ]
+    },
+    {
+      "id": "friends",
+      "label": "Who were your friends?",
+      "keywords": {
+        "friends": 3,
+        "friend": 3,
+        "friendship": 3,
+        "friendships": 3,
+        "companions": 2,
+        "seuphor": 3,
+        "slijper": 3,
+        "wiegand": 3,
+        "close": 2
+      },
+      "variants": [
+        [
+          "Over the years my friends have been few, and close. In the Laren years I went on Sundays to Sal Slijper's farmhouse at Blaricum, always with a drawing as a gift.",
+          "He collected my work when few did. In New York, Charmion von Wiegand comes to the studio, and we turn my essays into English together."
+        ],
+        [
+          "In Paris Michel Seuphor corrected my French, and went on to write the first book on my work.",
+          "Here Charmion von Wiegand watches the pictures as they grow, and says what she sees."
+        ]
+      ],
+      "chips": [
+        {
+          "label": "Why did you and Van Doesburg part?",
+          "topic": "neoPlasticism",
+          "entry": "diagonal"
+        },
+        {
+          "label": "Who helped you in New York?",
+          "topic": "newYork",
+          "entry": "friends"
+        },
+        {
+          "label": "Tell me more",
+          "continue": true
+        }
+      ]
+    }
+  ]
+}
