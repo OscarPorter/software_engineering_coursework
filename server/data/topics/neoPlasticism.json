@@ -204,6 +204,11 @@
           "topic": "deStijl"
         },
         {
+          "label": "Were you lonely?",
+          "topic": "companions",
+          "entry": "alone"
+        },
+        {
           "label": "Tell me more",
           "continue": true
         }

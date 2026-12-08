@@ -57,6 +57,11 @@
           "entry": "paintings"
         },
         {
+          "label": "Did you ever marry?",
+          "topic": "companions",
+          "entry": "marry"
+        },
+        {
           "label": "Tell me more",
           "continue": true
         }

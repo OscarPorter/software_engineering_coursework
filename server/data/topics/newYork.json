@@ -223,6 +223,11 @@
           "topic": "victory"
         },
         {
+          "label": "Who were your friends?",
+          "topic": "companions",
+          "entry": "friends"
+        },
+        {
           "label": "Tell me more",
           "continue": true
         }
