@@ -58,9 +58,8 @@
   background: var(--plane-black);
 }
 
-/* The conversation always occupies the centre cell, which every layout makes the largest. It is never given less
-   than its header, its suggested questions, its composer and a little of the conversation: on a screen shorter than
-   that, the composition grows and the page scrolls, instead of the conversation spilling out over the planes. */
+/* The conversation always occupies the centre cell, which every layout makes the largest. The log scrolls within
+   the space left by its header, suggested questions and composer; its messages do not make the composition grow. */
 .chat-panel {
   grid-row: 2;
   grid-column: 2;
@@ -68,7 +67,7 @@
   display: flex;
   flex-direction: column;
   min-width: 0;
-  min-height: min-content;
+  min-height: 0;
 
   background: var(--paper);
 }
