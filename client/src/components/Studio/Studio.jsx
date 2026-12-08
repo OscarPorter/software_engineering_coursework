@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import layouts from "../../data/layouts.json";
 import { DEFAULT_LAYOUT, useConversation } from "../../hooks/useConversation.js";
 import { useMotionPreference } from "../../hooks/useMotionPreference.js";
@@ -33,6 +33,23 @@ function addressAsksHow() {
 }
 
 /**
+ * Takes a snapshot of the rendered grid and its coloured planes.
+ *
+ * @param {HTMLElement} element - The studio.
+ * @returns {{ cols: string, rows: string, colours: string[] }}
+ */
+function readComposition(element) {
+  const current = window.getComputedStyle(element);
+  return {
+    cols: current.gridTemplateColumns,
+    rows: current.gridTemplateRows,
+    colours: Array.from(element.querySelectorAll(".plane"), (plane) =>
+      window.getComputedStyle(plane).backgroundColor,
+    ),
+  };
+}
+
+/**
  * Mondrian's studio: a composition of coloured planes with the conversation in
  * the largest space, at its centre (requirement F8).
  *
@@ -47,6 +64,7 @@ function addressAsksHow() {
  */
 export default function Studio({ typingDelay }) {
   const [reducedMotion, setReducedMotion] = useMotionPreference();
+  const [frozenComposition, setFrozenComposition] = useState(null);
   const conversation = useConversation({
     reducedMotion,
     showHow: addressAsksHow(),
@@ -54,10 +72,27 @@ export default function Studio({ typingDelay }) {
   });
   const layout = layouts[conversation.layout] ?? layouts[DEFAULT_LAYOUT];
 
+  /** The rendered composition, used to hold its exact dimensions when movement is switched off. */
+  const studio = useRef(null);
   /** The visitor's input. */
   const input = useRef(null);
   /** Whether the visitor began a turn, so that focus should return to the input when the turn ends. */
   const focusWanted = useRef(false);
+
+  /**
+   * Freezes the rendered composition at the moment movement is switched off.
+   *
+   * @param {boolean} reduced - Whether movement should be reduced.
+   */
+  function changeMotionPreference(reduced) {
+    if (reduced && studio.current) {
+      setFrozenComposition(readComposition(studio.current));
+    } else {
+      setFrozenComposition(null);
+    }
+
+    setReducedMotion(reduced);
+  }
 
   /**
    * Sends what the visitor said, by typing it or by choosing a suggestion, and
@@ -84,10 +119,31 @@ export default function Studio({ typingDelay }) {
   }, [conversation.ready]);
 
   return (
-    <main className="studio" style={{ "--layout-cols": layout.cols, "--layout-rows": layout.rows }}>
+    <main
+      ref={studio}
+      className="studio"
+      style={{
+        "--layout-cols": layout.cols,
+        "--layout-rows": layout.rows,
+        ...(frozenComposition
+          ? {
+              gridTemplateColumns: frozenComposition.cols,
+              gridTemplateRows: frozenComposition.rows,
+            }
+          : {}),
+      }}
+    >
       {layout.cells.map((colour, index) => {
         const [row, column] = PLANE_POSITIONS[index];
-        return <Plane key={index} colour={colour} row={row} column={column} />;
+        return (
+          <Plane
+            key={index}
+            colour={colour}
+            row={row}
+            column={column}
+            frozenColour={frozenComposition?.colours[index]}
+          />
+        );
       })}
 
       <section className="chat-panel" aria-labelledby="chat-title">
@@ -97,7 +153,7 @@ export default function Studio({ typingDelay }) {
           </h1>
 
           <div className="chat-panel__controls">
-            <MotionToggle reduced={reducedMotion} onChange={setReducedMotion} />
+            <MotionToggle reduced={reducedMotion} onChange={changeMotionPreference} />
             <button type="button" className="text-button" onClick={conversation.restart}>
               Start again
             </button>
