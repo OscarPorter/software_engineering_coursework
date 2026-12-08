@@ -112,6 +112,7 @@ describe("Studio", () => {
 
   afterEach(() => {
     vi.unstubAllGlobals();
+    vi.restoreAllMocks();
   });
 
   it("greets the visitor and offers at least three suggested questions (story 1)", async () => {
@@ -203,6 +204,48 @@ describe("Studio", () => {
     await within(log()).findByText(COLOUR.messages[0]);
 
     expect(studio.style.getPropertyValue("--layout-cols")).toBe("2fr 5fr 1.5fr");
+  });
+
+  it("holds the current layout and colours while motion is off", async () => {
+    await openStudio();
+
+    const getComputedStyle = window.getComputedStyle.bind(window);
+    vi.spyOn(window, "getComputedStyle").mockImplementation((element) => {
+      const style = getComputedStyle(element);
+
+      if (element.classList.contains("studio")) {
+        Object.defineProperties(style, {
+          gridTemplateColumns: { configurable: true, value: "120px 600px 168px" },
+          gridTemplateRows: { configurable: true, value: "120px 600px 168px" },
+        });
+        return style;
+      }
+
+      if (element.classList.contains("plane")) {
+        Object.defineProperty(style, "backgroundColor", {
+          configurable: true,
+          value: element.classList.contains("plane--w") ? "rgb(255, 255, 255)" : "rgb(255, 0, 0)",
+        });
+      }
+
+      return style;
+    });
+
+    fireEvent.click(screen.getByRole("switch", { name: "Motion" }));
+
+    const studio = document.querySelector(".studio");
+    const planes = document.querySelectorAll(".plane");
+    expect(studio.style.gridTemplateColumns).toBe("120px 600px 168px");
+    expect(studio.style.gridTemplateRows).toBe("120px 600px 168px");
+    expect(planes[0].style.backgroundColor).toBe("rgb(255, 255, 255)");
+
+    fireEvent.click(screen.getByRole("button", { name: "Why only primary colours?" }));
+    await within(log()).findByText(COLOUR.messages[0]);
+
+    expect(studio.style.getPropertyValue("--layout-cols")).toBe("2fr 5fr 1.5fr");
+    expect(studio.style.gridTemplateColumns).toBe("120px 600px 168px");
+    expect(planes[0]).toHaveClass("plane--r");
+    expect(planes[0].style.backgroundColor).toBe("rgb(255, 255, 255)");
   });
 
   it("keeps the coloured planes out of the conversation for assistive technology (requirement N4)", async () => {
