@@ -5,6 +5,8 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { ApiError, api } from "../api/client.js";
 import {
   Status,
+  computeGrayedTopicIds,
+  isSuggestionGrayed,
   recordChipClick,
   recordHeardTurn,
   typingDelayFor,
@@ -161,6 +163,133 @@ describe("recordChipClick", () => {
     const heard = recordChipClick(NOTHING_HEARD, { label: "Were you ever lonely?" });
 
     expect(recordChipClick(heard, { label: "Were you ever lonely?" })).toBe(heard);
+  });
+});
+
+/** A record of having heard the given topics, and the given topicId/entryId entries. */
+function heardOf({ topicIds = [], entryKeys = [], clickedChipLabels = [] } = {}) {
+  return {
+    topicIds: new Set(topicIds),
+    entryKeys: new Set(entryKeys),
+    clickedChipLabels: new Set(clickedChipLabels),
+  };
+}
+
+/**
+ * A shape with a parent and a circle in it, like the real one:
+ * victory leads to the leaf colour and to jazz; jazz leads back to victory.
+ */
+const CIRCLE_GRAPH = {
+  topics: [
+    { id: "colour", entryIds: ["replies"], childTopicIds: [] },
+    { id: "deStijl", entryIds: ["replies"], childTopicIds: [] },
+    { id: "lines", entryIds: ["straight", "lozenge"], childTopicIds: ["colour", "deStijl"] },
+    { id: "victory", entryIds: ["unfinished", "tape"], childTopicIds: ["colour", "jazz"] },
+    { id: "jazz", entryIds: ["music", "dancing"], childTopicIds: ["victory"] },
+  ],
+};
+
+describe("computeGrayedTopicIds", () => {
+  it("grays nothing when the shape is not known", () => {
+    expect(computeGrayedTopicIds(null, heardOf({ topicIds: ["colour"] })).size).toBe(0);
+    expect(computeGrayedTopicIds(undefined, heardOf({ topicIds: ["colour"] })).size).toBe(0);
+  });
+
+  it("grays nothing before anything is heard", () => {
+    expect(computeGrayedTopicIds(CIRCLE_GRAPH, heardOf()).size).toBe(0);
+  });
+
+  it("grays a topic that leads nowhere further as soon as it is heard", () => {
+    const grayed = computeGrayedTopicIds(CIRCLE_GRAPH, heardOf({ topicIds: ["colour"] }));
+
+    expect([...grayed]).toEqual(["colour"]);
+  });
+
+  it("does not gray a parent only because it was heard", () => {
+    const grayed = computeGrayedTopicIds(
+      CIRCLE_GRAPH,
+      heardOf({ topicIds: ["lines"], entryKeys: ["lines/straight"] }),
+    );
+
+    expect(grayed.has("lines")).toBe(false);
+  });
+
+  it("does not gray a parent while one of the topics it leads to is not grayed", () => {
+    const grayed = computeGrayedTopicIds(CIRCLE_GRAPH, heardOf({ topicIds: ["colour"] }));
+
+    expect(grayed.has("lines")).toBe(false);
+  });
+
+  it("grays a parent once every topic it leads to is grayed, even if it was never heard", () => {
+    const grayed = computeGrayedTopicIds(CIRCLE_GRAPH, heardOf({ topicIds: ["colour", "deStijl"] }));
+
+    expect(grayed.has("lines")).toBe(true);
+  });
+
+  it("grays a parent once every entry of it is heard, which is how a circle grays", () => {
+    // jazz leads only to victory, and victory leads back to jazz: neither can wait for the other.
+    const grayed = computeGrayedTopicIds(
+      CIRCLE_GRAPH,
+      heardOf({ topicIds: ["jazz"], entryKeys: ["jazz/music", "jazz/dancing"] }),
+    );
+
+    expect(grayed.has("jazz")).toBe(true);
+    // victory also leads to colour, which has not been heard.
+    expect(grayed.has("victory")).toBe(false);
+  });
+
+  it("carries graying up through a circle once it is broken", () => {
+    const grayed = computeGrayedTopicIds(
+      CIRCLE_GRAPH,
+      heardOf({ topicIds: ["colour", "jazz"], entryKeys: ["jazz/music", "jazz/dancing"] }),
+    );
+
+    // jazz grayed by its entries; then victory, whose topics colour and jazz are both grayed.
+    expect(grayed.has("victory")).toBe(true);
+  });
+
+  it("is not held back by a topic the shape does not hold", () => {
+    const graph = {
+      topics: [
+        { id: "colour", entryIds: ["replies"], childTopicIds: [] },
+        { id: "lines", entryIds: ["straight"], childTopicIds: ["colour", "missing"] },
+      ],
+    };
+
+    const grayed = computeGrayedTopicIds(graph, heardOf({ topicIds: ["colour"] }));
+
+    expect(grayed.has("lines")).toBe(true);
+  });
+});
+
+describe("isSuggestionGrayed", () => {
+  const grayedTopicIds = new Set(["colour"]);
+
+  it("grays a suggestion whose topic is grayed", () => {
+    expect(isSuggestionGrayed({ label: "Why only primary colours?", topic: "colour" }, grayedTopicIds, heardOf())).toBe(
+      true,
+    );
+  });
+
+  it("does not gray a suggestion whose topic is not grayed", () => {
+    expect(isSuggestionGrayed({ label: "What is De Stijl?", topic: "deStijl" }, grayedTopicIds, heardOf())).toBe(
+      false,
+    );
+  });
+
+  it("never grays a suggestion that continues the topic", () => {
+    const heard = heardOf({ clickedChipLabels: ["Tell me more"] });
+
+    expect(isSuggestionGrayed({ label: "Tell me more", continue: true }, grayedTopicIds, heard)).toBe(false);
+  });
+
+  it("grays a suggestion that is only words once it has been chosen", () => {
+    const suggestion = { label: "Were you ever lonely?" };
+
+    expect(isSuggestionGrayed(suggestion, grayedTopicIds, heardOf())).toBe(false);
+    expect(
+      isSuggestionGrayed(suggestion, grayedTopicIds, heardOf({ clickedChipLabels: ["Were you ever lonely?"] })),
+    ).toBe(true);
   });
 });
 
@@ -768,6 +897,30 @@ describe("useConversation", () => {
       await openConversation({ typingDelay: () => 0 });
 
       expect(api.getGraph).toHaveBeenCalledTimes(1);
+    });
+
+    it("grays an offered suggestion once its topic has been heard", async () => {
+      const { result } = await openConversation({ typingDelay: () => 0 });
+      const colourSuggestion = { label: "Why only primary colours?", topic: "colour" };
+
+      expect(result.current.isChipGrayed(colourSuggestion)).toBe(false);
+
+      await act(async () => {
+        await result.current.send("colours");
+      });
+
+      expect(result.current.isChipGrayed(colourSuggestion)).toBe(true);
+    });
+
+    it("grays nothing when the conversation's shape cannot be had", async () => {
+      api.getGraph.mockRejectedValue(new ApiError("Not found.", { status: 404 }));
+      const { result } = await openConversation({ typingDelay: () => 0 });
+
+      await act(async () => {
+        await result.current.send("colours");
+      });
+
+      expect(result.current.isChipGrayed({ label: "Why only primary colours?", topic: "colour" })).toBe(false);
     });
 
     it("carries on as usual when the conversation's shape cannot be had", async () => {

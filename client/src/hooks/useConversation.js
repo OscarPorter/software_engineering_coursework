@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { api } from "../api/client.js";
 
 /** The shortest time the "…" is shown before a line appears (requirement F10). */
@@ -145,6 +145,74 @@ export function recordChipClick(heard, suggestion) {
 }
 
 /**
+ * Works out which topics are grayed: the ones the visitor has heard all of
+ * that they can be offered.
+ *
+ * - A topic whose questions lead nowhere further (a leaf, such as `colour`)
+ *   grays once it has been heard.
+ * - A topic whose questions lead on to others (a parent) grays once every
+ *   topic it leads to is grayed. The topics lead round in circles (jazz leads
+ *   to New York, and New York back to jazz), so a parent also grays once every
+ *   entry of it has been heard, or no topic in a circle could ever gray.
+ *
+ * Graying one topic can gray its parents, so the rules are applied again and
+ * again until nothing more changes. With a dozen topics that is quick.
+ *
+ * @param {import("../api/client.js").TopicGraph | null} topicGraph - The conversation's shape, or `null` if it is not known.
+ * @param {typeof NO_HEARD} heard - What the visitor has heard.
+ * @returns {Set<string>} The IDs of the grayed topics. Empty when the shape is not known.
+ */
+export function computeGrayedTopicIds(topicGraph, heard) {
+  const grayedTopicIds = new Set();
+  if (!Array.isArray(topicGraph?.topics)) return grayedTopicIds;
+
+  const knownTopicIds = new Set(topicGraph.topics.map((topic) => topic.id));
+
+  let somethingChanged = true;
+  while (somethingChanged) {
+    somethingChanged = false;
+
+    for (const topic of topicGraph.topics) {
+      if (grayedTopicIds.has(topic.id)) continue;
+
+      // A topic the shape does not hold cannot be offered, so it cannot hold its parent back.
+      const childTopicIds = topic.childTopicIds.filter((childId) => knownTopicIds.has(childId));
+      const isLeaf = childTopicIds.length === 0;
+
+      const shouldGray = isLeaf
+        ? heard.topicIds.has(topic.id)
+        : childTopicIds.every((childId) => grayedTopicIds.has(childId)) ||
+          topic.entryIds.every((entryId) => heard.entryKeys.has(`${topic.id}/${entryId}`));
+
+      if (shouldGray) {
+        grayedTopicIds.add(topic.id);
+        somethingChanged = true;
+      }
+    }
+  }
+
+  return grayedTopicIds;
+}
+
+/**
+ * Whether a suggestion is grayed, given the grayed topics and what was heard.
+ *
+ * A suggestion that continues the topic always leads to something not yet
+ * said, so it never grays. One that names a topic grays with that topic. One
+ * that is only words grays once the visitor has chosen it.
+ *
+ * @param {Suggestion} suggestion - The suggestion offered.
+ * @param {Set<string>} grayedTopicIds - From {@link computeGrayedTopicIds}.
+ * @param {typeof NO_HEARD} heard - What the visitor has heard.
+ * @returns {boolean} Whether to show it grayed.
+ */
+export function isSuggestionGrayed(suggestion, grayedTopicIds, heard) {
+  if (suggestion?.continue === true) return false;
+  if (typeof suggestion?.topic === "string") return grayedTopicIds.has(suggestion.topic);
+  return heard.clickedChipLabels.has(suggestion?.label);
+}
+
+/**
  * How long to show the "…" for a line.
  *
  * @param {string} line - The line about to be shown.
@@ -264,6 +332,7 @@ function listOf(list) {
  *   isTyping: boolean,
  *   error: { text: string, canRetry: boolean } | null,
  *   heard: typeof NO_HEARD,
+ *   isChipGrayed: (suggestion: Suggestion) => boolean,
  *   send: (text: string, suggestion?: Suggestion) => Promise<void>,
  *   retry: () => Promise<void>,
  *   restart: () => void,
@@ -519,6 +588,18 @@ export function useConversation({
   // the composer closed until "Try again" opens one.
   const ready = state.status === Status.READY || state.status === Status.FAILED;
 
+  // Worked out again only when something new is heard, or the shape arrives.
+  const grayedTopicIds = useMemo(
+    () => computeGrayedTopicIds(state.topicGraph, state.heard),
+    [state.topicGraph, state.heard],
+  );
+
+  /** Whether the page should show a suggestion grayed. It can still be chosen. */
+  const isChipGrayed = useCallback(
+    (suggestion) => isSuggestionGrayed(suggestion, grayedTopicIds, state.heard),
+    [grayedTopicIds, state.heard],
+  );
+
   return {
     status: state.status,
     ready,
@@ -528,6 +609,7 @@ export function useConversation({
     isTyping: state.isTyping,
     error: state.error,
     heard: state.heard,
+    isChipGrayed,
     send,
     retry,
     restart,

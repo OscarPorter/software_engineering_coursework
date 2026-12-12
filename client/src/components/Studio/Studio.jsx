@@ -172,9 +172,11 @@ export default function Studio({ typingDelay }) {
           />
         )}
 
-        {/* A chosen suggestion is sent as its question, together with where it leads. */}
+        {/* A chosen suggestion is sent as its question, together with where it leads.
+            One that leads somewhere already heard is shown grayed, and can still be chosen. */}
         <ChipRow
           chips={conversation.chips}
+          isChipGrayed={conversation.isChipGrayed}
           onChoose={(suggestion) => send(suggestion.label, suggestion)}
         />
 

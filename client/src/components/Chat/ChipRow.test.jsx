@@ -60,4 +60,40 @@ describe("ChipRow", () => {
 
     expect(container).toBeEmptyDOMElement();
   });
+  describe("grayed suggestions", () => {
+    const chips = [
+      { label: "Why only primary colours?", topic: "colour" },
+      { label: "What is De Stijl?", topic: "deStijl" },
+    ];
+    const isChipGrayed = (chip) => chip.topic === "colour";
+
+    it("grays the suggestions the page says lead somewhere already heard, and only those", () => {
+      render(<ChipRow chips={chips} onChoose={vi.fn()} isChipGrayed={isChipGrayed} />);
+
+      expect(screen.getByRole("button", { name: /Why only primary colours\?/ })).toHaveClass("chip--grayed");
+      expect(screen.getByRole("button", { name: "What is De Stijl?" })).not.toHaveClass("chip--grayed");
+    });
+
+    it("keeps a grayed suggestion a button that can be chosen", () => {
+      const onChoose = vi.fn();
+      render(<ChipRow chips={chips} onChoose={onChoose} isChipGrayed={isChipGrayed} />);
+      const grayed = screen.getByRole("button", { name: /Why only primary colours\?/ });
+
+      expect(grayed).toBeEnabled();
+      fireEvent.click(grayed);
+      expect(onChoose).toHaveBeenCalledWith(chips[0]);
+    });
+
+    it("tells assistive technology that a grayed suggestion was already heard, not by colour alone", () => {
+      render(<ChipRow chips={chips} onChoose={vi.fn()} isChipGrayed={isChipGrayed} />);
+
+      expect(screen.getByRole("button", { name: "Why only primary colours? (already heard)" })).toBeInTheDocument();
+    });
+
+    it("grays nothing when the page does not say", () => {
+      render(<ChipRow chips={chips} onChoose={vi.fn()} />);
+
+      for (const button of screen.getAllByRole("button")) expect(button).not.toHaveClass("chip--grayed");
+    });
+  });
 });

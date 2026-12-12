@@ -19,12 +19,30 @@
 
   transition:
     background-color var(--motion-fast),
+    border-color var(--motion-fast),
     color var(--motion-fast);
 }
 
 .chip:hover {
   background: var(--ink);
   color: var(--paper);
+}
+
+/* Leads somewhere already heard. Still a button that can be chosen, so it keeps
+   its border and its hover; only quieter. --muted on paper keeps a contrast
+   above 4.5:1 (requirement N6). */
+.chip--grayed {
+  border-color: var(--muted);
+  color: var(--muted);
+}
+
+.chip--grayed:hover {
+  background: var(--muted);
+  color: var(--paper);
+}
+
+.chip--grayed .chip__mark {
+  opacity: 0.35;
 }
 
 .chip__mark {

@@ -13,6 +13,7 @@ vi.mock("../../api/client.js", async (importOriginal) => {
       startConversation: vi.fn(),
       sendMessage: vi.fn(),
       endConversation: vi.fn(),
+      getGraph: vi.fn(),
     },
   };
 });
@@ -108,6 +109,8 @@ describe("Studio", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     api.sendMessage.mockResolvedValue(COLOUR);
+    // An empty shape: nothing grays, unless a test gives the shape itself.
+    api.getGraph.mockResolvedValue({ topics: [] });
   });
 
   afterEach(() => {
@@ -514,5 +517,38 @@ describe("Studio", () => {
     await within(log()).findByText(COLOUR.messages[1]);
 
     expect(await axe(container)).toHaveNoViolations();
+  });
+  it("grays a suggestion that leads somewhere already heard, and it can still be chosen", async () => {
+    api.getGraph.mockResolvedValue({
+      topics: [
+        { id: "colour", entryIds: ["replies"], childTopicIds: [] },
+        { id: "deStijl", entryIds: ["replies"], childTopicIds: [] },
+      ],
+    });
+    // De Stijl's reply offers colour again.
+    const DE_STIJL = {
+      ...COLOUR,
+      topic: "deStijl",
+      messages: ["De Stijl means The Style."],
+      chips: [{ label: "Why only primary colours?", topic: "colour" }],
+    };
+    await openStudio();
+
+    fireEvent.click(screen.getByRole("button", { name: "Why only primary colours?" }));
+    await within(log()).findByText(COLOUR.messages[1]);
+
+    api.sendMessage.mockResolvedValueOnce(DE_STIJL);
+    fireEvent.click(screen.getByRole("button", { name: "What is De Stijl?" }));
+    await within(log()).findByText(DE_STIJL.messages[0]);
+
+    const offeredAgain = screen.getByRole("button", { name: "Why only primary colours? (already heard)" });
+    expect(offeredAgain).toHaveClass("chip--grayed");
+    expect(offeredAgain).toBeEnabled();
+
+    fireEvent.click(offeredAgain);
+    await waitFor(() => expect(api.sendMessage).toHaveBeenCalledTimes(3));
+    expect(api.sendMessage).toHaveBeenLastCalledWith(
+      expect.objectContaining({ message: "Why only primary colours?", intent: { topic: "colour" } }),
+    );
   });
 });
