@@ -277,6 +277,21 @@ describe("isSuggestionGrayed", () => {
     );
   });
 
+  it("grays a suggestion whose entry has been heard, though the rest of its topic has not", () => {
+    const suggestion = { label: "Why straight lines?", topic: "lines", entry: "straight" };
+
+    expect(isSuggestionGrayed(suggestion, new Set(), heardOf())).toBe(false);
+    expect(isSuggestionGrayed(suggestion, new Set(), heardOf({ entryKeys: ["lines/straight"] }))).toBe(true);
+  });
+
+  it("does not gray a suggestion for another entry of a topic that was heard", () => {
+    const suggestion = { label: "How did your lines change?", topic: "lines", entry: "evolution" };
+
+    expect(isSuggestionGrayed(suggestion, new Set(), heardOf({ topicIds: ["lines"], entryKeys: ["lines/straight"] }))).toBe(
+      false,
+    );
+  });
+
   it("never grays a suggestion that continues the topic", () => {
     const heard = heardOf({ clickedChipLabels: ["Tell me more"] });
 
@@ -910,6 +925,34 @@ describe("useConversation", () => {
       });
 
       expect(result.current.isChipGrayed(colourSuggestion)).toBe(true);
+    });
+
+    it("keeps an answered question gray after the visitor asks Mondrian to go on", async () => {
+      const STRAIGHT = {
+        ...REPLY,
+        topic: "lines",
+        entry: "straight",
+        chips: [{ label: "Tell me more", continue: true }],
+      };
+      // Going on, he names the question already answered among his suggestions.
+      const EVOLUTION = {
+        ...REPLY,
+        topic: "lines",
+        entry: "evolution",
+        chips: [{ label: "Why straight lines?", topic: "lines", entry: "straight" }],
+      };
+      const { result } = await openConversation({ typingDelay: () => 0 });
+
+      api.sendMessage.mockResolvedValueOnce(STRAIGHT);
+      await act(async () => {
+        await result.current.send("Why straight lines?");
+      });
+      api.sendMessage.mockResolvedValueOnce(EVOLUTION);
+      await act(async () => {
+        await result.current.send("Tell me more", { label: "Tell me more", continue: true });
+      });
+
+      expect(result.current.isChipGrayed(EVOLUTION.chips[0])).toBe(true);
     });
 
     it("grays nothing when the conversation's shape cannot be had", async () => {

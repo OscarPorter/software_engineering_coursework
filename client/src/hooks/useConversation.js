@@ -199,7 +199,10 @@ export function computeGrayedTopicIds(topicGraph, heard) {
  *
  * A suggestion that continues the topic always leads to something not yet
  * said, so it never grays. One that names a topic grays with that topic. One
- * that is only words grays once the visitor has chosen it.
+ * that names an entry of a topic as well asks a question already answered
+ * once that entry has been heard, so it grays then too, even while the rest
+ * of its topic is still to hear. One that is only words grays once the
+ * visitor has chosen it.
  *
  * @param {Suggestion} suggestion - The suggestion offered.
  * @param {Set<string>} grayedTopicIds - From {@link computeGrayedTopicIds}.
@@ -208,7 +211,12 @@ export function computeGrayedTopicIds(topicGraph, heard) {
  */
 export function isSuggestionGrayed(suggestion, grayedTopicIds, heard) {
   if (suggestion?.continue === true) return false;
-  if (typeof suggestion?.topic === "string") return grayedTopicIds.has(suggestion.topic);
+  if (typeof suggestion?.topic === "string") {
+    const entryHeard =
+      typeof suggestion.entry === "string" &&
+      heard.entryKeys.has(`${suggestion.topic}/${suggestion.entry}`);
+    return grayedTopicIds.has(suggestion.topic) || entryHeard;
+  }
   return heard.clickedChipLabels.has(suggestion?.label);
 }
 
@@ -418,8 +426,9 @@ export function useConversation({
    * Asks for the conversation's shape, which tells which suggestions lead
    * somewhere the visitor has already heard.
    *
-   * Without it nothing grays, and that is all: a server that does not serve
-   * the shape is not an error the visitor needs to hear about. The shape is
+   * Without it no topic grays, only a question already answered, and that is
+   * all: a server that does not serve the shape is not an error the visitor
+   * needs to hear about. The shape is
    * asked for with every opening, so that a conversation begun again - after
    * a failure, or at the visitor's wish - has it too.
    *
