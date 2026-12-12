@@ -42,6 +42,23 @@ export const UNREACHABLE_MESSAGE = "The server could not be reached.";
  */
 
 /**
+ * One topic of the conversation's shape, as the server sends it.
+ *
+ * @typedef {object} TopicGraphNode
+ * @property {string} id - The topic.
+ * @property {string[]} entryIds - The entries the topic holds.
+ * @property {string[]} childTopicIds - The other topics the topic's suggested questions lead to.
+ */
+
+/**
+ * The conversation's shape, as the server sends it: which topics there are,
+ * the entries each holds, and which topics each one's questions lead on to.
+ *
+ * @typedef {object} TopicGraph
+ * @property {TopicGraphNode[]} topics - One node per topic.
+ */
+
+/**
  * An error from the API, in a form the interface can act on.
  */
 export class ApiError extends Error {
@@ -174,4 +191,13 @@ export const api = {
    */
   endConversation: (sessionId, options) =>
     request(`/api/conversation/${encodeURIComponent(sessionId)}`, { method: "DELETE", ...options }),
+
+  /**
+   * The conversation's shape: which topics there are, the entries each holds,
+   * and which topics each one's questions lead on to.
+   *
+   * @param {object} [options] - Passed to {@link request}.
+   * @returns {Promise<TopicGraph>}
+   */
+  getGraph: (options) => request("/api/graph", options),
 };

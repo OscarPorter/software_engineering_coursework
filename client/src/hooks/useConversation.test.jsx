@@ -3,7 +3,13 @@ import { StrictMode } from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { ApiError, api } from "../api/client.js";
-import { Status, typingDelayFor, useConversation } from "./useConversation.js";
+import {
+  Status,
+  recordChipClick,
+  recordHeardTurn,
+  typingDelayFor,
+  useConversation,
+} from "./useConversation.js";
 
 vi.mock("../api/client.js", async (importOriginal) => {
   const actual = await importOriginal();
@@ -13,9 +19,25 @@ vi.mock("../api/client.js", async (importOriginal) => {
       startConversation: vi.fn(),
       sendMessage: vi.fn(),
       endConversation: vi.fn(),
+      getGraph: vi.fn(),
     },
   };
 });
+
+/** The shape of a small conversation: the greeting, and colour, which leads nowhere further. */
+const GRAPH = {
+  topics: [
+    { id: "greeting", entryIds: ["replies"], childTopicIds: ["colour"] },
+    { id: "colour", entryIds: ["replies"], childTopicIds: [] },
+  ],
+};
+
+/** Nothing heard yet. */
+const NOTHING_HEARD = {
+  topicIds: new Set(),
+  entryKeys: new Set(),
+  clickedChipLabels: new Set(),
+};
 
 const SOURCES = [{ title: "Piet Mondrian", url: "https://en.wikipedia.org/wiki/Piet_Mondrian" }];
 
@@ -73,11 +95,81 @@ describe("typingDelayFor", () => {
   });
 });
 
+describe("recordHeardTurn", () => {
+  it("notes the topic of a reply, and its entry by the server's own topicId/entryId key", () => {
+    const heard = recordHeardTurn(NOTHING_HEARD, REPLY);
+
+    expect([...heard.topicIds]).toEqual(["colour"]);
+    expect([...heard.entryKeys]).toEqual(["colour/replies"]);
+    expect([...heard.clickedChipLabels]).toEqual([]);
+  });
+
+  it("notes nothing for a reply in the server's own voice", () => {
+    expect(recordHeardTurn(NOTHING_HEARD, { ...REPLY, topic: "fallback" })).toBe(NOTHING_HEARD);
+    expect(recordHeardTurn(NOTHING_HEARD, { ...REPLY, topic: "clarify" })).toBe(NOTHING_HEARD);
+  });
+
+  it("notes nothing for a reply that names no topic", () => {
+    expect(recordHeardTurn(NOTHING_HEARD, { ...REPLY, topic: undefined })).toBe(NOTHING_HEARD);
+    expect(recordHeardTurn(NOTHING_HEARD, undefined)).toBe(NOTHING_HEARD);
+  });
+
+  it("notes the topic alone when the reply names no entry", () => {
+    const heard = recordHeardTurn(NOTHING_HEARD, { ...REPLY, entry: undefined });
+
+    expect([...heard.topicIds]).toEqual(["colour"]);
+    expect([...heard.entryKeys]).toEqual([]);
+  });
+
+  it("returns the same record when the reply was already heard", () => {
+    const heard = recordHeardTurn(NOTHING_HEARD, REPLY);
+
+    expect(recordHeardTurn(heard, REPLY)).toBe(heard);
+  });
+
+  it("does not change the record it was given", () => {
+    recordHeardTurn(NOTHING_HEARD, REPLY);
+
+    expect(NOTHING_HEARD.topicIds.size).toBe(0);
+    expect(NOTHING_HEARD.entryKeys.size).toBe(0);
+  });
+});
+
+describe("recordChipClick", () => {
+  it("notes a suggestion that is only words, by its label", () => {
+    const heard = recordChipClick(NOTHING_HEARD, { label: "Were you ever lonely?" });
+
+    expect([...heard.clickedChipLabels]).toEqual(["Were you ever lonely?"]);
+    expect(heard.topicIds).toBe(NOTHING_HEARD.topicIds);
+  });
+
+  it("notes nothing for a suggestion that names a topic: that is heard with its reply", () => {
+    expect(recordChipClick(NOTHING_HEARD, { label: "Why only primary colours?", topic: "colour" })).toBe(
+      NOTHING_HEARD,
+    );
+  });
+
+  it("notes nothing for a suggestion that continues the topic", () => {
+    expect(recordChipClick(NOTHING_HEARD, { label: "Tell me more", continue: true })).toBe(NOTHING_HEARD);
+  });
+
+  it("notes nothing when no suggestion was chosen", () => {
+    expect(recordChipClick(NOTHING_HEARD, undefined)).toBe(NOTHING_HEARD);
+  });
+
+  it("returns the same record when the label was already noted", () => {
+    const heard = recordChipClick(NOTHING_HEARD, { label: "Were you ever lonely?" });
+
+    expect(recordChipClick(heard, { label: "Were you ever lonely?" })).toBe(heard);
+  });
+});
+
 describe("useConversation", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     api.sendMessage.mockResolvedValue(REPLY);
     api.endConversation.mockResolvedValue(null);
+    api.getGraph.mockResolvedValue(GRAPH);
   });
 
   it("opens the conversation with Mondrian's greeting", async () => {
@@ -590,5 +682,104 @@ describe("useConversation", () => {
     expect(result.current.chips).toEqual([]);
     expect(result.current.messages.at(-1).sources).toBeUndefined();
     expect(result.current.status).toBe(Status.READY);
+  });
+
+  describe("what the visitor has heard", () => {
+    it("counts the greeting as heard once it has been given", async () => {
+      const { result } = await openConversation({ typingDelay: () => 0 });
+
+      expect([...result.current.heard.topicIds]).toEqual(["greeting"]);
+      expect([...result.current.heard.entryKeys]).toEqual(["greeting/replies"]);
+    });
+
+    it("adds each reply's topic and entry, whether the question was typed or chosen", async () => {
+      const { result } = await openConversation({ typingDelay: () => 0 });
+
+      await act(async () => {
+        await result.current.send("colours");
+      });
+
+      expect([...result.current.heard.topicIds]).toEqual(["greeting", "colour"]);
+      expect([...result.current.heard.entryKeys]).toEqual(["greeting/replies", "colour/replies"]);
+    });
+
+    it("hears a reply only with its last line", async () => {
+      const { result } = await openConversation({
+        typingDelay: (line) => (line.startsWith("They") ? endlessPause() : 0),
+      });
+
+      await act(async () => {
+        result.current.send("colours");
+        await settle();
+      });
+
+      expect(result.current.messages.at(-1).text).toBe("Red, blue and yellow.");
+      expect(result.current.heard.topicIds.has("colour")).toBe(false);
+    });
+
+    it("hears nothing from a reply in the server's own voice", async () => {
+      const { result } = await openConversation({ typingDelay: () => 0 });
+      api.sendMessage.mockResolvedValueOnce({ ...REPLY, topic: "fallback", entry: undefined });
+
+      await act(async () => {
+        await result.current.send("what is the weather?");
+      });
+
+      expect([...result.current.heard.topicIds]).toEqual(["greeting"]);
+    });
+
+    it("notes a chosen suggestion that is only words once it is answered", async () => {
+      const { result } = await openConversation({ typingDelay: () => 0 });
+
+      await act(async () => {
+        await result.current.send("Were you ever lonely?", { label: "Were you ever lonely?" });
+      });
+
+      expect([...result.current.heard.clickedChipLabels]).toEqual(["Were you ever lonely?"]);
+    });
+
+    it("notes nothing about a chosen suggestion whose message did not get through", async () => {
+      const { result } = await openConversation({ typingDelay: () => 0 });
+      api.sendMessage.mockRejectedValueOnce(new ApiError("Down.", { status: 503 }));
+
+      await act(async () => {
+        await result.current.send("Were you ever lonely?", { label: "Were you ever lonely?" });
+      });
+
+      expect(result.current.heard.clickedChipLabels.size).toBe(0);
+    });
+
+    it("forgets everything when the conversation is started again", async () => {
+      const { result } = await openConversation({ typingDelay: () => 0 });
+      await act(async () => {
+        await result.current.send("colours");
+      });
+
+      api.startConversation.mockResolvedValue(GREETING);
+      await act(async () => {
+        result.current.restart();
+      });
+
+      expect([...result.current.heard.topicIds]).toEqual(["greeting"]);
+      expect(api.getGraph).toHaveBeenCalledTimes(2);
+    });
+
+    it("asks for the conversation's shape when it opens", async () => {
+      await openConversation({ typingDelay: () => 0 });
+
+      expect(api.getGraph).toHaveBeenCalledTimes(1);
+    });
+
+    it("carries on as usual when the conversation's shape cannot be had", async () => {
+      api.getGraph.mockRejectedValue(new ApiError("Not found.", { status: 404 }));
+      const { result } = await openConversation({ typingDelay: () => 0 });
+
+      await act(async () => {
+        await result.current.send("colours");
+      });
+
+      expect(result.current.error).toBeNull();
+      expect(result.current.messages.at(-1).text).toBe("They carry no story.");
+    });
   });
 });
