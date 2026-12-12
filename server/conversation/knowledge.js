@@ -167,3 +167,42 @@ export function loadContent({
 
   return indexContent({ persona: personaContent, topics: allTopics });
 }
+
+/**
+ * The conversation as the page sees it: every topic, the entries it holds, and
+ * the topics its questions lead on to.
+ *
+ * A question that continues the topic, one that is plain text, or one that
+ * leads back into the topic itself names no child: only a question that steps
+ * out to another topic does. The server's own replies — the fallback and the
+ * clarification — are not part of the conversation the visitor walks, so they
+ * are not in the graph.
+ *
+ * @param {ReturnType<typeof indexContent>} content - The loaded content.
+ * @returns {{ topics: { id: string, entryIds: string[], childTopicIds: string[] }[] }}
+ * The graph, one node per topic.
+ */
+export function buildTopicGraph(content) {
+  /** @type {{ id: string, entryIds: string[], childTopicIds: string[] }[]} */
+  const topics = [];
+
+  for (const [id, topic] of content.topics) {
+    /** The other topics this one's questions lead to, each named once. */
+    const childTopicIds = new Set();
+
+    for (const entry of topic.entries) {
+      for (const chip of entry.chips ?? []) {
+        // The checker guarantees every chip's topic exists, so every child named here is real.
+        if (chip.topic !== undefined && chip.topic !== id) childTopicIds.add(chip.topic);
+      }
+    }
+
+    topics.push({
+      id,
+      entryIds: topic.entries.map((entry) => entry.id),
+      childTopicIds: [...childTopicIds],
+    });
+  }
+
+  return { topics };
+}

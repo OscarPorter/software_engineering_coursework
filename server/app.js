@@ -1,8 +1,9 @@
 import cors from "cors";
 import express from "express";
 
+import { buildTopicGraph } from "./conversation/knowledge.js";
 import { createFrontendRouter } from "./frontend.js";
-import { applyTurn, respond } from "./matcher.js";
+import { applyTurn, content, respond } from "./matcher.js";
 import persona from "./persona.json" with { type: "json" };
 import { messageLimiter, securityHeaders } from "./security.js";
 import { createSessionStore } from "./sessions.js";
@@ -157,6 +158,18 @@ export function createApp({
   /** Confirms that the API is running. */
   app.get("/api/health", (_request, response) => {
     response.json({ status: "ok" });
+  });
+
+  /**
+   * The conversation's shape: which topics there are, the entries each holds,
+   * and which topics each one's questions lead on to.
+   *
+   * The page asks for this once, to know which of Mondrian's suggested
+   * questions lead somewhere the visitor has already heard. It reads only the
+   * content, so it needs no limiter.
+   */
+  app.get("/api/graph", (_request, response) => {
+    response.json(buildTopicGraph(content));
   });
 
   /**
