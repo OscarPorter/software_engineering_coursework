@@ -3,7 +3,15 @@ import { StrictMode } from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { ApiError, api } from "../api/client.js";
-import { Status, typingDelayFor, useConversation } from "./useConversation.js";
+import {
+  Status,
+  computeGrayedTopicIds,
+  isSuggestionGrayed,
+  recordChipClick,
+  recordHeardTurn,
+  typingDelayFor,
+  useConversation,
+} from "./useConversation.js";
 
 vi.mock("../api/client.js", async (importOriginal) => {
   const actual = await importOriginal();
@@ -13,9 +21,25 @@ vi.mock("../api/client.js", async (importOriginal) => {
       startConversation: vi.fn(),
       sendMessage: vi.fn(),
       endConversation: vi.fn(),
+      getGraph: vi.fn(),
     },
   };
 });
+
+/** The shape of a small conversation: the greeting, and colour, which leads nowhere further. */
+const GRAPH = {
+  topics: [
+    { id: "greeting", entryIds: ["replies"], childTopicIds: ["colour"] },
+    { id: "colour", entryIds: ["replies"], childTopicIds: [] },
+  ],
+};
+
+/** Nothing heard yet. */
+const NOTHING_HEARD = {
+  topicIds: new Set(),
+  entryKeys: new Set(),
+  clickedChipLabels: new Set(),
+};
 
 const SOURCES = [{ title: "Piet Mondrian", url: "https://en.wikipedia.org/wiki/Piet_Mondrian" }];
 
@@ -73,11 +97,223 @@ describe("typingDelayFor", () => {
   });
 });
 
+describe("recordHeardTurn", () => {
+  it("notes the topic of a reply, and its entry by the server's own topicId/entryId key", () => {
+    const heard = recordHeardTurn(NOTHING_HEARD, REPLY);
+
+    expect([...heard.topicIds]).toEqual(["colour"]);
+    expect([...heard.entryKeys]).toEqual(["colour/replies"]);
+    expect([...heard.clickedChipLabels]).toEqual([]);
+  });
+
+  it("notes nothing for a reply in the server's own voice", () => {
+    expect(recordHeardTurn(NOTHING_HEARD, { ...REPLY, topic: "fallback" })).toBe(NOTHING_HEARD);
+    expect(recordHeardTurn(NOTHING_HEARD, { ...REPLY, topic: "clarify" })).toBe(NOTHING_HEARD);
+  });
+
+  it("notes nothing for a reply that names no topic", () => {
+    expect(recordHeardTurn(NOTHING_HEARD, { ...REPLY, topic: undefined })).toBe(NOTHING_HEARD);
+    expect(recordHeardTurn(NOTHING_HEARD, undefined)).toBe(NOTHING_HEARD);
+  });
+
+  it("notes the topic alone when the reply names no entry", () => {
+    const heard = recordHeardTurn(NOTHING_HEARD, { ...REPLY, entry: undefined });
+
+    expect([...heard.topicIds]).toEqual(["colour"]);
+    expect([...heard.entryKeys]).toEqual([]);
+  });
+
+  it("returns the same record when the reply was already heard", () => {
+    const heard = recordHeardTurn(NOTHING_HEARD, REPLY);
+
+    expect(recordHeardTurn(heard, REPLY)).toBe(heard);
+  });
+
+  it("does not change the record it was given", () => {
+    recordHeardTurn(NOTHING_HEARD, REPLY);
+
+    expect(NOTHING_HEARD.topicIds.size).toBe(0);
+    expect(NOTHING_HEARD.entryKeys.size).toBe(0);
+  });
+});
+
+describe("recordChipClick", () => {
+  it("notes a suggestion that is only words, by its label", () => {
+    const heard = recordChipClick(NOTHING_HEARD, { label: "Were you ever lonely?" });
+
+    expect([...heard.clickedChipLabels]).toEqual(["Were you ever lonely?"]);
+    expect(heard.topicIds).toBe(NOTHING_HEARD.topicIds);
+  });
+
+  it("notes nothing for a suggestion that names a topic: that is heard with its reply", () => {
+    expect(recordChipClick(NOTHING_HEARD, { label: "Why only primary colours?", topic: "colour" })).toBe(
+      NOTHING_HEARD,
+    );
+  });
+
+  it("notes nothing for a suggestion that continues the topic", () => {
+    expect(recordChipClick(NOTHING_HEARD, { label: "Tell me more", continue: true })).toBe(NOTHING_HEARD);
+  });
+
+  it("notes nothing when no suggestion was chosen", () => {
+    expect(recordChipClick(NOTHING_HEARD, undefined)).toBe(NOTHING_HEARD);
+  });
+
+  it("returns the same record when the label was already noted", () => {
+    const heard = recordChipClick(NOTHING_HEARD, { label: "Were you ever lonely?" });
+
+    expect(recordChipClick(heard, { label: "Were you ever lonely?" })).toBe(heard);
+  });
+});
+
+/** A record of having heard the given topics, and the given topicId/entryId entries. */
+function heardOf({ topicIds = [], entryKeys = [], clickedChipLabels = [] } = {}) {
+  return {
+    topicIds: new Set(topicIds),
+    entryKeys: new Set(entryKeys),
+    clickedChipLabels: new Set(clickedChipLabels),
+  };
+}
+
+/**
+ * A shape with a parent and a circle in it, like the real one:
+ * victory leads to the leaf colour and to jazz; jazz leads back to victory.
+ */
+const CIRCLE_GRAPH = {
+  topics: [
+    { id: "colour", entryIds: ["replies"], childTopicIds: [] },
+    { id: "deStijl", entryIds: ["replies"], childTopicIds: [] },
+    { id: "lines", entryIds: ["straight", "lozenge"], childTopicIds: ["colour", "deStijl"] },
+    { id: "victory", entryIds: ["unfinished", "tape"], childTopicIds: ["colour", "jazz"] },
+    { id: "jazz", entryIds: ["music", "dancing"], childTopicIds: ["victory"] },
+  ],
+};
+
+describe("computeGrayedTopicIds", () => {
+  it("grays nothing when the shape is not known", () => {
+    expect(computeGrayedTopicIds(null, heardOf({ topicIds: ["colour"] })).size).toBe(0);
+    expect(computeGrayedTopicIds(undefined, heardOf({ topicIds: ["colour"] })).size).toBe(0);
+  });
+
+  it("grays nothing before anything is heard", () => {
+    expect(computeGrayedTopicIds(CIRCLE_GRAPH, heardOf()).size).toBe(0);
+  });
+
+  it("grays a topic that leads nowhere further as soon as it is heard", () => {
+    const grayed = computeGrayedTopicIds(CIRCLE_GRAPH, heardOf({ topicIds: ["colour"] }));
+
+    expect([...grayed]).toEqual(["colour"]);
+  });
+
+  it("does not gray a parent only because it was heard", () => {
+    const grayed = computeGrayedTopicIds(
+      CIRCLE_GRAPH,
+      heardOf({ topicIds: ["lines"], entryKeys: ["lines/straight"] }),
+    );
+
+    expect(grayed.has("lines")).toBe(false);
+  });
+
+  it("does not gray a parent while one of the topics it leads to is not grayed", () => {
+    const grayed = computeGrayedTopicIds(CIRCLE_GRAPH, heardOf({ topicIds: ["colour"] }));
+
+    expect(grayed.has("lines")).toBe(false);
+  });
+
+  it("grays a parent once every topic it leads to is grayed, even if it was never heard", () => {
+    const grayed = computeGrayedTopicIds(CIRCLE_GRAPH, heardOf({ topicIds: ["colour", "deStijl"] }));
+
+    expect(grayed.has("lines")).toBe(true);
+  });
+
+  it("grays a parent once every entry of it is heard, which is how a circle grays", () => {
+    // jazz leads only to victory, and victory leads back to jazz: neither can wait for the other.
+    const grayed = computeGrayedTopicIds(
+      CIRCLE_GRAPH,
+      heardOf({ topicIds: ["jazz"], entryKeys: ["jazz/music", "jazz/dancing"] }),
+    );
+
+    expect(grayed.has("jazz")).toBe(true);
+    // victory also leads to colour, which has not been heard.
+    expect(grayed.has("victory")).toBe(false);
+  });
+
+  it("carries graying up through a circle once it is broken", () => {
+    const grayed = computeGrayedTopicIds(
+      CIRCLE_GRAPH,
+      heardOf({ topicIds: ["colour", "jazz"], entryKeys: ["jazz/music", "jazz/dancing"] }),
+    );
+
+    // jazz grayed by its entries; then victory, whose topics colour and jazz are both grayed.
+    expect(grayed.has("victory")).toBe(true);
+  });
+
+  it("is not held back by a topic the shape does not hold", () => {
+    const graph = {
+      topics: [
+        { id: "colour", entryIds: ["replies"], childTopicIds: [] },
+        { id: "lines", entryIds: ["straight"], childTopicIds: ["colour", "missing"] },
+      ],
+    };
+
+    const grayed = computeGrayedTopicIds(graph, heardOf({ topicIds: ["colour"] }));
+
+    expect(grayed.has("lines")).toBe(true);
+  });
+});
+
+describe("isSuggestionGrayed", () => {
+  const grayedTopicIds = new Set(["colour"]);
+
+  it("grays a suggestion whose topic is grayed", () => {
+    expect(isSuggestionGrayed({ label: "Why only primary colours?", topic: "colour" }, grayedTopicIds, heardOf())).toBe(
+      true,
+    );
+  });
+
+  it("does not gray a suggestion whose topic is not grayed", () => {
+    expect(isSuggestionGrayed({ label: "What is De Stijl?", topic: "deStijl" }, grayedTopicIds, heardOf())).toBe(
+      false,
+    );
+  });
+
+  it("grays a suggestion whose entry has been heard, though the rest of its topic has not", () => {
+    const suggestion = { label: "Why straight lines?", topic: "lines", entry: "straight" };
+
+    expect(isSuggestionGrayed(suggestion, new Set(), heardOf())).toBe(false);
+    expect(isSuggestionGrayed(suggestion, new Set(), heardOf({ entryKeys: ["lines/straight"] }))).toBe(true);
+  });
+
+  it("does not gray a suggestion for another entry of a topic that was heard", () => {
+    const suggestion = { label: "How did your lines change?", topic: "lines", entry: "evolution" };
+
+    expect(isSuggestionGrayed(suggestion, new Set(), heardOf({ topicIds: ["lines"], entryKeys: ["lines/straight"] }))).toBe(
+      false,
+    );
+  });
+
+  it("never grays a suggestion that continues the topic", () => {
+    const heard = heardOf({ clickedChipLabels: ["Tell me more"] });
+
+    expect(isSuggestionGrayed({ label: "Tell me more", continue: true }, grayedTopicIds, heard)).toBe(false);
+  });
+
+  it("grays a suggestion that is only words once it has been chosen", () => {
+    const suggestion = { label: "Were you ever lonely?" };
+
+    expect(isSuggestionGrayed(suggestion, grayedTopicIds, heardOf())).toBe(false);
+    expect(
+      isSuggestionGrayed(suggestion, grayedTopicIds, heardOf({ clickedChipLabels: ["Were you ever lonely?"] })),
+    ).toBe(true);
+  });
+});
+
 describe("useConversation", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     api.sendMessage.mockResolvedValue(REPLY);
     api.endConversation.mockResolvedValue(null);
+    api.getGraph.mockResolvedValue(GRAPH);
   });
 
   it("opens the conversation with Mondrian's greeting", async () => {
@@ -590,5 +826,156 @@ describe("useConversation", () => {
     expect(result.current.chips).toEqual([]);
     expect(result.current.messages.at(-1).sources).toBeUndefined();
     expect(result.current.status).toBe(Status.READY);
+  });
+
+  describe("what the visitor has heard", () => {
+    it("counts the greeting as heard once it has been given", async () => {
+      const { result } = await openConversation({ typingDelay: () => 0 });
+
+      expect([...result.current.heard.topicIds]).toEqual(["greeting"]);
+      expect([...result.current.heard.entryKeys]).toEqual(["greeting/replies"]);
+    });
+
+    it("adds each reply's topic and entry, whether the question was typed or chosen", async () => {
+      const { result } = await openConversation({ typingDelay: () => 0 });
+
+      await act(async () => {
+        await result.current.send("colours");
+      });
+
+      expect([...result.current.heard.topicIds]).toEqual(["greeting", "colour"]);
+      expect([...result.current.heard.entryKeys]).toEqual(["greeting/replies", "colour/replies"]);
+    });
+
+    it("hears a reply only with its last line", async () => {
+      const { result } = await openConversation({
+        typingDelay: (line) => (line.startsWith("They") ? endlessPause() : 0),
+      });
+
+      await act(async () => {
+        result.current.send("colours");
+        await settle();
+      });
+
+      expect(result.current.messages.at(-1).text).toBe("Red, blue and yellow.");
+      expect(result.current.heard.topicIds.has("colour")).toBe(false);
+    });
+
+    it("hears nothing from a reply in the server's own voice", async () => {
+      const { result } = await openConversation({ typingDelay: () => 0 });
+      api.sendMessage.mockResolvedValueOnce({ ...REPLY, topic: "fallback", entry: undefined });
+
+      await act(async () => {
+        await result.current.send("what is the weather?");
+      });
+
+      expect([...result.current.heard.topicIds]).toEqual(["greeting"]);
+    });
+
+    it("notes a chosen suggestion that is only words once it is answered", async () => {
+      const { result } = await openConversation({ typingDelay: () => 0 });
+
+      await act(async () => {
+        await result.current.send("Were you ever lonely?", { label: "Were you ever lonely?" });
+      });
+
+      expect([...result.current.heard.clickedChipLabels]).toEqual(["Were you ever lonely?"]);
+    });
+
+    it("notes nothing about a chosen suggestion whose message did not get through", async () => {
+      const { result } = await openConversation({ typingDelay: () => 0 });
+      api.sendMessage.mockRejectedValueOnce(new ApiError("Down.", { status: 503 }));
+
+      await act(async () => {
+        await result.current.send("Were you ever lonely?", { label: "Were you ever lonely?" });
+      });
+
+      expect(result.current.heard.clickedChipLabels.size).toBe(0);
+    });
+
+    it("forgets everything when the conversation is started again", async () => {
+      const { result } = await openConversation({ typingDelay: () => 0 });
+      await act(async () => {
+        await result.current.send("colours");
+      });
+
+      api.startConversation.mockResolvedValue(GREETING);
+      await act(async () => {
+        result.current.restart();
+      });
+
+      expect([...result.current.heard.topicIds]).toEqual(["greeting"]);
+      expect(api.getGraph).toHaveBeenCalledTimes(2);
+    });
+
+    it("asks for the conversation's shape when it opens", async () => {
+      await openConversation({ typingDelay: () => 0 });
+
+      expect(api.getGraph).toHaveBeenCalledTimes(1);
+    });
+
+    it("grays an offered suggestion once its topic has been heard", async () => {
+      const { result } = await openConversation({ typingDelay: () => 0 });
+      const colourSuggestion = { label: "Why only primary colours?", topic: "colour" };
+
+      expect(result.current.isChipGrayed(colourSuggestion)).toBe(false);
+
+      await act(async () => {
+        await result.current.send("colours");
+      });
+
+      expect(result.current.isChipGrayed(colourSuggestion)).toBe(true);
+    });
+
+    it("keeps an answered question gray after the visitor asks Mondrian to go on", async () => {
+      const STRAIGHT = {
+        ...REPLY,
+        topic: "lines",
+        entry: "straight",
+        chips: [{ label: "Tell me more", continue: true }],
+      };
+      // Going on, he names the question already answered among his suggestions.
+      const EVOLUTION = {
+        ...REPLY,
+        topic: "lines",
+        entry: "evolution",
+        chips: [{ label: "Why straight lines?", topic: "lines", entry: "straight" }],
+      };
+      const { result } = await openConversation({ typingDelay: () => 0 });
+
+      api.sendMessage.mockResolvedValueOnce(STRAIGHT);
+      await act(async () => {
+        await result.current.send("Why straight lines?");
+      });
+      api.sendMessage.mockResolvedValueOnce(EVOLUTION);
+      await act(async () => {
+        await result.current.send("Tell me more", { label: "Tell me more", continue: true });
+      });
+
+      expect(result.current.isChipGrayed(EVOLUTION.chips[0])).toBe(true);
+    });
+
+    it("grays nothing when the conversation's shape cannot be had", async () => {
+      api.getGraph.mockRejectedValue(new ApiError("Not found.", { status: 404 }));
+      const { result } = await openConversation({ typingDelay: () => 0 });
+
+      await act(async () => {
+        await result.current.send("colours");
+      });
+
+      expect(result.current.isChipGrayed({ label: "Why only primary colours?", topic: "colour" })).toBe(false);
+    });
+
+    it("carries on as usual when the conversation's shape cannot be had", async () => {
+      api.getGraph.mockRejectedValue(new ApiError("Not found.", { status: 404 }));
+      const { result } = await openConversation({ typingDelay: () => 0 });
+
+      await act(async () => {
+        await result.current.send("colours");
+      });
+
+      expect(result.current.error).toBeNull();
+      expect(result.current.messages.at(-1).text).toBe("They carry no story.");
+    });
   });
 });

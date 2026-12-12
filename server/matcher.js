@@ -17,8 +17,11 @@ import {
 } from "./conversation/response.js";
 import { chooseEntry, understand } from "./conversation/understanding.js";
 
-/** The content, read and checked once, when the server starts. */
-const content = loadContent();
+/**
+ * The content, read and checked once, when the server starts. The routes read
+ * it too, to serve the conversation's shape to the page.
+ */
+export const content = loadContent();
 
 /**
  * Decides what Mondrian says next.

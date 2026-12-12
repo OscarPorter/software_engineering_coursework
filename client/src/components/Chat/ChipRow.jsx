@@ -10,9 +10,18 @@ const MARKS = ["red", "blue", "yellow"];
  * Each suggestion carries where it leads, which the server is told, so that a
  * chosen question is never mistaken for another.
  *
- * @param {{ chips: import("../../hooks/useConversation.js").Suggestion[], onChoose: (suggestion: import("../../hooks/useConversation.js").Suggestion) => void }} props
+ * A suggestion that leads somewhere the visitor has already heard is shown
+ * grayed. It can still be chosen: graying only tells the visitor they have
+ * been there. Assistive technology hears "already heard" after its question,
+ * so that the gray is not carried by colour alone.
+ *
+ * @param {{
+ *   chips: import("../../hooks/useConversation.js").Suggestion[],
+ *   onChoose: (suggestion: import("../../hooks/useConversation.js").Suggestion) => void,
+ *   isChipGrayed?: (suggestion: import("../../hooks/useConversation.js").Suggestion) => boolean,
+ * }} props
  */
-export default function ChipRow({ chips, onChoose }) {
+export default function ChipRow({ chips, onChoose, isChipGrayed = () => false }) {
   if (chips.length === 0) return null;
 
   return (
@@ -20,14 +29,44 @@ export default function ChipRow({ chips, onChoose }) {
       {chips.map((chip, index) => (
         // Keyed by position. The suggestions are replaced as a whole at every turn and never reordered,
         // and two of them may one day share a label.
-        <button key={index} type="button" className="chip" onClick={() => onChoose(chip)}>
-          <span
-            aria-hidden="true"
-            className={`chip__mark chip__mark--${MARKS[index % MARKS.length]}`}
-          />
-          {chip.label}
-        </button>
+        <ChipButton
+          key={index}
+          chip={chip}
+          markColour={MARKS[index % MARKS.length]}
+          isGrayed={isChipGrayed(chip)}
+          onChoose={onChoose}
+        />
       ))}
     </div>
+  );
+}
+
+/**
+ * One suggested question.
+ *
+ * @param {{
+ *   chip: import("../../hooks/useConversation.js").Suggestion,
+ *   markColour: string,
+ *   isGrayed: boolean,
+ *   onChoose: (suggestion: import("../../hooks/useConversation.js").Suggestion) => void,
+ * }} props
+ */
+function ChipButton({ chip, markColour, isGrayed, onChoose }) {
+  return (
+    <button
+      type="button"
+      className={isGrayed ? "chip chip--grayed" : "chip"}
+      onClick={() => onChoose(chip)}
+    >
+      <span aria-hidden="true" className={`chip__mark chip__mark--${markColour}`} />
+      {chip.label}
+      {/* The space sits outside the hidden text, so that the button's name keeps it. */}
+      {isGrayed && (
+        <>
+          {" "}
+          <span className="visually-hidden">(already heard)</span>
+        </>
+      )}
+    </button>
   );
 }
