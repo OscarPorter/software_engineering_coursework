@@ -6,6 +6,11 @@
   --paper-bright: #ffffff;
   --muted: #595959;
 
+  /* A suggestion that leads somewhere already heard, at rest and under the pointer.
+     --ink text on --grayed is 13.0:1, and on --grayed-hover 9.0:1 (requirement N6). */
+  --grayed: #d6d6d3;
+  --grayed-hover: #b3b3ae;
+
   /* The planes of the composition */
   --plane-white: #e9e6dd;
   --plane-red: #d5372b;

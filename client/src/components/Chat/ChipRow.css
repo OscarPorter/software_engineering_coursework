@@ -29,16 +29,17 @@
 }
 
 /* Leads somewhere already heard. Still a button that can be chosen, so it keeps
-   its border and its hover; only quieter. --muted on paper keeps a contrast
-   above 4.5:1 (requirement N6). */
+   a hover; it stays gray under the pointer, only darker, so that it stands
+   apart from the suggestions around it, which turn black. */
 .chip--grayed {
   border-color: var(--muted);
-  color: var(--muted);
+  background: var(--grayed);
+  color: var(--ink);
 }
 
 .chip--grayed:hover {
-  background: var(--muted);
-  color: var(--paper);
+  background: var(--grayed-hover);
+  color: var(--ink);
 }
 
 .chip--grayed .chip__mark {
