@@ -247,3 +247,8 @@ test("the private questions other topics offer lead to the companions entries", 
     assert.equal(turn.entry, targetEntry);
   }
 });
+
+test('"Why is it just squares?" reaches the lines topic (requirement F3)', () => {
+  // The project summary's own example of a blunt question.
+  assert.equal(respond("Why is it just squares?", newSession()).topic, "lines");
+});

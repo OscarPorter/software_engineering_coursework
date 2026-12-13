@@ -8,6 +8,8 @@
     "straight": 3,
     "grid": 2,
     "rectangles": 2,
+    "square": 2,
+    "squares": 2,
     "geometric": 2
   },
   "sources": [
