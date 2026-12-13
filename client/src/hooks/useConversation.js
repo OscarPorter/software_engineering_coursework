@@ -69,6 +69,17 @@ export const DEFAULT_LAYOUT = "home";
  * entries of them, and the plain-worded questions the visitor has already tried.
  *
  * An entry is named by its `topicId/entryId` key, as the server names them.
+ *
+ * @typedef {object} Heard
+ * @property {Set<string>} topicIds - The topics Mondrian has spoken from.
+ * @property {Set<string>} entryKeys - The entries Mondrian has said, as `topicId/entryId` keys.
+ * @property {Set<string>} clickedChipLabels - The plain-worded suggestions the visitor has chosen.
+ */
+
+/**
+ * Nothing heard yet.
+ *
+ * @type {Heard}
  */
 const NO_HEARD = Object.freeze({
   topicIds: new Set(),
@@ -102,9 +113,9 @@ const SERVER_OWN_TOPIC_IDS = new Set(["fallback", "clarify"]);
  * topic (a turn from a server that does not speak of one) records nothing
  * either. Nothing is recorded until the reply has been given in full.
  *
- * @param {typeof NO_HEARD} heard - What the visitor has heard so far.
+ * @param {Heard} heard - What the visitor has heard so far.
  * @param {Turn} turn - The reply Mondrian gave.
- * @returns {typeof NO_HEARD} The heard record, with the reply added.
+ * @returns {Heard} The heard record, with the reply added.
  */
 export function recordHeardTurn(heard, turn) {
   if (typeof turn?.topic !== "string" || SERVER_OWN_TOPIC_IDS.has(turn.topic)) return heard;
@@ -128,9 +139,9 @@ export function recordHeardTurn(heard, turn) {
  * only thing that can be recorded about it. A suggestion that continues the
  * topic, or names one, is not only words, and is heard with the reply instead.
  *
- * @param {typeof NO_HEARD} heard - What the visitor has heard so far.
+ * @param {Heard} heard - What the visitor has heard so far.
  * @param {Suggestion} suggestion - The suggestion the visitor chose.
- * @returns {typeof NO_HEARD} The heard record, with the choice added.
+ * @returns {Heard} The heard record, with the choice added.
  */
 export function recordChipClick(heard, suggestion) {
   if (typeof suggestion?.label !== "string") return heard;
@@ -159,7 +170,7 @@ export function recordChipClick(heard, suggestion) {
  * again until nothing more changes. With a dozen topics that is quick.
  *
  * @param {import("../api/client.js").TopicGraph | null} topicGraph - The conversation's shape, or `null` if it is not known.
- * @param {typeof NO_HEARD} heard - What the visitor has heard.
+ * @param {Heard} heard - What the visitor has heard.
  * @returns {Set<string>} The IDs of the grayed topics. Empty when the shape is not known.
  */
 export function computeGrayedTopicIds(topicGraph, heard) {
@@ -206,7 +217,7 @@ export function computeGrayedTopicIds(topicGraph, heard) {
  *
  * @param {Suggestion} suggestion - The suggestion offered.
  * @param {Set<string>} grayedTopicIds - From {@link computeGrayedTopicIds}.
- * @param {typeof NO_HEARD} heard - What the visitor has heard.
+ * @param {Heard} heard - What the visitor has heard.
  * @returns {boolean} Whether to show it grayed.
  */
 export function isSuggestionGrayed(suggestion, grayedTopicIds, heard) {
@@ -339,7 +350,7 @@ function listOf(list) {
  *   layout: string,
  *   isTyping: boolean,
  *   error: { text: string, canRetry: boolean } | null,
- *   heard: typeof NO_HEARD,
+ *   heard: Heard,
  *   isChipGrayed: (suggestion: Suggestion) => boolean,
  *   send: (text: string, suggestion?: Suggestion) => Promise<void>,
  *   retry: () => Promise<void>,
@@ -603,7 +614,12 @@ export function useConversation({
     [state.topicGraph, state.heard],
   );
 
-  /** Whether the page should show a suggestion grayed. It can still be chosen. */
+  /**
+   * Whether the page should show a suggestion grayed. It can still be chosen.
+   *
+   * @param {Suggestion} suggestion - The suggestion offered.
+   * @returns {boolean} Whether to show it grayed.
+   */
   const isChipGrayed = useCallback(
     (suggestion) => isSuggestionGrayed(suggestion, grayedTopicIds, state.heard),
     [grayedTopicIds, state.heard],

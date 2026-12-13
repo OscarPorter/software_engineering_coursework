@@ -13,7 +13,8 @@ const MARKS = ["red", "blue", "yellow"];
  * A suggestion that leads somewhere the visitor has already heard is shown
  * grayed. It can still be chosen: graying only tells the visitor they have
  * been there. Assistive technology hears "already heard" after its question,
- * so that the gray is not carried by colour alone.
+ * so that the gray is not carried by colour alone. Without `isChipGrayed`,
+ * no suggestion is grayed.
  *
  * @param {{
  *   chips: import("../../hooks/useConversation.js").Suggestion[],

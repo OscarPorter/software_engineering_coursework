@@ -2,10 +2,21 @@ import { useRef, useState } from "react";
 import { MAX_MESSAGE_LENGTH } from "../../api/client.js";
 import "./Composer.css";
 
-// From this many characters left, the countdown is shown.
+/** From this many characters left, the countdown is shown. */
 const COUNTDOWN_FROM = 50;
 
-// Where the user types a question.
+/**
+ * Where the visitor types a question (requirement F1).
+ *
+ * The page that holds the composer may pass its own `inputRef`, so that it can
+ * give the input focus from elsewhere.
+ *
+ * @param {{
+ *   onSend: (text: string) => void,
+ *   disabled?: boolean,
+ *   inputRef?: import("react").RefObject<HTMLInputElement | null>,
+ * }} props
+ */
 export default function Composer({ onSend, disabled = false, inputRef }) {
   const [value, setValue] = useState("");
   const ownInput = useRef(null);

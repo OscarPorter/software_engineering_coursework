@@ -1,0 +1,9 @@
+{
+  "name": "piet-mondrian-chat",
+  "private": true,
+  "scripts": {
+    "setup": "npm install --prefix client && npm install --prefix server",
+    "start": "npm run build --prefix client && npm start --prefix server",
+    "test": "npm test --prefix server && npm test --prefix client"
+  }
+}
