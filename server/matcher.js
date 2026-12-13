@@ -20,6 +20,8 @@ import { chooseEntry, understand } from "./conversation/understanding.js";
 /**
  * The content, read and checked once, when the server starts. The routes read
  * it too, to serve the conversation's shape to the page.
+ *
+ * @type {ReturnType<typeof loadContent>}
  */
 export const content = loadContent();
 
